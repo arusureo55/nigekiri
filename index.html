@@ -88,6 +88,23 @@ td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left
 td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.me td{color:var(--amber);font-weight:800}
 .titles{font-size:14px;opacity:.9;margin-bottom:16px;line-height:1.8}
+#items{left:16px;bottom:88px;display:none;padding:8px 10px;pointer-events:auto}
+#items .slots{display:flex;gap:8px}
+.slot{width:60px;height:58px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:16px;line-height:1.15;position:relative;cursor:pointer}
+.slot.sel{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,210,63,.35)}
+.slot small{font-size:10px;font-weight:700;opacity:.85}
+.slot b{position:absolute;left:4px;top:1px;font-size:10px;opacity:.7}
+.slot.cd{opacity:.5}
+.slot.flash{animation:pop .5s}
+#items .ih{font-size:11px;opacity:.75;margin-top:6px;white-space:nowrap}
+#items .ih .key{min-width:0;padding:0 4px;margin-right:2px;font-size:10px}
+#fxl{display:flex;gap:4px;flex-wrap:wrap;font-size:12px;font-weight:700}
+#fxl:not(:empty){margin-top:6px}
+#fxl span{padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.4)}
+#itoast{font-size:12px;font-weight:700;color:var(--amber);min-height:0}
+body.touch #items{left:50%;bottom:8px;transform:translateX(-50%);padding:5px 7px}
+body.touch .slot{width:50px;height:46px;font-size:14px}
+body.touch #items .ih{display:none}
 /* touch */
 #touch{display:none}
 .tbtn{position:absolute;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
@@ -115,6 +132,7 @@ body.touch #scan{display:none!important}
   <div class="panel" id="mission"><div class="q">ミッション</div><div class="n" id="mName"></div><div class="s" id="mDesc"></div><div class="s" id="mStat"></div></div>
   <div id="news"></div>
   <div class="panel" id="meter"><div class="q" id="meterLabel">スタミナ</div><div class="bar"><div id="meterBar"></div></div></div>
+  <div class="panel" id="items"><div class="slots"><div class="slot" data-i="0"></div><div class="slot" data-i="1"></div></div><div id="fxl"></div><div id="itoast"></div><div class="ih"><span class="key">Q</span>使う <span class="key">Tab</span>切替 <span class="key">E</span>入替</div></div>
   <canvas id="map" width="340" height="340"></canvas>
   <div class="panel" id="scan"><span class="key">Q</span><b>スキャン</b><div id="scanStat" style="font-size:13px"></div></div>
   <div class="panel" id="ctx"><span class="key" id="ctxKey">E</span><span id="ctxText">使う</span><div id="prog"><div></div></div></div>
@@ -127,13 +145,14 @@ body.touch #scan{display:none!important}
     <div class="tbtn" id="tSprint" style="right:100px;bottom:30px">疾走</div>
     <div class="tbtn" id="tCrouch" style="right:20px;bottom:30px">しゃがむ</div>
     <div class="tbtn" id="tMap" style="right:100px;bottom:110px">マップ</div>
+    <div class="tbtn" id="tItem" style="right:180px;bottom:30px">アイテム</div>
   </div>
 </div>
 
 <div class="ov" id="title">
   <div class="card">
     <h1 class="logo">ニゲキリ</h1>
-    <p class="lead">夕暮れの港町で、追跡ドローン「トラッカー」から逃げ続けろ。賞金は1秒ごとに増える。捕まれば0、端末で降りればその額で確定。</p>
+    <p class="lead">夕暮れの港町で、白いスーツの追跡者「トラッカー」から逃げ続けろ。賞金は1秒ごとに増える。捕まれば0、端末で降りればその額で確定。</p>
     <div class="btns">
       <button class="run" id="bRunner">ランナーで遊ぶ</button>
       <button class="trk" id="bTracker">トラッカーで遊ぶ</button>
@@ -142,9 +161,10 @@ body.touch #scan{display:none!important}
     <div class="opts">
       <div>制限時間<span class="seg" id="optTime" data-k="time"><button data-v="180">3分</button><button data-v="300" class="on">5分</button><button data-v="600">10分</button></span></div>
       <div>難易度<span class="seg" id="optDiff" data-k="diff"><button data-v="easy">イージー</button><button data-v="normal" class="on">ノーマル</button><button data-v="hard">ハード</button></span></div>
+      <div>アイテム<span class="seg" data-k="items"><button data-v="off">なし</button><button data-v="low">少なめ</button><button data-v="std" class="on">ふつう</button><button data-v="high">多め</button></span></div>
     </div>
     <div class="best" id="best"></div>
-    <div class="help">移動 WASD／カメラ マウス（クリックで固定）／疾走 Shift／しゃがむ C／歩く V<br>使う E（端末・隠れ場所・ミッション）／マップ M／トラッカー時のスキャン Q<br>スマホは左半分で移動、右半分のドラッグでカメラ</div>
+    <div class="help">移動 WASD／カメラ マウス（クリックで固定）／疾走 Shift／しゃがむ C／歩く V<br>使う E（端末・隠れ場所・ミッション）／アイテム Q（Tab で切替）／マップ M／トラッカー時のスキャン Q<br>スマホは左半分で移動、右半分のドラッグでカメラ</div>
   </div>
 </div>
 
@@ -166,6 +186,7 @@ body.touch #scan{display:none!important}
       <div class="opts" id="lbHostOpts">
         <div>制限時間<span class="seg" data-k="time"><button data-v="180">3分</button><button data-v="300" class="on">5分</button><button data-v="600">10分</button></span></div>
         <div>難易度<span class="seg" data-k="diff"><button data-v="easy">イージー</button><button data-v="normal" class="on">ノーマル</button><button data-v="hard">ハード</button></span></div>
+        <div>アイテム<span class="seg" data-k="items"><button data-v="off">なし</button><button data-v="low">少なめ</button><button data-v="std" class="on">ふつう</button><button data-v="high">多め</button></span></div>
       </div>
       <table id="lbList"></table>
       <div class="lbw" id="lbWait"></div>
@@ -441,13 +462,18 @@ function segHit(ax, az, bx, bz, test) {
   }
   return tmin;
 }
-const tallTest = b => b.h > 3.2, crouchTest = b => b.h > 1.5;
-const losClear = (a, b, crouched) => segHit(a.x, a.z, b.x, b.z, crouched ? crouchTest : tallTest) >= .999;
+const tallTest = b => b.h > 2.2, crouchTest = b => b.h > 1.5;
+const losClear = (a, b, crouched) => segHit(a.x, a.z, b.x, b.z, crouched ? crouchTest : tallTest) >= .999 && !smokeBlock(a.x, a.z, b.x, b.z);
+// smoke clouds block sight lines that pass within 5.5 m of their centre
+function smokeBlock(ax, az, bx, bz) { const S = G.smokes; if (!S || !S.length) return false; const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1e-9;
+  for (const s of S) { if (s.left < .8 || s.age < .3) continue; const t = clamp(((s.x - ax) * dx + (s.z - az) * dz) / L2, 0, 1); if (Math.hypot(ax + dx * t - s.x, az + dz * t - s.z) < 5.5) return true; } return false; }
 
 // ============ characters ============
+const SHIELD_GEO = new THREE.SphereGeometry(1, 24, 16), SHIELD_MAT = new THREE.MeshBasicMaterial({ color: 0xf3dc8a, transparent: true, opacity: .2, depthWrite: false, blending: THREE.AdditiveBlending });
 const RCOL = [0xf07b2a, 0x6c5ce7, 0x2fa86a, 0xd63a5a, 0x2a7cd6, 0xe0b020, 0xe76fb0, 0x17a2a0, 0x8a5a3c, 0x5a6b7d, 0xb84ad6];
 function buildRunner(color, over) {
-  const M = (c, o = {}) => over || std(c, o);
+  const own = new Map(); // per-runner materials so cloak can fade one runner
+  const M = (c, o = {}) => { if (over) return over; const k = c + JSON.stringify(o); if (!own.has(k)) own.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o })); return own.get(k); };
   const jacket = M(color, { roughness: .6 }), trim = M(0x2a2f38, { roughness: .5 }), skin = M(0xe9c39b, { roughness: .55 }), pants = M(0x2d3b55), stripe = M(0xdfe6ee, { roughness: .2, metalness: .6 }), cap = M(0x1f2a3a, { roughness: .6 }), shoeU = M(0x30c0b0, { roughness: .45 }), sole = M(0xf4f4f4), eye = M(0x1a1a1a, { roughness: .1 });
   const root = new THREE.Group(), j = {};
   const pv = (p, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
@@ -482,7 +508,8 @@ function buildRunner(color, over) {
   }
   const pkg = mesh(new THREE.BoxGeometry(.45, .35, .35), std(0xc89a5a), j.torso, 0, .3, .42); pkg.visible = false; j.pkg = pkg;
   if (over) root.traverse(o => { if (o.isMesh) { o.castShadow = false; o.renderOrder = 10; } });
-  return { root, j };
+  else { const sh = new THREE.Mesh(SHIELD_GEO, SHIELD_MAT); sh.position.y = .95; sh.scale.set(.72, 1.12, .72); sh.visible = false; root.add(sh); j.shield = sh; }
+  return { root, j, mats: [...own.values()] };
 }
 const POSE0 = { lean: 0, head: 0, pelvisY: .95, shL: 0, shR: 0, elL: 12, elR: 12, hipL: 0, hipR: 0, knL: 0, knR: 0 };
 function applyPose(j, p) {
@@ -493,6 +520,17 @@ function applyPose(j, p) {
 const GAIT = { // hip amp, knee base, knee amp, arm amp, elbow, lean, stride(m)
   walk: [22, 5, 30, 20, 20, 3, 2.0], run: [36, 15, 65, 45, 80, 10, 3.15], sprint: [50, 20, 90, 68, 90, 22, 3.6] };
 function targetPose(r, dt) {
+  const P = basePose(r, dt);
+  if (r.itemT > 0 && (r.state === 'alive' || r.state === 'hiding')) { const k = 1 - r.itemT / .3, it = r.itemK;
+    if (it === 3) Object.assign(P, { shR: lerp(170, 70, k), elR: 25 });                       // throw
+    else if (it === 4) Object.assign(P, { lean: P.lean + 22, shR: 55, elR: 10, shL: 40, elL: 20 }); // place
+    else if (it === 1) Object.assign(P, { shR: 35, elR: 140, head: -15 });                    // drink
+    else if (it === 5) Object.assign(P, { shL: 75, shR: 75, elL: lerp(80, 5, k), elR: lerp(80, 5, k), lean: P.lean + 12 }); // push down
+    else Object.assign(P, { shL: 55, elL: 105, shR: 50, elR: 115 });                           // wrist touch
+  }
+  return P;
+}
+function basePose(r, dt) {
   const sp = r.speed, P = { ...POSE0 };
   if (r.state === 'caught') return { lean: -15, head: -20, shL: 150, shR: 150, elL: 20, elR: 20, hipL: 15, hipR: -10, knL: 0, knR: 20, pelvisY: .93 };
   if (r.state === 'cashing') return { ...P, shR: 170, elR: 10, shL: 10, elL: 20, head: -10 };
@@ -508,27 +546,69 @@ function targetPose(r, dt) {
   if (r.carry) { P.shL = P.shR = 40; P.elL = P.elR = 70; }
   return P;
 }
-function buildDrone() {
-  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  const shell = new THREE.MeshPhysicalMaterial({ color: 0xf6f7f9, roughness: .28, clearcoat: 1, clearcoatRoughness: .08 }), seam = std(0x9aa3ad, { roughness: .4, metalness: .5 }), dark = std(0x111418, { roughness: .1 });
-  mesh(new THREE.SphereGeometry(.55, 32, 24), shell, body);
-  for (const y of [-.28, 0, .28]) mesh(new THREE.TorusGeometry(Math.sqrt(.3025 - y * y) + .003, .007, 4, 40), seam, body, 0, y, 0, false).rotation.x = Math.PI / 2;
-  const eh = mesh(new THREE.CylinderGeometry(.2, .22, .08, 24), dark, body, 0, 0, .5, false); eh.rotation.x = Math.PI / 2;
-  const iris = new THREE.MeshStandardMaterial({ color: 0x220000, emissive: 0xff2a2a, emissiveIntensity: 3 });
-  mesh(new THREE.SphereGeometry(.13, 16, 12), iris, body, 0, 0, .5, false);
-  mesh(new THREE.CylinderGeometry(.008, .012, .25, 6), seam, body, 0, .66, -.1, false);
-  mesh(new THREE.SphereGeometry(.03, 8, 6), std(0x111111, { emissive: 0x33ff88, emissiveIntensity: 2 }), body, 0, .79, -.1, false);
-  const ringG = new THREE.Group(); body.add(ringG);
+// Tracker: tall, slim humanoid in a white suit. Shares the runner skeleton (applyPose).
+const TRK_CA = 1.05; // search-light cone tilt from vertical
+function buildTrackerModel() {
+  const g = new THREE.Group(), root = new THREE.Group(); g.add(root); root.scale.set(.95, 1.1, .95);
+  const suit = new THREE.MeshPhysicalMaterial({ color: 0xeef1f4, roughness: .34, clearcoat: .7, clearcoatRoughness: .2 });
+  const plate = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .16, clearcoat: 1, clearcoatRoughness: .06 });
+  const band = std(0x2e333b, { roughness: .55 });
+  const iris = new THREE.MeshStandardMaterial({ color: 0x0a1a20, emissive: 0x33d6ff, emissiveIntensity: 3 });
+  const lineMat = new THREE.MeshStandardMaterial({ color: 0x0a1a20, emissive: 0x33d6ff, emissiveIntensity: 2 });
   const ringMat = new THREE.MeshStandardMaterial({ color: 0x33d6ff, emissive: 0x33d6ff, emissiveIntensity: 2.2, roughness: .3 });
-  mesh(new THREE.TorusGeometry(.85, .055, 8, 64), ringMat, ringG, 0, 0, 0, false).rotation.x = Math.PI / 2;
-  for (let a = 0; a < 4; a++) { const m = mesh(new THREE.BoxGeometry(.32, .03, .05), seam, ringG, 0, 0, 0, false); m.rotation.y = a * Math.PI / 2 + Math.PI / 4; m.translateX(.68); const bead = mesh(new THREE.SphereGeometry(.07, 8, 6), ringMat, ringG, 0, 0, 0, false); bead.rotation.y = a * Math.PI / 2; bead.translateX(.85); }
-  const coneMat = new THREE.MeshBasicMaterial({ color: 0xfff2b8, transparent: true, opacity: .13, side: THREE.DoubleSide, depthWrite: false });
-  const conePivot = new THREE.Group(); conePivot.rotation.x = -0.32; g.add(conePivot);
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1, 32, 1, true), coneMat); conePivot.add(cone);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.9, 32), new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: .22, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const j = {}, pv = (p, x, y, z) => { const q = new THREE.Group(); q.position.set(x, y, z); p.add(q); return q; };
+  j.pelvis = pv(root, 0, .95, 0);
+  mesh(new THREE.CapsuleGeometry(.16, .08, 4, 12), band, j.pelvis, 0, -.02, 0).scale.set(1.25, 1, .85);
+  j.torso = pv(j.pelvis, 0, 0, 0);
+  mesh(new THREE.CapsuleGeometry(.21, .44, 6, 16), suit, j.torso, 0, .36, 0).scale.set(1.05, 1, .76);
+  mesh(new THREE.BoxGeometry(.34, .22, .08), plate, j.torso, 0, .49, .12);
+  mesh(new THREE.BoxGeometry(.28, .022, .02), lineMat, j.torso, 0, .35, .165, false);
+  mesh(new THREE.BoxGeometry(.022, .2, .02), lineMat, j.torso, 0, .22, .16, false);
+  mesh(new THREE.TorusGeometry(.19, .03, 6, 20), band, j.torso, 0, .08, 0).rotation.x = Math.PI / 2;
+  mesh(new THREE.CylinderGeometry(.045, .05, .06, 12), band, j.torso, .27, .66, .03);
+  mesh(new THREE.SphereGeometry(.035, 10, 8), std(0xffffff, { emissive: 0xfff2c0, emissiveIntensity: 3 }), j.torso, .27, .67, .07, false);
+  j.neck = pv(j.torso, 0, .68, 0);
+  mesh(new THREE.CylinderGeometry(.06, .07, .12, 10), band, j.neck, 0, .03, 0);
+  mesh(new THREE.SphereGeometry(.17, 24, 18), plate, j.neck, 0, .2, 0).scale.set(.92, 1.25, 1);
+  const visor = mesh(new THREE.TorusGeometry(.158, .02, 6, 24, Math.PI * .7), iris, j.neck, 0, .22, 0, false); visor.rotation.set(Math.PI / 2, 0, Math.PI * .15); visor.scale.set(.95, 1, 1.02);
+  const ringG = pv(j.torso, 0, 1.0, 0);
+  mesh(new THREE.TorusGeometry(.35, .022, 8, 48), ringMat, ringG, 0, 0, 0, false).rotation.x = Math.PI / 2;
+  for (let a = 0; a < 4; a++) { const b = mesh(new THREE.SphereGeometry(.04, 8, 6), ringMat, ringG, 0, 0, 0, false); b.rotation.y = a * Math.PI / 2; b.translateX(.35); }
+  for (const side of [-1, 1]) {
+    const k = side < 0 ? 'L' : 'R';
+    const sh = j['sh' + k] = pv(j.torso, side * .29, .56, 0); sh.rotation.z = side * 6 * D;
+    mesh(new THREE.SphereGeometry(.085, 10, 8), plate, sh);
+    mesh(new THREE.CapsuleGeometry(.065, .27, 4, 10), suit, sh, 0, -.17, 0);
+    const el = j['el' + k] = pv(sh, 0, -.34, 0);
+    mesh(new THREE.SphereGeometry(.06, 8, 6), band, el);
+    mesh(new THREE.CapsuleGeometry(.058, .24, 4, 10), suit, el, 0, -.15, 0);
+    mesh(new THREE.SphereGeometry(.055, 10, 8), band, el, 0, -.34, .005).scale.set(.85, 1.15, 1);
+    const hip = j['hip' + k] = pv(j.pelvis, side * .12, 0, 0);
+    mesh(new THREE.CapsuleGeometry(.09, .33, 4, 10), suit, hip, 0, -.22, 0);
+    mesh(new THREE.BoxGeometry(.02, .28, .012), lineMat, hip, 0, -.22, .09, false);
+    const kn = j['kn' + k] = pv(hip, 0, -.45, 0);
+    mesh(new THREE.SphereGeometry(.075, 8, 6), band, kn);
+    mesh(new THREE.CapsuleGeometry(.075, .32, 4, 10), suit, kn, 0, -.21, 0);
+    mesh(new THREE.BoxGeometry(.13, .09, .28), band, kn, 0, -.44, .05);
+  }
+  const coneMat = new THREE.MeshBasicMaterial({ color: 0xfff2b8, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false });
+  const conePivot = new THREE.Group(); conePivot.rotation.order = 'YXZ'; conePivot.rotation.x = -TRK_CA; conePivot.position.set(.26, 1.78, .1); g.add(conePivot);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(.9, 1, 24, 1, true), coneMat); conePivot.add(cone);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: .22, depthWrite: false, blending: THREE.AdditiveBlending }));
   disc.rotation.x = -Math.PI / 2; scene.add(disc);
   g.traverse(o => { if (o.isMesh && o !== cone) o.castShadow = true; });
-  return { g, body, ringG, ringMat, iris, cone, conePivot, coneMat, disc };
+  return { g, root, j, ringG, ringMat, iris, lineMat, cone, conePivot, coneMat, disc, pose: { ...POSE0 }, phase: 0 };
+}
+function trackerPose(t, st, sp) {
+  const P = { ...POSE0 };
+  if (st === 'pause') return { pelvisY: .5, lean: 8, head: 25, hipL: 88, knL: 92, hipR: -8, knR: 118, shL: 12, shR: 12, elL: 25, elR: 25 };
+  if (st === 'capture') return { ...P, shR: 95, elR: 5, shL: 70, elL: 15, lean: 14 };
+  if (sp < .3) { P.shL = P.shR = 4; P.elL = P.elR = 8; return P; }
+  const g = sp < 4 ? GAIT.walk.map((v, i) => lerp(v, GAIT.run[i], clamp((sp - 2.5) / 1.5, 0, 1))) : GAIT.run.map((v, i) => lerp(v, GAIT.sprint[i], clamp((sp - 5) / 2.5, 0, 1)));
+  const s = Math.sin(t.phase), c = Math.cos(t.phase);
+  P.hipL = g[0] * s; P.hipR = -g[0] * s; P.knL = g[1] + g[2] * Math.max(0, -c); P.knR = g[1] + g[2] * Math.max(0, c);
+  P.shL = -g[3] * s * .8; P.shR = g[3] * s * .8; P.elL = P.elR = g[4] * .8; P.lean = st === 'chase' ? 18 : Math.min(g[5], 6); P.pelvisY = .95 - Math.abs(s) * .025;
+  return P;
 }
 const spots = [0, 1, 2].map(() => { const s = new THREE.SpotLight(0xfff2c0, 0, 20, .42, .5, 1.2); scene.add(s, s.target); return s; });
 
@@ -569,19 +649,19 @@ const AU = { ctx: null,
 };
 
 // ============ input ============
-const keys = {}; let camYaw = Math.PI, camPitch = .28, dragging = false, mapBig = false;
-addEventListener('keydown', e => { keys[e.code] = true; if (G.phase === 'play' || G.phase === 'standby') { if (e.code === 'KeyE') G.usePressed = true; if (e.code === 'KeyQ') G.scanPressed = true; if (e.code === 'KeyM') { mapBig = !mapBig; $('map').classList.toggle('big', mapBig); } if (e.code === 'KeyC') G.crouchToggle = true; } if (G.phase === 'opening' && (e.code === 'Space' || e.code === 'Enter')) G.skip = true; if (G.spectating) { if (['ArrowRight', 'KeyD', 'Space', 'KeyE'].includes(e.code)) G.specNext = true; if (['ArrowLeft', 'KeyA'].includes(e.code)) G.specIdx--; } });
+const keys = {}; let camYaw = Math.PI, camPitch = 0, camManualT = 99, dragging = false, mapBig = false;
+addEventListener('keydown', e => { keys[e.code] = true; if (G.phase === 'play' || G.phase === 'standby') { if (e.code === 'KeyE') G.usePressed = true; if (e.code === 'KeyQ') { if (G.ptrk) G.scanPressed = true; else G.itemPressed = true; } if (e.code === 'Tab') { e.preventDefault(); G.itemSwitch = true; } if (e.code === 'Digit1' || e.code === 'Digit2') G.itemSel = e.code === 'Digit1' ? 0 : 1; if (e.code === 'KeyM') { mapBig = !mapBig; $('map').classList.toggle('big', mapBig); } if (e.code === 'KeyC') G.crouchToggle = true; } if (G.phase === 'opening' && (e.code === 'Space' || e.code === 'Enter')) G.skip = true; if (G.spectating) { if (['ArrowRight', 'KeyD', 'Space', 'KeyE'].includes(e.code)) G.specNext = true; if (['ArrowLeft', 'KeyA'].includes(e.code)) G.specIdx--; } });
 addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 canvas.addEventListener('mousedown', e => { dragging = true; if (!isTouch && (G.phase === 'play' || G.phase === 'standby') && !document.pointerLockElement) { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } if (G.phase === 'opening') G.skip = true; if (G.spectating) G.specNext = true; });
 addEventListener('mouseup', () => dragging = false);
-addEventListener('mousemove', e => { if (document.pointerLockElement === canvas || dragging) { camYaw -= e.movementX * .004; camPitch = clamp(camPitch + e.movementY * .003, -.15, .9); } });
+addEventListener('mousemove', e => { if (document.pointerLockElement === canvas || dragging) { camYaw -= e.movementX * .004; camPitch = clamp(camPitch + e.movementY * .003, -20 * D, 40 * D); camManualT = 0; } });
 // touch
 const T = { stickId: null, sx: 0, sy: 0, mx: 0, my: 0, camId: null, cx: 0, cy: 0, sprint: false, use: false };
 if (isTouch) {
   $('touch').style.display = 'block'; const st = $('stick'), knob = st.querySelector('i');
   canvas.addEventListener('touchstart', e => { for (const t of e.changedTouches) { if (G.phase === 'opening') G.skip = true; if (t.clientX < innerWidth / 2 && T.stickId === null) { T.stickId = t.identifier; T.sx = t.clientX; T.sy = t.clientY; T.mx = T.my = 0; st.style.display = 'block'; st.style.left = (t.clientX - 60) + 'px'; st.style.top = (t.clientY - 60) + 'px'; } else if (T.camId === null) { T.camId = t.identifier; T.cx = t.clientX; T.cy = t.clientY; } } e.preventDefault(); }, { passive: false });
-  canvas.addEventListener('touchmove', e => { for (const t of e.changedTouches) { if (t.identifier === T.stickId) { let dx = t.clientX - T.sx, dy = t.clientY - T.sy; const l = Math.hypot(dx, dy); if (l > 60) { dx *= 60 / l; dy *= 60 / l; } T.mx = dx / 60; T.my = dy / 60; knob.style.left = (35 + dx) + 'px'; knob.style.top = (35 + dy) + 'px'; } else if (t.identifier === T.camId) { camYaw -= (t.clientX - T.cx) * .007; camPitch = clamp(camPitch + (t.clientY - T.cy) * .005, -.15, .9); T.cx = t.clientX; T.cy = t.clientY; } } e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('touchmove', e => { for (const t of e.changedTouches) { if (t.identifier === T.stickId) { let dx = t.clientX - T.sx, dy = t.clientY - T.sy; const l = Math.hypot(dx, dy); if (l > 60) { dx *= 60 / l; dy *= 60 / l; } T.mx = dx / 60; T.my = dy / 60; knob.style.left = (35 + dx) + 'px'; knob.style.top = (35 + dy) + 'px'; } else if (t.identifier === T.camId) { camYaw -= (t.clientX - T.cx) * .007; camPitch = clamp(camPitch + (t.clientY - T.cy) * .005, -20 * D, 40 * D); camManualT = 0; T.cx = t.clientX; T.cy = t.clientY; } } e.preventDefault(); }, { passive: false });
   const end = e => { for (const t of e.changedTouches) { if (t.identifier === T.stickId) { T.stickId = null; T.mx = T.my = 0; st.style.display = 'none'; knob.style.left = knob.style.top = '35px'; } if (t.identifier === T.camId) T.camId = null; } };
   canvas.addEventListener('touchend', end); canvas.addEventListener('touchcancel', end);
   const tb = (id, fn) => $(id).addEventListener('touchstart', e => { e.preventDefault(); fn(); }, { passive: false });
@@ -589,7 +669,9 @@ if (isTouch) {
   tb('tCrouch', () => { G.crouchToggle = true; });
   tb('tSprint', () => { T.sprint = !T.sprint; $('tSprint').classList.toggle('on', T.sprint); });
   tb('tMap', () => { mapBig = !mapBig; $('map').classList.toggle('big', mapBig); });
+  tb('tItem', () => { G.itemPressed = true; });
 }
+$('items').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); if (!el || !G.player) return; e.preventDefault(); const i = +el.dataset.i; if (G.player.sel === i) G.itemPressed = true; else G.player.sel = i; });
 function moveInput() { let x = 0, y = 0; if (keys.KeyW || keys.ArrowUp) y += 1; if (keys.KeyS || keys.ArrowDown) y -= 1; if (keys.KeyA || keys.ArrowLeft) x -= 1; if (keys.KeyD || keys.ArrowRight) x += 1;
   let mag = Math.hypot(x, y); if (mag > 0) { x /= mag; y /= mag; mag = 1; }
   if (isTouch && T.stickId !== null) { x = T.mx; y = -T.my; mag = Math.min(1, Math.hypot(x, y)); }
@@ -598,24 +680,33 @@ function moveInput() { let x = 0, y = 0; if (keys.KeyW || keys.ArrowUp) y += 1; 
 
 // ============ camera ============
 const camPos = new THREE.Vector3(0, 30, 60), camLook = new THREE.Vector3();
-function updateCamera(dt, fx, fz, fy, distBase) {
-  const fwd = [Math.sin(camYaw), Math.cos(camYaw)], right = [-Math.cos(camYaw), Math.sin(camYaw)];
-  const sh = .55; // shoulder offset
-  const px = fx + right[0] * sh, pz = fz + right[1] * sh;
-  let d = distBase;
-  const bx = px - fwd[0] * d * Math.cos(camPitch), bz = pz - fwd[1] * d * Math.cos(camPitch);
-  const th = segHit(px, pz, bx, bz, b => b.h > fy + Math.sin(camPitch) * d * .5);
-  if (th < 1) d = Math.max(1.2, d * th - .4);
-  const tx = px - fwd[0] * d * Math.cos(camPitch), tz = pz - fwd[1] * d * Math.cos(camPitch), ty = fy + .4 + Math.sin(camPitch) * d;
-  const k = Math.min(1, dt * 14); camPos.x = lerp(camPos.x, tx, k); camPos.y = lerp(camPos.y, ty, k); camPos.z = lerp(camPos.z, tz, k);
-  cam.position.copy(camPos); camLook.set(px + fwd[0] * 3, fy + .1, pz + fwd[1] * 3); cam.lookAt(camLook);
+// Auto-follow: swing behind the movement direction (about 0.4 s), unless the player turned the camera in the last 1.5 s.
+function followYaw(yaw, moving, dt) {
+  camManualT += dt;
+  if (camManualT < 1.5) return;
+  if (moving) { const d = angDiff(yaw, camYaw); camYaw += d * (1 - Math.exp(-dt / .14)) * Math.max(0, Math.cos(d)); }
+  camPitch = lerp(camPitch, 0, 1 - Math.exp(-dt / .5));
+}
+// o: {x, z, yaw, dist, h, ahead, lookH, fov, fixed}. Camera sits dist behind and h above, looking at a point `ahead` metres in front.
+function updateCamera(dt, o, snap) {
+  const yaw = o.yaw ?? camYaw, p = o.fixed ? 0 : camPitch;
+  const fx = Math.sin(yaw), fz = Math.cos(yaw);
+  let d = o.dist * Math.cos(p); const h = Math.max(.5, o.h + Math.sin(p) * o.dist);
+  const th = segHit(o.x, o.z, o.x - fx * d, o.z - fz * d, b => b.h > 1.2);
+  if (th < 1) d = Math.max(1.2, d * th - .3);
+  const k = snap ? 1 : 1 - Math.exp(-dt * 12);
+  camPos.x = lerp(camPos.x, o.x - fx * d, k); camPos.y = lerp(camPos.y, h, k); camPos.z = lerp(camPos.z, o.z - fz * d, k);
+  const lx = o.x + fx * o.ahead, lz = o.z + fz * o.ahead, ly = o.lookH - Math.sin(p) * o.ahead * .5;
+  camLook.x = lerp(camLook.x, lx, k); camLook.y = lerp(camLook.y, ly, k); camLook.z = lerp(camLook.z, lz, k);
+  cam.position.copy(camPos); cam.lookAt(camLook);
+  const f = lerp(cam.fov, o.fov || 60, 1 - Math.exp(-dt * 5)); if (Math.abs(f - cam.fov) > .01) { cam.fov = f; cam.updateProjectionMatrix(); }
 }
 
 // ============ game state ============
 const DIFF = { easy: { fov: 100, vs: 18, vc: 9, chase: 6.8, search: 6, share: false, react: .7, pm: .9 }, normal: { fov: 120, vs: 25, vc: 12, chase: 7.5, search: 10, share: false, react: .5, pm: 1 }, hard: { fov: 140, vs: 32, vc: 16, chase: 8.2, search: 15, share: true, react: .3, pm: 1.1 } };
 const NAMES = ['ハル', 'ソラ', 'ミナト', 'ユイ', 'カイ', 'リン', 'ナギ', 'トワ', 'アオ', 'メイ', 'ヒナタ'];
-const settings = { time: 300, diff: 'normal' };
-const G = { phase: 'title', mode: 'runner', runners: [], trackers: [], t: 0, news: [], missions: [], dyn: [], later: [], net: null, isHost: true, scores: {} };
+const settings = { time: 300, diff: 'normal', items: 'std' };
+const G = { phase: 'title', mode: 'runner', runners: [], trackers: [], t: 0, news: [], missions: [], dyn: [], later: [], net: null, isHost: true, scores: {}, itemBoxes: [], smokes: [], decoys: [], realT: 0 };
 const RATE = 100;
 const bounty = () => Math.floor(G.t * RATE * G.mult + G.bonus);
 const isLive = r => r.state === 'alive' || r.state === 'hiding';
@@ -623,7 +714,7 @@ const alive = () => G.runners.filter(isLive);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nm = r => (!G.net && r.isPlayer) ? 'あなた' : r.name;
 const RS = ['alive', 'hiding', 'using', 'caught', 'benched', 'cashing', 'cashed', 'escaped', 'gone'];
-const TS = ['wait', 'spawn', 'patrol', 'chase', 'search', 'investigate', 'capture'];
+const TS = ['wait', 'spawn', 'patrol', 'chase', 'search', 'investigate', 'capture', 'pause'];
 const rCode = r => r.state === 'alive' && r.useT > 0 ? 2 : Math.max(0, RS.indexOf(r.state));
 const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 function later(dl, fn, any) { G.later.push({ at: G.t + dl, fn, any }); }
@@ -632,13 +723,13 @@ function news(text) { G.news.unshift({ text, t: performance.now() }); if (G.news
 function centerMsg(html, dur = 2.2) { $('center').innerHTML = html; G.centerT = dur; $('center').style.opacity = 1; }
 
 function makeRunnerEnt(id, name, color, isPlayer) {
-  const { root, j } = buildRunner(color); scene.add(root);
-  return { id, name, color, isPlayer, human: false, peer: null, remote: false, net: false, lastAct: 0, x: 0, z: 0, yaw: 0, vx: 0, vz: 0, speed: 0, stamina: 100, tired: 0, crouch: false, state: 'alive', useT: 0, useDur: 0, phase: 0, noise: 0, invul: 0, phoneT: 0, carry: null, key: false,
+  const { root, j, mats } = buildRunner(color); scene.add(root);
+  return { mats, inv: [null, null], sel: 0, fx: [0, 0, 0, 0, 0, 0, 0], cd: [0, 0, 0, 0, 0, 0, 0], itemT: 0, itemK: -1, id, name, color, isPlayer, human: false, peer: null, remote: false, net: false, lastAct: 0, x: 0, z: 0, yaw: 0, vx: 0, vz: 0, speed: 0, stamina: 100, tired: 0, crouch: false, state: 'alive', useT: 0, useDur: 0, phase: 0, noise: 0, invul: 0, phoneT: 0, carry: null, key: false,
     model: root, j, pose: { ...POSE0 }, hideSpot: null, hideSince: 0, outcome: null, amount: 0, aliveTime: 0, missions: 0, ai: { task: null, path: null, pi: 0, think: 0, greed: rand(.55, 1.25), hideFor: 0 } };
 }
 function makeTrackerEnt(isPlayer = false) {
-  const d = buildDrone(); scene.add(d.g);
-  return { ...d, id: ++G.trkSeq, isPlayer, peer: null, remote: false, net: false, x: HANGAR.x, z: HANGAR.z - 1.5, y: 0, yaw: Math.PI, look: Math.PI, state: 'spawn', st: 0, target: null, last: null, path: null, pi: 0, notice: 0, think: Math.random(), bob: Math.random() * 6, seeing: false, captures: 0, energy: 1, rest: 0, scanCD: 0, vx: 0, vz: 0, cool: 0 };
+  const d = buildTrackerModel(); scene.add(d.g);
+  return { ...d, id: ++G.trkSeq, isPlayer, peer: null, remote: false, net: false, x: HANGAR.x, z: HANGAR.z + .3, speed: 0, pauseT: 0, yaw: Math.PI, look: Math.PI, state: 'spawn', st: 0, target: null, last: null, path: null, pi: 0, notice: 0, think: Math.random(), bob: Math.random() * 6, seeing: false, captures: 0, energy: 1, rest: 0, scanCD: 0, vx: 0, vz: 0, cool: 0 };
 }
 function removeTracker(t) { scene.remove(t.g); scene.remove(t.disc); G.trackers.splice(G.trackers.indexOf(t), 1); }
 function addTag(r) { const d = document.createElement('div'); d.className = 'tag'; d.textContent = r.name + (G.net && !r.human ? '（AI）' : ''); $('tags').appendChild(d); r.tag = d; }
@@ -646,6 +737,10 @@ function clearWorld() {
   for (const r of G.runners) scene.remove(r.model);
   for (const t of G.trackers) { scene.remove(t.g); scene.remove(t.disc); }
   for (const o of G.dyn || []) scene.remove(o);
+  for (const b of G.itemBoxes || []) scene.remove(b.g);
+  for (const x of G.smokes || []) scene.remove(x.g);
+  for (const x of G.decoys || []) scene.remove(x.model);
+  G.itemBoxes = []; G.smokes = []; G.decoys = [];
   for (let i = boxes.length - 1; i >= 0; i--) if (boxes[i].dyn) boxes.splice(i, 1);
   for (const h of hides) h.occ = null;
   $('tags').innerHTML = '';
@@ -657,7 +752,9 @@ function clearWorld() {
 function startGame(mode, net = null) {
   clearWorld();
   Object.assign(G, { mode, phase: 'opening', phaseT: 0, t: 0, T: settings.time, D: DIFF[settings.diff], mult: 1, bonus: 0, runners: [], trackers: [], news: [], missions: [], dyn: [], addStopped: false, nextAdd: 0, final: false, centerT: 0, score: 0, skip: false, ended: false, ghosts: [], later: [], realT: 0, scanT: 0, usePressed: false, scanPressed: false, crouchToggle: false, schedule: [], terminals: [], trkSeq: 0, missionSeq: 0,
-    net, isHost: !net || net.role === 'host', gid: net ? net.gid : 0, roster: net ? net.roster : null, scores: {}, specIdx: 0, specNext: false, spectating: false, localCaughtT: 0, lastMr: null, lastW: null, hostMissing: 0, standby: 5, player: null, ptrk: null });
+    net, isHost: !net || net.role === 'host', gid: net ? net.gid : 0, roster: net ? net.roster : null, scores: {}, specIdx: 0, specNext: false, spectating: false, localCaughtT: 0, lastMr: null, lastW: null, hostMissing: 0, standby: 5, player: null, ptrk: null,
+    itemBoxes: [], smokes: [], decoys: [], boxSeq: 0, boxQ: [], itemSeq: 0, boxInit: false, itemsOn: net && net.role === 'client' ? !!net.w.io : (ITEM_MULT[settings.items] ?? 1) > 0, rareAt: Math.min(300, settings.time / 3), itoast: null, itemPressed: false, itemSwitch: false, itemSel: -1 });
+  cam.fov = 60; cam.updateProjectionMatrix(); camPitch = 0; camManualT = 99;
   G.addEvery = G.T / 5; G.maxTrk = 8;
   const tc = net && net.role === 'client' ? net.w.tm : [...TCAND].sort(() => Math.random() - .5).slice(0, 2);
   G.terminals = tc.map(([x, z]) => { const m = terminalMesh(x, z); G.dyn.push(m.g); const b = solid(x, z, .8, .6, 2, { dyn: true }); return { x, z, ...m, b }; });
@@ -691,8 +788,8 @@ function startGame(mode, net = null) {
   camYaw = Math.PI; for (const id of ['title', 'result', 'lobby']) $(id).style.display = 'none'; $('hud').style.display = 'block';
   $('vision').style.display = mode === 'tracker' ? 'block' : 'none'; $('scan').style.display = mode === 'tracker' ? 'block' : 'none';
   $('meterLabel').textContent = mode === 'tracker' ? 'ダッシュエネルギー' : 'スタミナ';
-  $('tCrouch').style.display = mode === 'tracker' ? 'none' : 'flex'; $('tUse').textContent = mode === 'tracker' ? 'スキャン' : '使う';
-  $('hint').textContent = (mode === 'runner' ? 'WASD 移動 ・ Shift 疾走 ・ C しゃがむ ・ E 使う ・ M マップ ・ クリックでマウス固定' : 'WASD 移動 ・ Shift ダッシュ ・ Q スキャン ・ M マップ ・ ランナーに触れて確保') + (net && mode === 'runner' ? ' ・ 捕まったら ←→ で観戦切替' : '');
+  $('tCrouch').style.display = mode === 'tracker' ? 'none' : 'flex'; $('tItem').style.display = mode === 'tracker' || !G.itemsOn ? 'none' : 'flex'; $('tUse').textContent = mode === 'tracker' ? 'スキャン' : '使う';
+  $('hint').textContent = (mode === 'runner' ? 'WASD 移動 ・ Shift 疾走 ・ C しゃがむ ・ E 使う ・ Q アイテム ・ Tab 切替 ・ M マップ ・ クリックでマウス固定' : 'WASD 移動 ・ Shift ダッシュ ・ Q スキャン ・ M マップ ・ ランナーに触れて確保') + (net && mode === 'runner' ? ' ・ 捕まったら ←→ で観戦切替' : '');
   $('hint').style.opacity = 1; $('spec').style.display = 'none';
   AU.init(); if (AU.ctx && AU.ctx.state === 'suspended') AU.ctx.resume();
   if (G.isHost) news(mode === 'runner' ? 'ゲーム開始前。散らばって身を隠そう' : 'トラッカーとしてランナーを確保せよ');
@@ -778,6 +875,7 @@ function interactionFor(r) {
   if (m && m.type === 'rescue') { if (!m.key.holder && dist(r, m.key) < 1.8) return { label: '鍵を拾う', dur: 0, k: 'key' }; if (m.key.holder === r && dist(r, BENCH) < 5.2) return { label: 'ベンチを開ける', dur: 2, k: 'bench' }; }
   if (m && m.type === 'post') { if (!m.pk.holder && !r.carry && dist(r, m.pk) < 1.8) return { label: '荷物を拾う', dur: 0, k: 'pick' }; if (m.pk.holder === r && dist(r, m.dst) < 2.5) return { label: '荷物を届ける', dur: 0, k: 'deliver' }; }
   if (!G.final) for (const t of G.terminals) if (dist(r, t) < 2.2) return { label: 'キャッシュアウト', dur: 3, k: 'cash', tgt: t };
+  if (G.itemsOn && r.inv[0] != null && r.inv[1] != null && r.state === 'alive') for (const b of G.itemBoxes) if (Math.hypot(r.x - b.x, r.z - b.z) < 1.6 && !r.inv.includes(b.type)) return { label: ITEMS[r.inv[r.sel]].n + ' を ' + ITEMS[b.type].n + ' に入れ替え', dur: 0, k: 'ix' + r.sel + '_' + b.id };
   if (!r.carry && !r.key) for (let i = 0; i < hides.length; i++) { const h = hides[i]; if (!h.occ && Math.hypot(r.x - h.ex, r.z - h.ez) < 2 + (h.name === '植え込み' ? .6 : 0)) return { label: h.name + 'に隠れる', dur: .5, k: 'hide' + i }; }
   return null;
 }
@@ -792,6 +890,9 @@ function doAct(r, k, remote) {
   else if (k === 'pick' && m && m.type === 'post') { if (!m.pk.holder && !r.carry && dist(r, m.pk) < 1.8 + tol) { m.pk.holder = r; r.carry = m.pk; r.j.pkg.visible = true; } }
   else if (k === 'deliver' && m && m.type === 'post') { if (m.pk.holder === r && dist(r, m.dst) < 2.5 + tol) endMission(m, true, r); }
   else if (k === 'cash' && !G.final) { if (G.terminals.some(t => dist(r, t) < 2.2 + tol)) cashOut(r); }
+  else if (k.startsWith('ix')) { const [sl, id] = k.slice(2).split('_').map(Number), b = G.itemBoxes.find(q => q.id === id);
+    if (b && (sl === 0 || sl === 1) && r.state === 'alive' && r.inv[sl] != null && !r.inv.includes(b.type) && Math.hypot(r.x - b.x, r.z - b.z) < 1.6 + tol) { const old = r.inv[sl]; r.inv[sl] = b.type; setBoxType(b, old); if (r.isPlayer) gotItem(sl, r.inv[sl]); } }
+  else if (k.startsWith('it') && k.length === 4) { const sl = +k[2], ty = +k[3]; if (sl === 0 || sl === 1) useItemNow(r, sl, ty); }
 }
 function act(r, k) { if (G.isHost || k === 'unhide' || k.startsWith('hide')) doAct(r, k); else { NET.actN++; NET.act = { g: G.gid, n: NET.actN, k }; } }
 function beginUse(r, it) { if (it.dur === 0) { act(r, it.k); return; } r.useT = it.dur; r.useDur = it.dur; r.useAct = () => act(r, it.k); r.vx = r.vz = 0; if (it.tgt) r.yaw = Math.atan2(it.tgt.x - r.x, it.tgt.z - r.z); }
@@ -804,6 +905,11 @@ function cashOut(r) {
 }
 function localCaught(r) { G.localCaughtT = 3; centerMsg('確保<small>失った賞金 ' + fmt(r.lost || 0) + (G.net ? '<br>ベンチから観戦。仲間の救出を待とう' : '') + '</small>', 3); }
 function capture(trk, r) {
+  if (r.fx && r.fx[6] > 0) { // shield cancels one capture, then 2 s of invulnerability
+    r.fx[6] = 0; r.cd[6] = 10; r.invul = 2; trk.target = null; if (!trk.isPlayer && !trk.peer) { trk.state = 'search'; trk.st = 2; }
+    ringFx(r.x, 1, r.z, 0xf3dc8a, .8, 2.6, .8); AU.tone(980, .3, 'triangle', .12, 520); news(nm(r) + 'のシールドが確保を防いだ');
+    if (r.isPlayer) centerMsg('シールド発動<small>2秒間 無敵</small>', 1.6); return; }
+  clearItems(r);
   if (r.state === 'hiding') { if (r.hideSpot) r.hideSpot.occ = null; r.hideSpot = null; r.model.visible = true; }
   r.useT = 0; r.amount = 0; r.lost = bounty(); r.outcome = 'caught'; r.state = 'caught'; r.caughtT = 1.5; r.vx = r.vz = 0; r.aliveTime = G.t;
   trk.state = 'capture'; trk.st = 1.6; trk.captures++; trk.target = null;
@@ -818,6 +924,179 @@ function addTracker() {
   if (aiTrackers() >= G.maxTrk + 3) return;
   const t = makeTrackerEnt(false); t.x = HANGAR.x + rand(-3, 3); t.z = HANGAR.z - 1.5; G.trackers.push(t);
   pillarFx(t.x, t.z, 0x33d6ff, 2.2, 7); news('トラッカーが1体放たれた'); AU.tone(220, .6, 'sawtooth', .06, 440);
+}
+
+// ============ items ============
+// 0 boost, 1 drink, 2 cloak, 3 smoke, 4 decoy, 5 freeze (rare), 6 shield (rare)
+const ITEMS = [
+  { n: 'ブースト', s: '加速', col: 0x4ade80, dur: 10 },
+  { n: 'ドリンク', s: '回復', col: 0x4ade80, dur: 8 },
+  { n: 'クローク', s: '透明', col: 0xb07cff, dur: 8 },
+  { n: 'スモーク', s: '煙幕', col: 0xff9a3c, dur: 10 },
+  { n: 'デコイ', s: '分身', col: 0xff9a3c, dur: 6 },
+  { n: 'フリーズ', s: '停止', col: 0xff9a3c, dur: 3, rare: 1 },
+  { n: 'シールド', s: '防御', col: 0xf3dc8a, dur: 30, rare: 1 },
+];
+const ITEM_MULT = { off: 0, low: .6, std: 1, high: 1.5 };
+const hexc = c => '#' + c.toString(16).padStart(6, '0');
+// ~30 candidate points, spread out; open roads and the hangar surroundings count as dangerous
+const ITEM_CAND = (() => {
+  const pool = [...patrolNodes, ...PCAND, ...alleyCenters.map(([x, z]) => [x + 7, z - 7])].filter(([x, z]) => freeAt(x, z) && Math.hypot(x - HANGAR.x, z - HANGAR.z) > 10 && Math.hypot(x - BENCH.x, z - BENCH.z) > 6);
+  let sd = 777; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(rr() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
+  const out = []; for (const p of pool) { if (out.length >= 30) break; if (out.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 11)) out.push(p); }
+  return out.map(([x, z]) => ({ x, z, danger: Math.hypot(x - HANGAR.x, z - HANGAR.z) < 32 || ROADS.some(r => Math.abs(x - r) < 4.5 || Math.abs(z - r) < 4.5) }));
+})();
+const IB = { ped: new THREE.CylinderGeometry(.55, .62, .22, 6), cap: new THREE.CapsuleGeometry(.26, .3, 6, 14), core: new THREE.IcosahedronGeometry(.15, 0), pil: new THREE.CylinderGeometry(.4, .4, 5, 20, 1, true), mats: {} };
+function ibMats(k) { const c = ITEMS[k].col; return IB.mats[k] || (IB.mats[k] = {
+  cap: new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: .32, roughness: .05, clearcoat: 1, emissive: c, emissiveIntensity: .25, depthWrite: false }),
+  core: new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.8 }),
+  pil: new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }) }); }
+function boxMesh(x, z, k) {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  mesh(IB.ped, std(0x39404a, { metalness: .5, roughness: .4 }), g, 0, .11, 0);
+  const fl = new THREE.Group(); fl.position.y = 1; g.add(fl);
+  const m = ibMats(k), cap = mesh(IB.cap, m.cap, fl, 0, 0, 0, false), core = mesh(IB.core, m.core, fl, 0, 0, 0, false);
+  const pil = new THREE.Mesh(IB.pil, m.pil); pil.position.y = 2.6; g.add(pil);
+  scene.add(g); return { g, fl, cap, core, pil };
+}
+function setBoxType(b, k) { b.type = k; const m = ibMats(k); b.cap.material = m.cap; b.core.material = m.core; b.pil.material = m.pil; }
+function makeBox(id, x, z, k, ci = -1) { const b = { id, ci, x, z, type: k, ...boxMesh(x, z, k) }; G.itemBoxes.push(b); return b; }
+function removeBox(b) { scene.remove(b.g); const i = G.itemBoxes.indexOf(b); if (i >= 0) G.itemBoxes.splice(i, 1); }
+function itemTarget() { const m = ITEM_MULT[settings.items] ?? 1; if (!m) return 0; return Math.max(Math.round(4 * m), Math.round(alive().length * .6 * m)); }
+function pickItemType(c) {
+  const rare = G.t >= G.rareAt, w = c.danger ? [1, 1, 3, 2, 2, 3, 3] : [3, 3, 2, 2, 2, 1, 1];
+  const ws = w.map((v, i) => ITEMS[i].rare && !rare ? 0 : v); let r = Math.random() * ws.reduce((a, b) => a + b);
+  for (let i = 0; i < 7; i++) { r -= ws[i]; if (r <= 0) return i; } return 0;
+}
+function spawnBox(avoid = -1) {
+  const used = new Set(G.itemBoxes.map(b => b.ci));
+  const opts = ITEM_CAND.map((c, i) => i).filter(i => !used.has(i) && i !== avoid && !G.runners.some(r => isLive(r) && Math.hypot(r.x - ITEM_CAND[i].x, r.z - ITEM_CAND[i].z) < 8));
+  if (!opts.length) return false; const ci = pick(opts), c = ITEM_CAND[ci];
+  makeBox(++G.boxSeq, c.x, c.z, pickItemType(c), ci); return true;
+}
+function itemDirector() { // host
+  if (!G.itemsOn) return;
+  const tgt = itemTarget();
+  if (!G.boxInit) { G.boxInit = true; for (let i = 0; i < tgt; i++) if (!spawnBox()) G.boxQ.push({ at: G.t + 5, ci: -1 }); return; }
+  if (G.final) return; // no new boxes in the last 60 s
+  for (let i = G.boxQ.length - 1; i >= 0; i--) if (G.t >= G.boxQ[i].at) { const q = G.boxQ.splice(i, 1)[0]; if (G.itemBoxes.length < tgt && !spawnBox(q.ci)) G.boxQ.push({ at: G.t + 5, ci: q.ci }); }
+}
+function itemPickups() { // host: touching a box picks it up when a slot is free and it is not a duplicate
+  for (let i = G.itemBoxes.length - 1; i >= 0; i--) { const b = G.itemBoxes[i];
+    for (const r of G.runners) {
+      if (r.state !== 'alive' || Math.hypot(r.x - b.x, r.z - b.z) > 1.3 || r.inv.includes(b.type)) continue;
+      const s = r.inv[0] == null ? 0 : r.inv[1] == null ? 1 : -1; if (s < 0) continue;
+      r.inv[s] = b.type; if (r.inv[r.sel] == null) r.sel = s;
+      removeBox(b); G.boxQ.push({ at: G.t + 60, ci: b.ci });
+      if (r.isPlayer) gotItem(s, b.type);
+      break;
+    } }
+}
+function itoast(text) { G.itoast = { text, until: G.realT + 2.2 }; }
+function gotItem(s, k) { AU.tone(1320, .12, 'triangle', .12); setTimeout(() => AU.tone(1760, .14, 'triangle', .1), 90); G.flashS = s; G.flashUntil = G.realT + .5; itoast(ITEMS[k].n + ' を手に入れた'); }
+function itemBlock(r, s, ignoreUse) {
+  const k = r.inv[s]; if (k == null) return 'アイテムを持っていない';
+  if (!isLive(r)) return '今は使えない';
+  if (r.state === 'hiding' && k !== 2) return '隠れている間は使えない';
+  if (r.useT > 0) return '操作中は使えない';
+  if (!ignoreUse && r.itemT > 0) return '使用中';
+  if (r.fx[k] > 0) return ITEMS[k].n + 'は効果中';
+  if (r.cd[k] > 0) return ITEMS[k].n + 'はあと' + Math.ceil(r.cd[k]) + '秒';
+  return null;
+}
+// start using the selected item (0.3 s). Host applies it at the end; a client asks the host.
+function tryItem(r) {
+  if (r.inv[r.sel] == null && r.inv[1 - r.sel] != null) r.sel = 1 - r.sel;
+  const s = r.sel, why = itemBlock(r, s); if (why) { if (r.isPlayer) { itoast(why); AU.tone(200, .12, 'square', .05); } return false; }
+  const k = r.inv[s]; r.itemT = .3; r.itemK = k;
+  if (r.state === 'hiding') act(r, 'unhide');
+  if (G.isHost) r.itemFire = () => useItemNow(r, s, k);
+  else { NET.actN++; NET.act = { g: G.gid, n: NET.actN, k: 'it' + s + k }; r.itemFire = null; r.inv[s] = null; r.pend = { s, k, until: G.realT + 1.2 }; }
+  return true;
+}
+function useItemNow(r, s, k) { // host only
+  if (r.inv[s] !== k) return;
+  if (r.state === 'hiding' && k === 2) unhide(r);
+  if (itemBlock(r, s, true)) return;
+  r.inv[s] = null; r.fx[k] = ITEMS[k].dur;
+  if (r.inv[r.sel] == null && r.inv[1 - r.sel] != null) r.sel = 1 - r.sel;
+  const c = ITEMS[k].col;
+  if (k === 1) { r.stamina = 100; r.tired = 0; }
+  if (k === 3) { const fx = Math.sin(r.yaw), fz = Math.cos(r.yaw), th = segHit(r.x, r.z, r.x + fx * 10, r.z + fz * 10, b => b.h > 1.5), d = Math.max(1, 10 * th - .6); spawnSmoke(++G.itemSeq, r.x + fx * d, r.z + fz * d, 10); }
+  if (k === 4) spawnDecoy(r);
+  if (k === 5) { let n = 0; for (const t of G.trackers) if (!['wait', 'spawn'].includes(t.state) && dist(t, r) < 8) { t.pauseT = 3; n++; } ringFx(r.x, .4, r.z, c, 1, 8, .9); news(nm(r) + 'がフリーズを使った（' + n + '体停止）'); }
+  ringFx(r.x, 1, r.z, c, .6, 1.6, .5);
+  if (r.isPlayer) { itoast(ITEMS[k].n + ' を使った'); AU.tone(740, .18, 'triangle', .12, 1100); }
+}
+function itemTick(r, dt) {
+  if (r.itemT > 0) { r.itemT -= dt; if (r.itemT <= 0) { r.itemT = 0; const f = r.itemFire; r.itemFire = null; if (f && isLive(r)) f(); } }
+  for (let k = 0; k < 7; k++) {
+    if (r.fx[k] > 0) { r.fx[k] -= dt * (k === 2 && r.speed > 5.5 ? 2 : 1); if (r.fx[k] <= 0) { r.fx[k] = 0; r.cd[k] = 10; } }
+    else if (r.cd[k] > 0) r.cd[k] = Math.max(0, r.cd[k] - dt);
+  }
+}
+const fxMask = r => (r.fx[0] > 0 ? 1 : 0) | (r.fx[1] > 0 ? 2 : 0) | (r.fx[2] > 0 ? 4 : 0) | (r.fx[6] > 0 ? 8 : 0);
+function clearItems(r) { r.inv = [null, null]; r.fx.fill(0); r.cd.fill(0); r.itemT = 0; r.itemFire = null; }
+// ---- smoke ----
+const SMK_GEO = new THREE.SphereGeometry(1, 20, 14);
+function spawnSmoke(id, x, z, left) {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xcfcbc6, roughness: 1, transparent: true, opacity: .9, depthWrite: false });
+  for (let i = 0; i < 16; i++) { const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * 4.3, sc = rand(1.6, 2.7); const m = new THREE.Mesh(SMK_GEO, mat); m.position.set(Math.cos(a) * rr, rand(.9, 3.3), Math.sin(a) * rr); m.scale.setScalar(sc); g.add(m); }
+  scene.add(g); const s = { id, x, z, left, age: 0, g, mat }; G.smokes.push(s); ringFx(x, .3, z, 0xff9a3c, .5, 6, .8); AU.tone(160, .5, 'sawtooth', .05, 80); return s;
+}
+function updSmokes(dt) {
+  for (let i = G.smokes.length - 1; i >= 0; i--) { const s = G.smokes[i]; s.left -= dt; s.age += dt;
+    s.g.scale.setScalar(.3 + .7 * Math.min(1, s.age / .6)); s.mat.opacity = .9 * clamp(s.left / 1.5, 0, 1); s.g.rotation.y += dt * .1;
+    if (s.left <= 0 && G.isHost) { scene.remove(s.g); G.smokes.splice(i, 1); } }
+}
+// ---- decoy: a running copy of its owner that draws trackers away ----
+function makeDecoy(nid, x, z, yaw, color) {
+  const { root, j } = buildRunner(color); scene.add(root);
+  return { id: 'd' + nid, nid, isDecoy: true, x, z, yaw, color, left: 6, state: 'alive', invul: 0, crouch: false, noise: 8, speed: 5, phase: 0, useT: 0, tired: 0, phoneT: 0, carry: null, itemT: 0, fx: [0, 0, 0, 0, 0, 0, 0], model: root, j, pose: { ...POSE0 } };
+}
+function spawnDecoy(r) {
+  const d = makeDecoy(++G.itemSeq, r.x, r.z, r.yaw, r.color); G.decoys.push(d);
+  for (const t of G.trackers) if (t.state === 'chase' && t.target === r) { t.target = d; t.last = { x: d.x, z: d.z }; }
+  pillarFx(r.x, r.z, 0xff9a3c, .8, 3);
+}
+function popDecoy(d) { if (d.state === 'gone') return; d.state = 'gone'; scene.remove(d.model); ringFx(d.x, 1, d.z, 0xff9a3c, 1, .3, .5); const i = G.decoys.indexOf(d); if (i >= 0) G.decoys.splice(i, 1); }
+function stepDecoys(dt) { // host
+  for (const d of [...G.decoys]) {
+    d.left -= dt; if (d.left <= 0) { popDecoy(d); continue; }
+    if (!freeAt(d.x + Math.sin(d.yaw) * 1.6, d.z + Math.cos(d.yaw) * 1.6)) { for (const a of [.8, -.8, 1.6, -1.6, 2.4, -2.4, Math.PI]) { const y = d.yaw + a * (d.turnS || 1); if (freeAt(d.x + Math.sin(y) * 2, d.z + Math.cos(y) * 2)) { d.yaw = y; break; } } d.turnS = Math.random() < .5 ? 1 : -1; }
+    const ox = d.x, oz = d.z; d.x += Math.sin(d.yaw) * 5 * dt; d.z += Math.cos(d.yaw) * 5 * dt; collide(d, .35);
+    d.speed = Math.hypot(d.x - ox, d.z - oz) / Math.max(dt, 1e-6);
+  }
+}
+function animDecoys(dt) {
+  for (const d of G.decoys) {
+    if (d.tx !== undefined) { const k = Math.min(1, dt * 10); d.x = lerp(d.x, d.tx, k); d.z = lerp(d.z, d.tz, k); d.yaw += angDiff(d.tyaw, d.yaw) * k; d.speed = 5; }
+    d.phase += dt * Math.PI * 2 * d.speed / 3.4;
+    const tp = targetPose(d, dt), k = Math.min(1, dt * 12); for (const key in tp) d.pose[key] = lerp(d.pose[key], tp[key], k);
+    applyPose(d.j, d.pose); d.model.position.set(d.x, 0, d.z); d.model.rotation.y = d.yaw;
+  }
+}
+function animBoxes() { const t = performance.now() / 1000; for (const b of G.itemBoxes) { b.fl.position.y = 1 + Math.sin(t * Math.PI * 2 / 1.5) * .08; b.fl.rotation.y = t * Math.PI; } }
+// ---- AI runners: use items when a tracker is hot on their heels ----
+function aiItems(r, th, dt) {
+  const ai = r.ai; ai.itemT = (ai.itemT || 0) - dt;
+  if (ai.itemT > 0 || r.itemT > 0 || (r.inv[0] == null && r.inv[1] == null)) return;
+  ai.itemT = .5;
+  const has = k => r.inv.indexOf(k), ok = k => has(k) >= 0 && !(r.fx[k] > 0) && !(r.cd[k] > 0);
+  let want = -1;
+  if (th && th.hot) {
+    if (th.d < 6 && ok(6)) want = 6;
+    else if (th.d < 7 && ok(5)) want = 5;
+    else if (th.d < 12 && ok(3)) want = 3;
+    else if (th.d < 14 && ok(4)) want = 4;
+    else if (ok(2)) want = 2;
+    else if (ok(0)) want = 0;
+    else if (r.stamina < 40 && ok(1)) want = 1;
+    if (want >= 0 && Math.random() < .45) want = -1; // hesitate sometimes
+  } else if (r.tired > 0 && ok(1)) want = 1;
+  if (want < 0) return; r.sel = has(want); tryItem(r);
 }
 
 // ============ runner update ============
@@ -840,8 +1119,10 @@ function stepRunner(r, dt, inp) {
   else if (inp.sprint && !r.carry && r.stamina > 0 && moving) target = 6.5;
   else if (inp.walk || inp.mag < .55) target = 2;
   else target = 4.5;
+  if (r.fx[0] > 0 && target >= 4.5) target *= 1.2; // boost
   target *= moving ? Math.min(1, inp.mag * 1.4) : 0;
-  if (target > 6) { r.stamina -= 20 * dt; if (r.stamina <= 0) { r.stamina = 0; r.tired = 3; if (r.isPlayer) centerMsg('息切れ…<small>3秒間は歩くだけ</small>', 1.5); } }
+  if (target > 6 && r.fx[1] > 0) r.stamina = 100; // drink: no drain
+  else if (target > 6) { r.stamina -= 20 * dt; if (r.stamina <= 0) { r.stamina = 0; r.tired = 3; if (r.isPlayer) centerMsg('息切れ…<small>3秒間は歩くだけ</small>', 1.5); } }
   else if (r.crouch) r.stamina = Math.min(100, r.stamina + 35 * dt);
   else if (target < 3) r.stamina = Math.min(100, r.stamina + 15 * dt);
   const dx = moving ? inp.x / Math.max(inp.mag, 1e-6) * target : 0, dz = moving ? inp.z / Math.max(inp.mag, 1e-6) * target : 0;
@@ -876,6 +1157,9 @@ function animRunner(r, dt) {
   if (r.state !== 'cashing') r.model.scale.y = 1;
   if (r.state === 'alive') r.model.visible = r.invul > 0 ? Math.floor(r.invul * 5) % 2 === 0 : true;
   r.j.pkg.visible = !!r.carry;
+  const cl = r.fx[2] > 0 && isLive(r);
+  if (r.cloakOn !== cl) { r.cloakOn = cl; for (const m of r.mats) { m.transparent = cl; m.opacity = cl ? (r.isPlayer ? .4 : .28) : 1; m.depthWrite = !cl; m.needsUpdate = true; } }
+  if (r.j.shield) { const on = r.fx[6] > 0 && r.state === 'alive'; r.j.shield.visible = on; if (on) r.j.shield.material.opacity = .16 + Math.sin(performance.now() / 180) * .05; }
 }
 // ---- AI runner brain ----
 function threatFor(r) { let best = null, bd = 1e9; for (const t of G.trackers) { if (t.state === 'spawn' || t.state === 'wait') continue; const d = dist(r, t); const aware = (t.target === r && t.state === 'chase') || (d < 32 && losClear(t, r)); if (aware && d < bd) { bd = d; best = t; } } return best ? { t: best, d: bd, hot: best.state === 'chase' && (best.target === r || !!best.peer) } : null; }
@@ -885,6 +1169,7 @@ function aiRunner(r, dt) {
   if (!isLive(r) || r.useT > 0) { if (r.useT > 0) { const th = threatFor(r); if (th && th.d < 5) { r.useT = 0; r.useAct = null; } } return inp; }
   ai.think -= dt;
   const th = threatFor(r);
+  if (r.state === 'alive' && G.itemsOn) aiItems(r, th, dt);
   if (r.state === 'hiding') { ai.hideFor -= dt; if (ai.hideFor <= 0 && !(th && th.d < 20)) unhide(r); return inp; }
   if (ai.think <= 0) {
     ai.think = th ? .4 : 1.2;
@@ -901,6 +1186,8 @@ function aiRunner(r, dt) {
       const m = G.mission;
       if (tk && tk.kind === 'switch' && (!m || m.type !== 'lock' || tk.s.done)) ai.task = null;
       if (tk && (tk.kind === 'rescue' || tk.kind === 'post') && (!m || m.type !== tk.kind)) ai.task = null;
+      if (tk && tk.kind === 'item' && (!G.itemBoxes.includes(tk.b) || r.inv.includes(tk.b.type) || (r.inv[0] != null && r.inv[1] != null))) ai.task = null;
+      if (!ai.task && G.itemsOn && (r.inv[0] == null || r.inv[1] == null)) { const b = G.itemBoxes.filter(b => !r.inv.includes(b.type) && Math.hypot(b.x - r.x, b.z - r.z) < 35).sort((p, q) => Math.hypot(p.x - r.x, p.z - r.z) - Math.hypot(q.x - r.x, q.z - r.z))[0]; if (b && Math.random() < .6) ai.task = { kind: 'item', b }; }
       const t2 = ai.task;
       if (t2 && !(t2.delay > 0)) {
         let gx, gz;
@@ -909,6 +1196,7 @@ function aiRunner(r, dt) {
         else if (t2.kind === 'rescue') { if (m.key.holder === r) [gx, gz] = [BENCH.x, BENCH.z + 4.2]; else if (!m.key.holder) [gx, gz] = [m.key.x, m.key.z]; else ai.task = null; }
         else if (t2.kind === 'post') { if (m.pk.holder === r) [gx, gz] = [m.dst.x, m.dst.z]; else if (!m.pk.holder) [gx, gz] = [m.pk.x, m.pk.z]; else ai.task = null; }
         else if (t2.kind === 'hide') [gx, gz] = [t2.h.ex, t2.h.ez];
+        else if (t2.kind === 'item') [gx, gz] = [t2.b.x, t2.b.z];
         if (gx !== undefined && (!ai.goal || Math.hypot(ai.goal[0] - gx, ai.goal[1] - gz) > 1 || !ai.path)) aiGoto(r, gx, gz);
       } else if (!ai.path || ai.pi >= ai.path.length) {
         if (Math.random() < .3) { const h = pick(hides.filter(h => !h.occ)); if (h && Math.hypot(h.ex - r.x, h.ez - r.z) < 40) { ai.task = { kind: 'hide', h }; aiGoto(r, h.ex, h.ez); } }
@@ -932,10 +1220,11 @@ function canSee(t, r, D0) {
   if (!isLive(r) || r.invul > 0) return false;
   const d = Math.hypot(r.x - t.x, r.z - t.z);
   if (r.state === 'hiding') return d < 2;
-  const boost = G.final ? 1.1 : 1;
-  const vr = (r.crouch ? D0.vc : D0.vs) * boost;
+  let vr = (r.crouch ? D0.vc : D0.vs) * (G.final ? 1.1 : 1);
+  if (r.fx && r.fx[2] > 0) vr /= 3; // cloak
   if (d > vr) return false;
-  if (d > 1.5 && Math.abs(angDiff(Math.atan2(r.x - t.x, r.z - t.z), t.look)) > D0.fov * D * .5) return false;
+  if (d < 2) return segHit(t.x, t.z, r.x, r.z, tallTest) >= .999; // close enough to notice regardless of cloak, smoke or facing
+  if (Math.abs(angDiff(Math.atan2(r.x - t.x, r.z - t.z), t.look)) > D0.fov * D * .5) return false;
   return losClear(t, r, r.crouch);
 }
 function trackerPatrolGoal() {
@@ -945,73 +1234,80 @@ function trackerPatrolGoal() {
   return pick(patrolNodes);
 }
 function trkGoto(t, x, z) { t.path = findPath(t.x, t.z, x, z); t.pi = 0; t.goal = [x, z]; }
+const seeables = () => G.decoys.length ? G.runners.concat(G.decoys) : G.runners;
+function touchDecoys(t) { for (const d of [...G.decoys]) if (Math.hypot(d.x - t.x, d.z - t.z) < 1.1) popDecoy(d); }
 function stepTracker(t, dt) {
   const D0 = G.D, boost = G.final ? 1.1 : 1;
   t.bob += dt;
-  let desire = null, speed = 0, height = 3;
-  if (t.state === 'wait') { t.y = 0; return; }
-  if (t.state === 'spawn') { t.st += dt; t.y = Math.min(3, t.st * 1.5); t.yaw = Math.PI; t.look = t.yaw; if (t.st > 2) { t.state = 'patrol'; t.path = null; } placeDrone(t, dt, 'spawn'); return; }
-  if (t.state === 'capture') { t.st -= dt; if (t.st <= 0) { t.state = 'patrol'; t.path = null; } placeDrone(t, dt, 'capture'); return; }
+  let desire = null, speed = 0;
+  if (t.state === 'wait') { t.speed = 0; return; }
+  if (t.state === 'spawn') { t.st += dt; t.z -= 1.9 * dt; t.speed = 1.9; t.yaw = Math.PI; t.look = t.yaw; if (t.st > 2) { t.state = 'patrol'; t.path = null; } placeTracker(t, dt, 'spawn'); return; }
+  if (t.pauseT > 0) { t.pauseT -= dt; t.vx = t.vz = 0; t.speed = 0; placeTracker(t, dt, 'pause'); return; }
+  if (t.state === 'capture') { t.st -= dt; t.speed = 0; if (t.st <= 0) { t.state = 'patrol'; t.path = null; } placeTracker(t, dt, 'capture'); return; }
   t.think -= dt;
   if (t.think <= 0) { t.think = .1;
-    let seen = null, sd = 1e9; for (const r of G.runners) { if (canSee(t, r, D0)) { const d = dist(t, r); if (d < sd) { sd = d; seen = r; } } }
+    let seen = null, sd = 1e9; for (const r of seeables()) { if (canSee(t, r, D0)) { const d = dist(t, r); if (d < sd) { sd = d; seen = r; } } }
     if (seen) { t.notice += .1; if (t.state === 'chase' || t.notice >= D0.react) { if (t.state !== 'chase') { t.state = 'chase'; if (seen.isPlayer) AU.found(); if (D0.share) for (const o of G.trackers) if (o !== t && !o.isPlayer && !o.peer && dist(o, t) < 30 && !['chase', 'spawn', 'capture'].includes(o.state)) { o.state = 'investigate'; trkGoto(o, seen.x, seen.z); } } t.target = seen; t.last = { x: seen.x, z: seen.z }; t.seeing = true; } }
     else { t.notice = Math.max(0, t.notice - .05); t.seeing = false; }
-    if (t.state !== 'chase') for (const r of G.runners) if (r.noise > 0 && r.state === 'alive' && dist(t, r) < r.noise) { if (t.state !== 'investigate' || Math.random() < .3) { t.state = 'investigate'; trkGoto(t, r.x, r.z); } break; }
+    if (t.state !== 'chase') for (const r of seeables()) if (r.noise > 0 && r.state === 'alive' && dist(t, r) < r.noise) { if (t.state !== 'investigate' || Math.random() < .3) { t.state = 'investigate'; trkGoto(t, r.x, r.z); } break; }
   }
   if (t.state === 'chase') {
     const r = t.target;
     if (!r || !isLive(r)) { t.state = 'patrol'; t.path = null; t.target = null; }
-    else if (t.seeing && r.state !== 'hiding') { desire = [r.x - t.x, r.z - t.z]; speed = D0.chase * boost; height = 2.3; t.path = null; }
+    else if (r.isDecoy && Math.hypot(r.x - t.x, r.z - t.z) < 2) { popDecoy(r); t.state = 'search'; t.st = D0.search * .5; t.target = null; t.seeing = false; }
+    else if (t.seeing && r.state !== 'hiding') { desire = [r.x - t.x, r.z - t.z]; speed = D0.chase * boost; t.path = null; }
     else {
+      if (!t.last) t.last = { x: r.x, z: r.z };
       if (!t.path || t.goal[0] !== t.last.x) trkGoto(t, t.last.x, t.last.z);
-      speed = D0.chase * boost * .9; height = 2.5;
+      speed = D0.chase * boost * .9;
       if (Math.hypot(t.last.x - t.x, t.last.z - t.z) < 1.5 || !t.path) { t.state = 'search'; t.st = D0.search; t.target = null; }
     }
-    if (r && isLive(r) && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < 1.05 && (r.state !== 'hiding' || t.seeing)) { capture(t, r); placeDrone(t, dt, 'capture'); return; }
+    if (r && !r.isDecoy && isLive(r) && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < 1.05 && (r.state !== 'hiding' || t.seeing)) { capture(t, r); placeTracker(t, dt, t.state); return; }
   }
-  else if (t.state === 'search') { t.st -= dt; speed = 0; height = 2.8; t.look += dt * 1.1; if (t.st <= 0) { t.state = 'patrol'; t.path = null; } }
+  else if (t.state === 'search') { t.st -= dt; speed = 0; t.look += dt * 1.1; if (t.st <= 0) { t.state = 'patrol'; t.path = null; } }
   else if (t.state === 'investigate') { speed = 3 * D0.pm * 1.6 * boost; if (!t.path || t.pi >= t.path.length) { t.state = 'search'; t.st = D0.search * .6; } }
   else { speed = 3 * D0.pm * boost; if (!t.path || t.pi >= t.path.length) { const [x, z] = trackerPatrolGoal(); trkGoto(t, x, z); } }
-  if (t.state !== 'chase') for (const r of G.runners) if (r.state === 'alive' && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < .95) { capture(t, r); placeDrone(t, dt, 'capture'); return; }
+  if (t.state !== 'chase') for (const r of G.runners) if (r.state === 'alive' && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < .95) { capture(t, r); placeTracker(t, dt, t.state); return; }
   if (!desire && t.path && t.pi < t.path.length) { const p = t.path[t.pi]; desire = [p[0] - t.x, p[1] - t.z]; if (Math.hypot(...desire) < .8) t.pi++; }
   let sx = 0, sz = 0; for (const o of G.trackers) if (o !== t) { const dx = t.x - o.x, dz = t.z - o.z, d = Math.hypot(dx, dz); if (d < 3 && d > .01) { sx += dx / d * (3 - d); sz += dz / d * (3 - d); } }
   let vx = 0, vz = 0;
   if (desire && speed > 0) { const l = Math.hypot(...desire) || 1; vx = desire[0] / l * speed + sx * .8; vz = desire[1] / l * speed + sz * .8; }
-  const a = Math.min(1, dt * 4); t.vx = lerp(t.vx, vx, a); t.vz = lerp(t.vz, vz, a);
-  t.x += t.vx * dt; t.z += t.vz * dt; collide(t, .6, true);
-  const sp = Math.hypot(t.vx, t.vz);
-  if (sp > .3) t.yaw += angDiff(Math.atan2(t.vx, t.vz), t.yaw) * Math.min(1, dt * 6);
+  const a = Math.min(1, dt * 5); t.vx = lerp(t.vx, vx, a); t.vz = lerp(t.vz, vz, a);
+  const ox = t.x, oz = t.z; t.x += t.vx * dt; t.z += t.vz * dt; collide(t, .4);
+  t.speed = Math.hypot(t.x - ox, t.z - oz) / Math.max(dt, 1e-6);
+  if (t.speed > .3) t.yaw += angDiff(Math.atan2(t.vx, t.vz), t.yaw) * Math.min(1, dt * 8);
   if (t.state === 'chase' && t.target && t.seeing) t.look = Math.atan2(t.target.x - t.x, t.target.z - t.z);
   else if (t.state !== 'search') t.look = t.yaw + Math.sin(t.bob * Math.PI / 2) * 30 * D;
-  t.y = lerp(t.y, height, Math.min(1, dt * 2));
-  placeDrone(t, dt, t.state);
+  placeTracker(t, dt, t.state);
 }
 function stepPlayerTracker(t, dt, inp) {
-  if (t.state === 'wait') { t.y = 0; placeDrone(t, dt, 'wait'); return; }
-  if (t.state === 'spawn') { t.st += dt; t.y = Math.min(2.8, t.st * 1.4); if (t.st > 2) t.state = 'patrol'; placeDrone(t, dt, 'spawn'); return; }
+  if (t.state === 'wait') { t.speed = 0; placeTracker(t, dt, 'wait'); return; }
+  if (t.state === 'spawn') { t.st += dt; t.z -= 1.9 * dt; t.speed = 1.9; t.yaw = Math.PI; if (t.st > 2) t.state = 'patrol'; placeTracker(t, dt, 'spawn'); return; }
+  if (t.pauseT > 0) { t.pauseT -= dt; t.vx = t.vz = 0; t.speed = 0; t.dash = false; G.scanPressed = false; placeTracker(t, dt, 'pause'); return; }
   if (t.state === 'capture') { t.st -= dt * 1.6; if (t.st <= 0) t.state = 'patrol'; }
   t.rest = Math.max(0, t.rest - dt); t.scanCD = Math.max(0, t.scanCD - dt);
   const dash = (keys.ShiftLeft || keys.ShiftRight || T.sprint || inp.edge && isTouch) && t.energy > 0 && t.rest <= 0 && inp.mag > .1;
   if (dash) { t.energy -= dt / 10; if (t.energy <= 0) { t.energy = 0; t.rest = 2; } } else t.energy = Math.min(1, t.energy + dt / 6);
+  t.dash = dash;
   const sp = (dash ? 8 : 5.5) * (G.final ? 1.1 : 1) * Math.min(1, inp.mag);
   const a = Math.min(1, dt * 6); t.vx = lerp(t.vx, inp.mag > .1 ? inp.x / Math.max(inp.mag, 1e-6) * sp : 0, a); t.vz = lerp(t.vz, inp.mag > .1 ? inp.z / Math.max(inp.mag, 1e-6) * sp : 0, a);
-  t.x += t.vx * dt; t.z += t.vz * dt; collide(t, .6, true);
-  t.yaw = camYaw; t.look = camYaw; t.bob += dt;
-  t.y = lerp(t.y, 2.6, Math.min(1, dt * 2));
+  const ox = t.x, oz = t.z; t.x += t.vx * dt; t.z += t.vz * dt; collide(t, .4);
+  t.speed = Math.hypot(t.x - ox, t.z - oz) / Math.max(dt, 1e-6);
+  if (t.speed > .3) t.yaw += angDiff(Math.atan2(t.vx, t.vz), t.yaw) * Math.min(1, dt * 10);
+  t.look = camYaw; t.bob += dt;
   if (G.scanPressed && t.scanCD <= 0) { t.scanCD = 30; G.scanT = 3; doScan(t); }
   G.scanPressed = false;
   if (t.state !== 'capture' && t.state !== 'chase') t.state = dash ? 'chase' : 'patrol';
   if (t.state === 'chase' && !dash) t.state = 'patrol';
-  if (G.isHost && t.state !== 'capture') for (const r of G.runners) if (isLive(r) && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < 1.1) { capture(t, r); break; }
-  placeDrone(t, dt, t.state);
+  if (G.isHost && t.state !== 'capture') { touchDecoys(t); for (const r of G.runners) if (isLive(r) && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < 1.1) { capture(t, r); break; } }
+  placeTracker(t, dt, t.state);
 }
 function interpTracker(t, dt) {
   if (t.tx !== undefined) { const k = Math.min(1, dt * 10);
     if (Math.hypot(t.tx - t.x, t.tz - t.z) > 8) { t.x = t.tx; t.z = t.tz; } else { t.x = lerp(t.x, t.tx, k); t.z = lerp(t.z, t.tz, k); }
-    t.y = lerp(t.y, t.ty, k); t.yaw += angDiff(t.tyaw, t.yaw) * k; t.look += angDiff(t.tlook ?? t.tyaw, t.look) * k; }
-  t.bob += dt; t.cool = Math.max(0, t.cool - dt);
-  placeDrone(t, dt, t.state);
+    t.speed = lerp(t.speed || 0, t.tsp || 0, k); t.yaw += angDiff(t.tyaw, t.yaw) * k; t.look += angDiff(t.tlook ?? t.tyaw, t.look) * k; }
+  t.bob += dt; t.cool = Math.max(0, t.cool - dt); t.pauseT = Math.max(0, (t.pauseT || 0) - dt);
+  placeTracker(t, dt, t.state);
 }
 function doScan(t) {
   G.ghosts.forEach(g => scene.remove(g.root)); G.ghosts = [];
@@ -1019,22 +1315,28 @@ function doScan(t) {
   for (const r of G.runners) if (isLive(r) && dist(r, t) < 30) { const g = buildRunner(0, gm); applyPose(g.j, r.pose); g.root.position.set(r.x, 0, r.z); g.root.rotation.y = r.yaw; scene.add(g.root); G.ghosts.push(g); }
   ringFx(t.x, .3, t.z, 0x5fe3ff, 1, 30, 1.2); AU.tone(300, .8, 'sine', .15, 900);
 }
-const COL = { patrol: 0x33d6ff, chase: 0xff4040, search: 0xffc83a, investigate: 0xffc83a, spawn: 0x33d6ff, capture: 0xff4040, wait: 0x6f7780 };
-function placeDrone(t, dt, st) {
-  const bobY = Math.sin(t.bob * Math.PI) * .15;
-  t.g.position.set(t.x, t.y + bobY, t.z); t.g.rotation.y = t.yaw;
-  const lean = st === 'chase' ? 15 * D : 0; t.body.rotation.x = lerp(t.body.rotation.x, lean, Math.min(1, dt * 5)); t.body.rotation.z = Math.sin(t.bob * Math.PI * .5) * 3 * D;
-  const spin = st === 'chase' || st === 'capture' ? 2 : st === 'search' || st === 'investigate' ? 1 : .5; t.ringG.rotation.y += dt * spin * Math.PI * 2;
+const COL = { patrol: 0x33d6ff, chase: 0xff4040, search: 0xffc83a, investigate: 0xffc83a, spawn: 0x33d6ff, capture: 0xff4040, wait: 0x6f7780, pause: 0x6f7780 };
+function placeTracker(t, dt, st) {
+  if (t.pauseT > 0) st = 'pause';
+  t.g.position.set(t.x, 0, t.z); t.g.rotation.y = t.yaw;
+  const sp = t.speed || 0;
+  t.phase += dt * Math.PI * 2 * sp / 3.6;
+  const tp = trackerPose(t, st, sp), k = Math.min(1, dt * 10);
+  for (const key in tp) t.pose[key] = lerp(t.pose[key], tp[key], k);
+  applyPose(t.j, t.pose);
+  const look = clamp(angDiff(t.look, t.yaw), -1.1, 1.1); t.j.neck.rotation.y = lerp(t.j.neck.rotation.y, look, Math.min(1, dt * 6));
+  const spin = st === 'chase' || st === 'capture' ? 2 : st === 'search' || st === 'investigate' ? 1 : st === 'pause' ? 0 : .4; t.ringG.rotation.y += dt * spin * Math.PI * 2;
+  t.ringG.position.y = 1.0 + Math.sin(t.bob * Math.PI) * .03;
   let col = COL[st] ?? 0x33d6ff;
-  if (G.ptrk && !t.isPlayer && st === 'patrol') col = 0x3ccf6a;
-  t.ringMat.color.setHex(col); t.ringMat.emissive.setHex(col);
-  t.ringMat.emissiveIntensity = G.final ? (Math.floor(performance.now() / 250) % 2 ? 3 : .6) : 2.2;
-  t.iris.emissiveIntensity = st === 'chase' ? 6 : st === 'wait' ? 0 : 3;
-  t.body.rotation.y = lerp(t.body.rotation.y, angDiff(t.look, t.yaw), Math.min(1, dt * 6));
-  const h = Math.max(.5, t.y + bobY); t.cone.scale.set(1, h / Math.cos(.32), 1); t.cone.position.y = -h / Math.cos(.32) / 2; t.conePivot.rotation.y = t.body.rotation.y;
-  t.cone.visible = !t.isPlayer && st !== 'wait';
-  const fx = Math.sin(t.look) * h * Math.tan(.32), fz = Math.cos(t.look) * h * Math.tan(.32);
-  t.disc.position.set(t.x + fx, .05, t.z + fz); t.disc.visible = st !== 'wait'; t.disc.material.opacity = t.isPlayer ? .1 : .22; t.disc.material.color.setHex(st === 'chase' ? 0xffb0a0 : 0xfff0b0);
+  if (G.ptrk && !t.isPlayer && (st === 'patrol' || st === 'spawn')) col = 0x3ccf6a;
+  t.ringMat.color.setHex(col); t.ringMat.emissive.setHex(col); t.lineMat.emissive.setHex(col); t.iris.emissive.setHex(st === 'chase' || st === 'capture' ? 0xff3030 : col);
+  t.ringMat.emissiveIntensity = st === 'pause' || st === 'wait' ? .3 : G.final ? (Math.floor(performance.now() / 250) % 2 ? 3 : .6) : 2.2;
+  t.lineMat.emissiveIntensity = st === 'pause' || st === 'wait' ? 0 : 2;
+  t.iris.emissiveIntensity = st === 'chase' ? 6 : st === 'wait' || st === 'pause' ? 0 : 3;
+  const H = 1.78, L = H / Math.cos(TRK_CA); t.cone.scale.set(1, L, 1); t.cone.position.y = -L / 2; t.conePivot.rotation.y = t.j.neck.rotation.y;
+  t.cone.visible = !t.isPlayer && st !== 'wait' && st !== 'pause';
+  const reach = H * Math.tan(TRK_CA), la = t.yaw + t.j.neck.rotation.y;
+  t.disc.position.set(t.x + Math.sin(la) * reach, .05, t.z + Math.cos(la) * reach); t.disc.visible = st !== 'wait' && st !== 'pause'; t.disc.material.opacity = t.isPlayer ? .1 : .22; t.disc.material.color.setHex(st === 'chase' ? 0xffb0a0 : 0xfff0b0);
 }
 
 
@@ -1052,6 +1354,8 @@ function drawMap() {
   c.fillStyle = '#57d17a'; c.font = 'bold 16px sans-serif'; c.fillText('ベンチ', mx(BENCH.x) - 22, mz(BENCH.z) + 26); dot(BENCH.x, BENCH.z, '#57d17a', 5);
   if (!G.final) for (const t of G.terminals) { c.fillStyle = '#17e0d0'; c.fillRect(mx(t.x) - 6, mz(t.z) - 6, 12, 12); }
   const m = G.mission; if (m) { if (m.type === 'lock') m.sw.forEach(s => !s.done && dot(s.x, s.z, '#ffd23f', 7, true)); if (m.type === 'rescue') { if (!m.key.holder) dot(m.key.x, m.key.z, '#ffd23f', 7, true); dot(BENCH.x, BENCH.z + 4, '#57d17a', 7, true); } if (m.type === 'post') { if (!m.pk.holder) dot(m.pk.x, m.pk.z, '#ffd23f', 7, true); dot(m.dst.x, m.dst.z, '#57d17a', 7, true); } }
+  for (const b of G.itemBoxes) dot(b.x, b.z, hexc(ITEMS[b.type].col), 4);
+  for (const x of G.smokes) { c.fillStyle = 'rgba(220,215,205,.45)'; c.beginPath(); c.arc(mx(x.x), mz(x.z), 6 * MS, 0, Math.PI * 2); c.fill(); }
   if (G.ptrk) { for (const t of G.trackers) if (!t.isPlayer && t.state !== 'wait') dot(t.x, t.z, '#3ccf6a', 5); }
   // fellow human runners (net, runner side)
   if (G.net && G.player) for (const r of G.runners) if (r.human && !r.isPlayer && isLive(r) && r.state !== 'hiding') dot(r.x, r.z, '#f07b2a', 5);
@@ -1077,6 +1381,18 @@ function updateHUD(dt) {
   const mb = $('meterBar');
   if (P) { const s = P.stamina; mb.style.width = s + '%'; mb.style.background = P.tired > 0 || s <= 0 ? '#ff4a4a' : s < 30 ? '#ffd23f' : '#57d17a'; }
   else if (G.ptrk) { const t = G.ptrk; mb.style.width = t.energy * 100 + '%'; mb.style.background = t.rest > 0 ? '#ff4a4a' : '#33d6ff'; $('scanStat').textContent = t.scanCD > 0 ? 'あと ' + Math.ceil(t.scanCD) + '秒' : '使える'; $('scan').style.borderColor = t.scanCD > 0 ? 'rgba(255,255,255,.22)' : '#5fe3ff'; }
+  const ip = $('items'), showI = !!(P && G.itemsOn && G.phase !== 'opening' && !G.spectating);
+  ip.style.display = showI ? 'block' : 'none';
+  if (showI) {
+    ip.querySelectorAll('.slot').forEach((el, s) => { const k = P.inv[s], wait = k != null && (P.cd[k] > 0 || P.fx[k] > 0);
+      const cls = 'slot' + (s === P.sel ? ' sel' : '') + (wait ? ' cd' : '') + (G.flashS === s && G.realT < G.flashUntil ? ' flash' : '');
+      const html = k == null ? `<b>${s + 1}</b><small>空き</small>` : `<b>${s + 1}</b>${ITEMS[k].s}<small>${P.cd[k] > 0 ? 'あと' + Math.ceil(P.cd[k]) + '秒' : P.fx[k] > 0 ? '効果中' : ITEMS[k].n}</small>`;
+      if (el.className !== cls) el.className = cls; if (el._h !== html) { el._h = html; el.innerHTML = html; }
+      const bg = k == null ? '' : hexc(ITEMS[k].col) + '55'; if (el._bg !== bg) { el._bg = bg; el.style.background = bg; } });
+    const fl = [0, 1, 2, 6].filter(k => P.fx[k] > 0).map(k => `<span style="color:${hexc(ITEMS[k].col)}">${ITEMS[k].n} ${Math.ceil(P.fx[k])}</span>`).join('');
+    if ($('fxl')._h !== fl) { $('fxl')._h = fl; $('fxl').innerHTML = fl; }
+    const tt = G.itoast && G.realT < G.itoast.until ? G.itoast.text : ''; if ($('itoast').textContent !== tt) $('itoast').textContent = tt;
+  }
   const ctx = $('ctx'), pr = $('prog');
   if (P && isLive(P) && G.phase === 'play') {
     if (P.useT > 0) { ctx.style.display = 'block'; $('ctxText').textContent = '操作中… 動くと中断'; pr.style.display = 'block'; pr.firstChild.style.width = (1 - P.useT / P.useDur) * 100 + '%'; }
@@ -1158,12 +1474,14 @@ function snapshot() {
     if (m.type === 'rescue') md.k = [r1(m.key.x), r1(m.key.z), m.key.holder ? m.key.holder.id : 0];
     if (m.type === 'post') { md.pk = [r1(m.pk.x), r1(m.pk.z), m.pk.holder ? m.pk.holder.id : 0]; md.ds = [m.dst.x, m.dst.z]; } }
   const w = { g: G.gid, ph: G.phase, t: r1(G.t), T: G.T, sb: r1(G.standby || 0), mu: G.mult, bo: Math.round(G.bonus), fi: G.final ? 1 : 0, tm: G.terminals.map(t => [t.x, t.z]), ro: G.roster,
-    tr: G.trackers.map(t => [t.id, r1(t.x), r1(t.z), r1(t.y), r2(t.yaw), r2(t.look), TS.indexOf(t.state), t.peer || 0, t.target ? t.target.id : 0, t.seeing ? 1 : 0]),
-    ai: G.runners.filter(r => !r.human).map(r => [r1(r.x), r1(r.z), r2(r.yaw), r1(r.speed), rCode(r), r.crouch ? 1 : 0, r.amount, r.invul > 0 ? 1 : 0]),
-    hu: [], m: md, mr: G.lastMr || 0, nw: G.news.map(n => n.text) };
+    tr: G.trackers.map(t => [t.id, r1(t.x), r1(t.z), r1(t.speed || 0), r2(t.yaw), r2(t.look), t.pauseT > 0 ? 7 : TS.indexOf(t.state), t.peer || 0, t.target ? t.target.id : 0, t.seeing ? 1 : 0]),
+    ai: G.runners.filter(r => !r.human).map(r => [r1(r.x), r1(r.z), r2(r.yaw), r1(r.speed), rCode(r), r.crouch ? 1 : 0, r.amount, r.invul > 0 ? 1 : 0, fxMask(r)]),
+    hu: [], m: md, mr: G.lastMr || 0, nw: G.news.map(n => n.text),
+    io: G.itemsOn ? 1 : 0, ib: G.itemBoxes.map(b => [b.id, r1(b.x), r1(b.z), b.type]), sm: G.smokes.map(x => [x.id, r1(x.x), r1(x.z), r1(x.left)]), dc: G.decoys.map(d => [d.nid, r1(d.x), r1(d.z), r2(d.yaw), d.color]) };
   const seen = new Set();
-  for (const r of G.runners) if (r.human) { w.hu.push([r.peer, rCode(r), r.amount, r.invul > 0 ? 1 : 0, G.scores[r.peer] || 0]); seen.add(r.peer); }
-  for (const t of G.trackers) if (t.peer && !seen.has(t.peer)) w.hu.push([t.peer, 0, 0, 0, G.scores[t.peer] || 0]);
+  const fxc = r => r.fx.map((v, k) => v > 0 ? r1(v) : r.cd[k] > 0 ? -r1(r.cd[k]) : 0);
+  for (const r of G.runners) if (r.human) { w.hu.push([r.peer, rCode(r), r.amount, r.invul > 0 ? 1 : 0, G.scores[r.peer] || 0, r.inv[0] ?? -1, r.inv[1] ?? -1, fxc(r), 0]); seen.add(r.peer); }
+  for (const t of G.trackers) if (t.peer && !seen.has(t.peer)) w.hu.push([t.peer, 0, 0, 0, G.scores[t.peer] || 0, -1, -1, 0, r1(t.pauseT || 0)]);
   const bytes = o => new TextEncoder().encode(JSON.stringify(o)).length;
   if (bytes(w) > 3300) w.nw = w.nw.slice(0, 1);
   if (bytes(w) > 3700) w.nw = [];
@@ -1171,7 +1489,7 @@ function snapshot() {
 }
 function myPresenceP() {
   if (G.player) { const r = G.player; return [r2(r.x), r2(r.z), r2(r.yaw), r1(r.speed), r.crouch ? 1 : 0, Math.min(rCode(r), 2) * (isLive(r) ? 1 : 0), r.hideSpot ? hides.indexOf(r.hideSpot) : 0]; }
-  if (G.ptrk) { const t = G.ptrk; return [r2(t.x), r2(t.z), r2(t.y), r2(t.yaw), TS.indexOf(t.state)]; }
+  if (G.ptrk) { const t = G.ptrk; return [r2(t.x), r2(t.z), r1(t.speed || 0), r2(t.yaw), TS.indexOf(t.state), r2(t.look)]; }
   return null;
 }
 function netPost(rdt) {
@@ -1187,7 +1505,7 @@ function hostNet(rdt) {
     if (!p) { if (r.state !== 'gone' && !['cashed', 'escaped'].includes(r.state)) { if (r.hideSpot) r.hideSpot.occ = null; r.hideSpot = null; r.state = 'gone'; r.model.visible = false; news(r.name + 'が退出した'); } continue; }
     const pr = p.presence || {}, a = pr.p;
     if (Array.isArray(a) && a.length >= 7) {
-      r.tx = +a[0] || 0; r.tz = +a[1] || 0; r.tyaw = +a[2] || 0; r.speed = clamp(+a[3] || 0, 0, 7); r.crouch = !!a[4];
+      r.tx = +a[0] || 0; r.tz = +a[1] || 0; r.tyaw = +a[2] || 0; r.speed = clamp(+a[3] || 0, 0, 8); r.crouch = !!a[4];
       const code = a[5] | 0, hs = a[6] | 0;
       if (isLive(r)) {
         if (code === 1 && r.state !== 'hiding' && hides[hs]) { const keepX = r.x, keepZ = r.z; hide(r, hides[hs]); r.x = keepX; r.z = keepZ; }
@@ -1201,11 +1519,12 @@ function hostNet(rdt) {
     const p = byPeer.get(t.peer);
     if (!p) { news(t.name + 'が退出した'); removeTracker(t); continue; }
     const a = p.presence && p.presence.p;
-    if (Array.isArray(a) && a.length >= 5) { t.tx = +a[0] || 0; t.tz = +a[1] || 0; t.ty = clamp(+a[2] || 0, 0, 4); t.tyaw = +a[3] || 0; t.tlook = t.tyaw; const s = TS[a[4] | 0] || 'patrol'; if (!(t.state === 'capture' && t.cool > 0)) t.state = s; }
+    if (Array.isArray(a) && a.length >= 5) { t.tx = +a[0] || 0; t.tz = +a[1] || 0; t.tsp = clamp(+a[2] || 0, 0, 10); t.tyaw = +a[3] || 0; t.tlook = Number.isFinite(+a[5]) ? +a[5] : t.tyaw; const s = TS[a[4] | 0] || 'patrol'; if (!(t.state === 'capture' && t.cool > 0)) t.state = s; }
   }
 }
 function remoteTrackerCaptures(t) {
-  if (t.cool > 0 || ['wait', 'spawn'].includes(t.state) || G.phase !== 'play') return;
+  if (t.cool > 0 || t.pauseT > 0 || ['wait', 'spawn'].includes(t.state) || G.phase !== 'play') return;
+  touchDecoys(t);
   for (const r of G.runners) if (isLive(r) && r.invul <= 0 && Math.hypot(r.x - t.x, r.z - t.z) < 1.1) { capture(t, r); t.cool = 1.6; break; }
 }
 function setNetState(r, code, amt, inv) {
@@ -1246,22 +1565,26 @@ function applySnapshot(w) {
   G.t = w.t; G.T = w.T; G.standby = w.sb; G.mult = w.mu; G.bonus = w.bo;
   if (w.fi && !G.final) goFinal();
   const seen = new Set();
-  for (const e of w.tr || []) { const [id, x, z, y, yaw, look, s, owner, tg, sg] = e; if (owner && owner === NET.me) continue; seen.add(id);
+  for (const e of w.tr || []) { const [id, x, z, sp, yaw, look, s, owner, tg, sg] = e; if (owner && owner === NET.me) continue; seen.add(id);
     let t = G.trackers.find(q => q.id === id); const st = TS[s] || 'patrol';
-    if (!t) { t = makeTrackerEnt(false); t.id = id; t.x = x; t.z = z; t.y = y; t.peer = owner || null; t.net = true; G.trackers.push(t); if (st === 'spawn') pillarFx(x, z, 0x33d6ff, 2.2, 7); }
+    if (!t) { t = makeTrackerEnt(false); t.id = id; t.x = x; t.z = z; t.peer = owner || null; t.net = true; G.trackers.push(t); if (st === 'spawn') pillarFx(x, z, 0x33d6ff, 2.2, 7); }
     if (st === 'capture' && t.state !== 'capture') AU.tone(300, .3, 'sawtooth', .05, 120);
-    t.tx = x; t.tz = z; t.ty = y; t.tyaw = yaw; t.tlook = look; t.state = st; t.tg = tg; t.seeing = !!sg; }
+    t.tx = x; t.tz = z; t.tsp = sp; t.tyaw = yaw; t.tlook = look; t.state = st; t.tg = tg; t.seeing = !!sg; }
   for (const t of [...G.trackers]) if (t.net && !seen.has(t.id)) removeTracker(t);
   const nH = (G.roster || []).filter(p => p[2] === 'r').length;
   (w.ai || []).forEach((a, i) => { let r = G.runners.find(q => q.id === 'a' + i);
     if (!r) { r = makeRunnerEnt('a' + i, NAMES[i % NAMES.length], RCOL[(nH + i) % RCOL.length], false); r.net = true; r.x = a[0]; r.z = a[1]; G.runners.push(r); addTag(r); }
-    r.tx = a[0]; r.tz = a[1]; r.tyaw = a[2]; r.speed = a[3]; r.crouch = !!a[5]; setNetState(r, a[4], a[6], a[7]); r.amount = a[6]; });
-  for (const [peer, code, amt, inv, score] of w.hu || []) {
+    r.tx = a[0]; r.tz = a[1]; r.tyaw = a[2]; r.speed = a[3]; r.crouch = !!a[5]; setNetState(r, a[4], a[6], a[7]); r.amount = a[6]; const mk = a[8] | 0; r.fx[0] = mk & 1; r.fx[1] = mk & 2 ? 1 : 0; r.fx[2] = mk & 4 ? 1 : 0; r.fx[6] = mk & 8 ? 1 : 0; });
+  G.itemsOn = !!w.io;
+  for (const [peer, code, amt, inv, score, i0, i1, fxc, pz] of w.hu || []) {
     G.scores[peer] = score;
     const r = G.runners.find(q => q.peer === peer);
-    if (r && r.isPlayer) applyMine(r, code, amt, inv); else if (r) setNetState(r, code, amt, inv);
-    if (peer === NET.me && G.ptrk) { if (score > G.score) { centerMsg('確保<small>＋' + fmt(score - G.score) + '</small>', 2); AU.caught(); } G.score = score; }
+    if (r && r.isPlayer) { applyMyItems(r, i0, i1, fxc, inv); applyMine(r, code, amt, inv); }
+    else if (r) { setNetState(r, code, amt, inv); if (Array.isArray(fxc)) fxc.forEach((v, k) => r.fx[k] = v > 0 ? v : 0); }
+    if (peer === NET.me && G.ptrk) { if (score > G.score) { centerMsg('確保<small>＋' + fmt(score - G.score) + '</small>', 2); AU.caught(); } G.score = score;
+      if (pz > (G.ptrk.pauseT || 0) + .4) { G.ptrk.pauseT = pz; centerMsg('フリーズ<small>' + Math.ceil(pz) + '秒間 動けない</small>', 1.5); } }
   }
+  syncWorldItems(w);
   syncMission(w.m);
   if (w.mr && (!G.lastMr || G.lastMr[0] !== w.mr[0])) { G.lastMr = w.mr; const m = G.missions.find(q => q.id === w.mr[0]); if (m) showMissionResult(m, w.mr[1]); }
   const now = performance.now(); G.news = (w.nw || []).map(text => G.news.find(n => n.text === text) || { text: String(text), t: now });
@@ -1271,6 +1594,28 @@ function applySnapshot(w) {
     else if (w.ph === 'result') endGame('net');
   }
 }
+function applyMyItems(r, i0, i1, fxc, inv) {
+  const nv = [i0 == null || i0 < 0 ? null : i0, i1 == null || i1 < 0 ? null : i1];
+  if (r.pend) { if (G.realT > r.pend.until || nv[r.pend.s] !== r.pend.k) r.pend = null; else nv[r.pend.s] = null; }
+  for (let s = 0; s < 2; s++) if (nv[s] != null && nv[s] !== r.inv[s] && !(r.pend && r.pend.s === s)) gotItem(s, nv[s]);
+  r.inv = nv; if (r.inv[r.sel] == null && r.inv[1 - r.sel] != null) r.sel = 1 - r.sel;
+  if (!Array.isArray(fxc)) return;
+  const hadShield = r.fx[6] > 0;
+  fxc.forEach((v, k) => { if (k === 1 && v > 0 && !(r.fx[1] > 0)) { r.stamina = 100; r.tired = 0; } r.fx[k] = v > 0 ? v : 0; r.cd[k] = v < 0 ? -v : 0; });
+  if (hadShield && !(r.fx[6] > 0) && inv && isLive(r)) { centerMsg('シールド発動<small>2秒間 無敵</small>', 1.6); AU.tone(980, .3, 'triangle', .12, 520); }
+}
+// client: mirror item boxes, smoke clouds and decoys from the host snapshot
+function syncWorldItems(w) {
+  const ib = w.ib || [], ids = new Set(ib.map(e => e[0]));
+  for (const b of [...G.itemBoxes]) if (!ids.has(b.id)) removeBox(b);
+  for (const [id, x, z, k] of ib) { const b = G.itemBoxes.find(q => q.id === id); if (!b) makeBox(id, x, z, k); else if (b.type !== k) setBoxType(b, k); }
+  const sm = w.sm || [], sids = new Set(sm.map(e => e[0]));
+  for (const x of [...G.smokes]) if (!sids.has(x.id)) { scene.remove(x.g); G.smokes.splice(G.smokes.indexOf(x), 1); }
+  for (const [id, x, z, left] of sm) { const q = G.smokes.find(o => o.id === id); if (!q) spawnSmoke(id, x, z, left); else q.left = left; }
+  const dc = w.dc || [], dids = new Set(dc.map(e => e[0]));
+  for (const d of [...G.decoys]) if (!dids.has(d.nid)) popDecoy(d);
+  for (const [id, x, z, yaw, color] of dc) { let d = G.decoys.find(o => o.nid === id); if (!d) { d = makeDecoy(id, x, z, yaw, color); G.decoys.push(d); } d.tx = x; d.tz = z; d.tyaw = yaw; }
+}
 function clientNet(rdt) {
   const peers = peersNow(); const host = findHost(peers);
   if (!host) { G.hostMissing += rdt; if (G.hostMissing > 5 && G.phase !== 'result') { news('ホストが退出しました'); endGame('abort'); } return; }
@@ -1278,7 +1623,7 @@ function clientNet(rdt) {
   const w = host.presence.w;
   if (w && w !== G.lastW) { G.lastW = w; applySnapshot(w); }
   for (const p of peers) { if (p.isMe && p.sameTab) continue; const r = G.runners.find(q => q.peer === p.peer && q.human); const a = p.presence && p.presence.p;
-    if (r && Array.isArray(a) && a.length >= 7 && ['alive', 'hiding', 'benched'].includes(r.state)) { r.tx = +a[0] || 0; r.tz = +a[1] || 0; r.tyaw = +a[2] || 0; r.speed = clamp(+a[3] || 0, 0, 7); r.crouch = !!a[4]; } }
+    if (r && Array.isArray(a) && a.length >= 7 && ['alive', 'hiding', 'benched'].includes(r.state)) { r.tx = +a[0] || 0; r.tz = +a[1] || 0; r.tyaw = +a[2] || 0; r.speed = clamp(+a[3] || 0, 0, 8); r.crouch = !!a[4]; } }
 }
 function goFinal() {
   G.final = true; if (G.isHost) news('ラスト60秒！端末閉鎖・トラッカー加速'); centerMsg('ラスト60秒<small>キャッシュアウト端末は閉鎖</small>', 2.5); AU.alert();
@@ -1288,7 +1633,7 @@ function goFinal() {
 function enterStandby() {
   G.phase = 'standby'; G.standby = G.isHost ? 5 : G.standby || 5; G.phaseT = 0;
   centerMsg(G.player ? 'スタンバイ<small>トラッカー放出まで5秒。散らばれ！</small>' : 'スタンバイ<small>ランナーが散らばっている…</small>', 2.5);
-  const me = G.player || G.ptrk; if (me) { camYaw = G.player ? Math.atan2(-me.x, -me.z) : Math.PI; camPos.set(me.x, 10, me.z); }
+  const me = G.player || G.ptrk; if (me) { camYaw = G.player ? Math.atan2(-me.x, -me.z) : Math.PI; camPitch = 0; camManualT = 99; camPos.set(me.x - Math.sin(camYaw) * 6, 8, me.z - Math.cos(camYaw) * 6); camLook.set(me.x, 1.3, me.z); if (G.player) G.player.yaw = camYaw; }
 }
 function enterPlay() {
   G.phase = 'play'; centerMsg('スタート', 1.5); AU.tone(880, .5, 'square', .12);
@@ -1408,6 +1753,7 @@ function tick(rdt) {
   let dt = rdt;
   if (G.phase === 'title' || G.phase === 'lobby') {
     if (G.phase === 'lobby') { lobbyWatch(); lobbyT -= rdt; if (lobbyT <= 0) { lobbyT = 1; renderLobby(); if (NET.ready) $('lbKind').textContent = '通信方式: ' + NET.kind; } }
+    if (cam.fov !== 60) { cam.fov = 60; cam.updateProjectionMatrix(); }
     const a = performance.now() / 9000; cam.position.set(Math.cos(a) * 70, 38, Math.sin(a) * 70); cam.lookAt(0, 0, 5); sun.position.set(-40, 50, 30); sun.target.position.set(0, 0, 0); if (!window.__norender) composer.render(); return;
   }
   G.realT += rdt;
@@ -1415,7 +1761,7 @@ function tick(rdt) {
   if (!G.net && G.phase === 'caught') { G.phaseT += rdt; dt = rdt * .3; if (G.phaseT > 3) endGame('caught'); }
   if (G.phase === 'result') { dt = rdt * .5; if (G.net && !G.isHost) lobbyWatch(); }
   if (G.phase === 'opening') { G.phaseT += rdt; const a = G.phaseT / 6 * Math.PI; cam.position.set(Math.cos(a) * 60, 45 - G.phaseT * 3, 40 + Math.sin(a) * 40); cam.lookAt(0, 0, 0);
-    if (G.phaseT <= rdt + 1e-6) centerMsg('ニゲキリ<small>' + (G.player ? '賞金は毎秒 +100。端末で降りれば確定、捕まれば0' : 'ドローンを操作してランナーを確保せよ。確保時の賞金がスコアになる') + (G.net ? '' : '<br>クリックでスキップ') + '</small>', 6);
+    if (G.phaseT <= rdt + 1e-6) centerMsg('ニゲキリ<small>' + (G.player ? '賞金は毎秒 +100。端末で降りれば確定、捕まれば0' : 'トラッカーを操作してランナーを確保せよ。確保時の賞金がスコアになる') + (G.net ? '' : '<br>クリックでスキップ') + '</small>', 6);
     if (G.isHost && (G.phaseT > (G.net ? 5 : 6) || (!G.net && G.skip))) enterStandby(); }
   if (G.phase === 'standby') { if (G.isHost) { G.standby -= dt; if (G.standby <= 0) enterPlay(); } else G.standby = Math.max(0, G.standby - dt); }
   if (G.phase === 'play') {
@@ -1424,6 +1770,7 @@ function tick(rdt) {
       if (!G.addStopped && G.t >= G.nextAdd) { G.nextAdd += G.addEvery; if (aiTrackers() < G.maxTrk) addTracker(); }
       while (G.schedule.length && G.t >= G.schedule[0].at * G.T) { const s = G.schedule.shift(); if (G.mission) continue; if (s.type === 'post' && G.missions.some(m => m.type === 'post')) { if (G.runners.some(r => r.state === 'benched')) startMission('rescue'); continue; } startMission(s.type); }
       missionUpdate(dt);
+      itemDirector(); itemPickups(); stepDecoys(dt);
       if (!G.final && G.T - G.t <= 60) goFinal();
       if (G.t >= G.T) { G.t = G.T; endGame('time'); }
       else if ((G.net || G.ptrk) && !alive().length && !G.runners.some(r => r.state === 'cashing' || r.state === 'caught')) endGame('all');
@@ -1439,17 +1786,22 @@ function tick(rdt) {
       if (G.crouchToggle) { P.crouch = !P.crouch; G.crouchToggle = false; }
       if (G.usePressed && G.phase === 'play' && isLive(P) && P.useT <= 0) { const it = interactionFor(P); if (it) beginUse(P, it); }
       G.usePressed = false;
+      if (G.itemSwitch) P.sel = 1 - P.sel; if (G.itemSel >= 0) P.sel = G.itemSel;
+      if (G.itemPressed && G.itemsOn && G.phase === 'play') tryItem(P);
+      G.itemPressed = G.itemSwitch = false; G.itemSel = -1;
       const can = (G.phase === 'play' || G.phase === 'standby') && !G.spectating;
       stepRunner(P, dt, can ? { ...mi, sprint: keys.ShiftLeft || keys.ShiftRight || T.sprint || (isTouch && mi.edge && T.stickId !== null), walk: keys.KeyV, crouch: P.crouch } : { x: 0, z: 0, mag: 0 });
-    } else { G.usePressed = false; G.crouchToggle = false; if (G.ptrk && (G.phase === 'play' || G.phase === 'standby')) stepPlayerTracker(G.ptrk, dt, mi); else if (G.ptrk) placeDrone(G.ptrk, dt, G.ptrk.state); }
+    } else { G.usePressed = false; G.crouchToggle = false; G.itemPressed = G.itemSwitch = false; if (G.ptrk && (G.phase === 'play' || G.phase === 'standby')) stepPlayerTracker(G.ptrk, dt, mi); else if (G.ptrk) placeTracker(G.ptrk, dt, G.ptrk.state); }
     if (G.isHost) {
       for (const r of G.runners) if (!r.isPlayer) { if (r.remote) interpRunner(r, dt); else { const inp = G.phase === 'result' ? { x: 0, z: 0, mag: 0 } : aiRunner(r, dt); stepRunner(r, dt, inp); } }
-      for (const t of G.trackers) { if (t.isPlayer) continue; if (t.remote) { interpTracker(t, dt); remoteTrackerCaptures(t); } else if (G.phase === 'play' || G.phase === 'caught') stepTracker(t, dt); else placeDrone(t, dt, t.state); }
+      for (const t of G.trackers) { if (t.isPlayer) continue; if (t.remote) { interpTracker(t, dt); remoteTrackerCaptures(t); } else if (G.phase === 'play' || G.phase === 'caught') stepTracker(t, dt); else placeTracker(t, dt, t.state); }
     } else {
       for (const r of G.runners) if (!r.isPlayer) interpRunner(r, dt);
       for (const t of G.trackers) if (!t.isPlayer) interpTracker(t, dt);
     }
     missionVisuals(dt);
+    for (const r of G.runners) if (G.isHost || r.isPlayer) itemTick(r, dt);
+    updSmokes(dt); animBoxes(); animDecoys(dt);
     for (const r of G.runners) animRunner(r, dt);
   }
   if (G.localCaughtT > 0) G.localCaughtT -= rdt;
@@ -1459,10 +1811,12 @@ function tick(rdt) {
     const P = G.player;
     if (P) {
       const st = G.spectating ? specTarget() : null;
-      if (st) updateCamera(rdt, st.x, st.z, 1.55, 5.2);
-      else if (G.phase === 'caught' || G.localCaughtT > 0) { camPitch = lerp(camPitch, .15, rdt * 2); updateCamera(rdt, P.x, P.z, 1.3, 3); }
-      else updateCamera(rdt, P.x, P.z, P.crouch ? 1.05 : 1.55, P.state === 'hiding' ? 3.2 : 4.6);
-    } else if (G.ptrk) { const t = G.ptrk; updateCamera(rdt, t.x, t.z, Math.max(1.5, t.y) + .9, 6.8); }
+      if (st) { followYaw(st.yaw, st.speed > 1, rdt); updateCamera(rdt, { x: st.x, z: st.z, dist: 3.5, h: 2, ahead: 8, lookH: 1.3, fov: 60 }); }
+      else if (G.phase === 'caught' || G.localCaughtT > 0) updateCamera(rdt, { x: P.x, z: P.z, dist: 3, h: 1.8, ahead: 1.5, lookH: .9, fov: 55, fixed: true });
+      else if (P.state === 'hiding' && P.hideSpot) { const h = P.hideSpot, yaw = Math.atan2(h.ex - h.x, h.ez - h.z); camYaw = yaw; camManualT = 99; updateCamera(rdt, { x: h.x, z: h.z, yaw, dist: 2.6, h: 2.3, ahead: 7, lookH: 1, fov: 60, fixed: true }); }
+      else { followYaw(P.yaw, P.speed > 1 && P.useT <= 0, rdt);
+        updateCamera(rdt, P.crouch ? { x: P.x, z: P.z, dist: 2.8, h: 1.4, ahead: 8, lookH: .9, fov: 60 } : { x: P.x, z: P.z, dist: 3.5, h: 2, ahead: 8, lookH: 1.3, fov: P.speed > 5.5 ? 68 : 60 }); }
+    } else if (G.ptrk) { const t = G.ptrk; followYaw(t.yaw, t.speed > 1, rdt); updateCamera(rdt, { x: t.x, z: t.z, dist: 4.2, h: 2.4, ahead: 10, lookH: 1.5, fov: t.dash ? 70 : 62 }); }
   }
   if (G.ptrk && simulate) { const t = G.ptrk; const V = { ...G.D, fov: 120, vs: 25, vc: 12 }; for (const r of G.runners) { if (r.state === 'alive') r.model.visible = t.state === 'wait' ? false : (dist(r, t) < 3 || canSee({ x: t.x, z: t.z, look: camYaw }, r, V)) && (r.invul <= 0 || Math.floor(r.invul * 5) % 2 === 0); else if (r.state === 'benched' || r.state === 'caught') r.model.visible = true; }
     if (G.scanT > 0) { G.scanT -= rdt; if (G.scanT <= 0) { G.ghosts.forEach(g => scene.remove(g.root)); G.ghosts = []; } } }
@@ -1476,7 +1830,7 @@ function tick(rdt) {
   const focus = G.spectating ? (specTarget() || G.player) : (G.player || G.ptrk);
   if (focus) {
     const sorted = G.trackers.filter(t => t.state !== 'wait' && !t.isPlayer).sort((a, b) => dist(a, focus) - dist(b, focus));
-    spots.forEach((s, i) => { const t = sorted[i]; if (!t) { s.intensity = 0; return; } s.intensity = 45; s.color.setHex(t.state === 'chase' ? 0xffc0b0 : 0xfff2c0); s.position.copy(t.g.position); s.target.position.copy(t.disc.position); });
+    spots.forEach((s, i) => { const t = sorted[i]; if (!t) { s.intensity = 0; return; } s.intensity = t.pauseT > 0 || t.state === 'pause' ? 0 : 45; s.color.setHex(t.state === 'chase' ? 0xffc0b0 : 0xfff2c0); s.position.set(t.x, 2.1, t.z); s.target.position.copy(t.disc.position); });
     shadowT -= rdt; sun.position.set(focus.x - 30, 50, focus.z + 25); sun.target.position.set(focus.x, 0, focus.z);
     if (shadowT <= 0) { shadowT = .5; for (const r of G.runners) { const near = dist(r, focus) < 20; if (r.castNear !== near) { r.castNear = near; r.model.traverse(o => { if (o.isMesh) o.castShadow = near; }); } } }
   }
