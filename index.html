@@ -272,7 +272,7 @@ body.editing #tUse{display:none!important}
     </div>
     <div class="opts">
       <div>ステージ<span class="seg" data-k="stage"><button data-v="harbor" class="on">港町</button><button data-v="park">遊園地</button><button data-v="night">夜の商店街</button><button data-v="school">学園</button><button data-v="snow">雪の温泉街</button><button data-v="factory">工場地帯</button><button data-v="airport">空港ターミナル</button><button data-v="village">山あいの村</button><button data-v="rand">ランダム</button><button data-v="custom">自作</button></span></div>
-      <div>救出キーで助けられる人数<span class="seg" data-k="rk"><button data-v="1">1人</button><button data-v="2" class="on">2人</button><button data-v="3">3人</button><button data-v="all">全員</button></span></div>
+      <div>救出の方法<span class="seg" data-k="rm"><button data-v="key" class="on">救出キー</button><button data-v="door">扉を直接開ける</button></span></div><div>救出で助けられる人数<span class="seg" data-k="rk"><button data-v="1">1人</button><button data-v="2" class="on">2人</button><button data-v="3">3人</button><button data-v="all">全員</button></span></div>
       <div>制限時間<span class="seg" id="optTime" data-k="time"><button data-v="180">3分</button><button data-v="300" class="on">5分</button><button data-v="600">10分</button></span></div>
       <div>難易度<span class="seg" id="optDiff" data-k="diff"><button data-v="easy">イージー</button><button data-v="normal" class="on">ノーマル</button><button data-v="hard">ハード</button></span></div>
       <div>アイテム<span class="seg" data-k="items"><button data-v="off">なし</button><button data-v="low">少なめ</button><button data-v="std" class="on">ふつう</button><button data-v="high">多め</button></span></div>
@@ -352,7 +352,7 @@ body.editing #tUse{display:none!important}
       <button class="ghost" id="lbProf" style="margin:6px 0">着せ替え</button>
       <div class="opts" id="lbHostOpts">
         <div>ステージ<span class="seg" data-k="stage"><button data-v="harbor" class="on">港町</button><button data-v="park">遊園地</button><button data-v="night">夜の商店街</button><button data-v="school">学園</button><button data-v="snow">雪の温泉街</button><button data-v="factory">工場地帯</button><button data-v="airport">空港ターミナル</button><button data-v="village">山あいの村</button><button data-v="rand">ランダム</button><button data-v="custom">自作</button></span></div>
-        <div>救出キーで助けられる人数<span class="seg" data-k="rk"><button data-v="1">1人</button><button data-v="2" class="on">2人</button><button data-v="3">3人</button><button data-v="all">全員</button></span></div>
+        <div>救出の方法<span class="seg" data-k="rm"><button data-v="key" class="on">救出キー</button><button data-v="door">扉を直接開ける</button></span></div><div>救出で助けられる人数<span class="seg" data-k="rk"><button data-v="1">1人</button><button data-v="2" class="on">2人</button><button data-v="3">3人</button><button data-v="all">全員</button></span></div>
         <div>制限時間<span class="seg" data-k="time"><button data-v="180">3分</button><button data-v="300" class="on">5分</button><button data-v="600">10分</button></span></div>
         <div>難易度<span class="seg" data-k="diff"><button data-v="easy">イージー</button><button data-v="normal" class="on">ノーマル</button><button data-v="hard">ハード</button></span></div>
         <div>アイテム<span class="seg" data-k="items"><button data-v="off">なし</button><button data-v="low">少なめ</button><button data-v="std" class="on">ふつう</button><button data-v="high">多め</button></span></div>
@@ -1301,7 +1301,7 @@ const HTYPES = [
   { k: 'std', n: 'スタンダード', em: 'circle', ch: 7.5, ds: 8.0, dT: 25, rec: 6, fov: 120, vs: 25, vc: 12, sr: 30, scd: 30, srch: 1, vm: 1.1, bars: [3, 3, 3, 3], good: 'どの場面でも困らない', bad: '特になし' },
   { k: 'spr', n: 'スプリント', em: 'arrow', ch: 8.2, ds: 8.6, dT: 15, rec: 6, fov: 100, vs: 20, vc: 10, sr: 30, scd: 30, srch: 1, vm: 1.1, bars: [5, 2, 2, 3], good: '見つけたランナーを短い距離で捕まえる', bad: '見つけるのが苦手で、ダッシュも短い' },
   { k: 'src', n: 'サーチ', em: 'eye', ch: 7.3, ds: 7.8, dT: 25, rec: 6, fov: 140, vs: 32, vc: 16, sr: 45, scd: 20, srch: 1, vm: 1.1, bars: [2, 3, 5, 5], good: '遠くの相手や隠れた相手を見つける', bad: '足がやや遅く、追いかけっこでは不利' },
-  { k: 'sta', n: 'スタミナ', em: 'square', ch: 7.3, ds: 7.8, dT: 40, rec: 4, fov: 120, vs: 25, vc: 12, sr: 30, scd: 30, srch: 1.5, vm: 1.1, bars: [2, 5, 3, 3], good: '見失っても15秒探し続け、長い追跡でも息切れしない', bad: '最高速度がやや遅い' },
+  { k: 'sta', n: 'スタミナ', em: 'square', ch: 7.3, ds: 7.8, dT: 40, rec: 4, fov: 120, vs: 25, vc: 12, sr: 30, scd: 30, srch: 10 / 6, fat: 20, fatR: 2, vm: 1.1, bars: [2, 5, 3, 3], good: '見失っても10秒探し続け、追跡疲れが来るまでが長い（20秒追ってから2秒）', bad: '最高速度がやや遅い' },
   { k: 'jmp', n: 'ジャンプ', em: 'chevron', ch: 7.3, ds: 7.8, dT: 25, rec: 6, fov: 120, vs: 25, vc: 12, sr: 30, scd: 30, srch: 1, vm: 1.4, bars: [2, 3, 3, 3], good: '1.4mまでの柵を越え、近道を追える', bad: '足がやや遅い' },
 ];
 const EMSVG = { circle: '<circle cx="12" cy="12" r="7" fill="none" stroke="#cfd6de" stroke-width="3"/>', arrow: '<path d="M4 12h12M11 6l6 6-6 6" fill="none" stroke="#cfd6de" stroke-width="3"/>', eye: '<path d="M2 12q10-10 20 0q-10 10-20 0z" fill="none" stroke="#cfd6de" stroke-width="2.5"/><circle cx="12" cy="12" r="3" fill="#cfd6de"/>', square: '<rect x="5" y="5" width="14" height="14" fill="none" stroke="#cfd6de" stroke-width="3"/>', chevron: '<path d="M4 17l8-9 8 9" fill="none" stroke="#cfd6de" stroke-width="3"/>' };
@@ -1527,6 +1527,7 @@ function trackerPose(t, st, sp) {
     P.hipL = g[0] * s; P.hipR = -g[0] * s; P.knL = g[1] + g[2] * Math.max(0, -c); P.knR = g[1] + g[2] * Math.max(0, c);
     P.shL = -g[3] * s * .8; P.shR = g[3] * s * .8; P.elL = P.elR = g[4] * .8; P.lean = st === 'chase' ? 18 : Math.min(g[5], 6); P.pelvisY = .95 - Math.abs(s) * .025;
   }
+  if (t.tiredT > 0) { P.lean = 30; P.shR = 38; P.elR = 6; P.head = -12; } // catching its breath, a hand towards the knee
   if (st === 'search' || st === 'investigate') { P.shL = 32; P.elL = 150; P.head = -4; } // right hand to the earpiece
   return P;
 }
@@ -1577,6 +1578,9 @@ const SONG = {
     [[0, 72, 2], [2, 77, 2], [4, 76, 1], [5, 77, 1], [6, 81, 2]], [[0, 79, 2], [2, 76, 2], [4, 72, 2], [6, 74, 1], [7, 76, 1]],
     [[0, 77, 2], [2, 74, 2], [4, 70, 1], [5, 74, 1], [6, 77, 1], [7, 79, 1]], [[0, 79, 5], [6, 76, 1], [7, 77, 1]]],
 };
+const AU_SILENT = (() => { const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+  let s = ''; for (const x of b) s += String.fromCharCode(x); return 'data:audio/wav;base64,' + btoa(s); })();
 const AU = { ctx: null, voices: 0, scene: '', s16: 0, bar: 0, bl: 16, musSec: -1, resWin: true, nextT: 0, bpm: 90, lv: {}, sceneT: 0, seenT: 99, lastSec: -1, lastLakh: 0, charge: null, fxPrev: new Map(), trkPrev: new Map(), smokeSeen: 0, decoySeen: 0, stepAcc: 0, trkAcc: new Map(), breathT: 0, scanT: 0, hpT: 0, wasIn: false, crouchPrev: false, hidePrev: false,
   init() {
     if (this.ctx) return;
@@ -1607,7 +1611,14 @@ const AU = { ctx: null, voices: 0, scene: '', s16: 0, bar: 0, bl: 16, musSec: -1
       this.hum = c.createOscillator(); this.hum.type = 'sawtooth'; this.hum.frequency.value = 90; this.hf = c.createBiquadFilter(); this.hf.type = 'lowpass'; this.hf.frequency.value = 420; this.hp = c.createStereoPanner(); this.hg = c.createGain(); this.hg.gain.value = 0;
       this.hum.connect(this.hf).connect(this.hp).connect(this.hg).connect(this.sfx); this.hum.start();
   },
-  resume() { this.init(); if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+  // called from every user gesture: browsers only start Web Audio inside one (iPhone: touchend / click, Android: pointerup / click, PC: pointerdown / keydown)
+  resume() { this.init(); const c = this.ctx; if (!c) return;
+    if (c.state !== 'running') { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+    if (!this.unlocked) { this.unlocked = true;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {} // iPhone: play even when the ringer switch is on silent
+      try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (_) {} // older iOS needs a sound started inside the gesture
+      try { const a = this.silentEl = new Audio(AU_SILENT); a.loop = true; a.setAttribute('playsinline', ''); a.volume = .01; const p = a.play(); if (p && p.catch) p.catch(() => { this.unlocked = false; }); } catch (_) {} } // an <audio> element switches iOS to the media channel
+  },
   applyVol() { if (!this.ctx) return; const t = this.ctx.currentTime, sfxFocus = AUS.preset === 'sfx';
     this.master.gain.setTargetAtTime(AUS.master * .9, t, .05); this.mus.gain.setTargetAtTime(sfxFocus ? AUS.bgm * .15 : AUS.bgm * .55, t, .05); this.sfx.gain.setTargetAtTime(AUS.sfx * (sfxFocus ? 1.15 : 1), t, .05); },
   // ---- voice helpers (max 32 at once; quiet sounds are dropped first) ----
@@ -1620,10 +1631,10 @@ const AU = { ctx: null, voices: 0, scene: '', s16: 0, bar: 0, bl: 16, musSec: -1
     if (tail) { tail.connect(dest); if (o.rv) { const s = c.createGain(); s.gain.value = o.rv; tail.connect(s).connect(this.rev); } return head; }
     if (o.rv) { const s = c.createGain(); s.gain.value = 1; s.connect(dest); const r = c.createGain(); r.gain.value = o.rv; s.connect(r).connect(this.rev); return s; }
     return dest; },
-  tone(f, dur, type = 'sine', g = .2, f2, o = {}) { const c = this.ctx; if (!c || !this.take(g, o.pri, dur)) return; const t = o.t || c.currentTime, osc = c.createOscillator(), a = c.createGain(); osc.type = type; osc.frequency.setValueAtTime(f, t); if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    const at = o.att || .005; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + at); a.gain.exponentialRampToValueAtTime(.0001, t + dur); osc.connect(a).connect(this.out(o)); osc.start(t); osc.stop(t + dur + .05); return osc; },
-  noise(dur, g, ft = 'bandpass', f = 1000, o = {}) { const c = this.ctx; if (!c || !this.take(g, o.pri, dur)) return; const t = o.t || c.currentTime, s = c.createBufferSource(), fl = c.createBiquadFilter(), a = c.createGain(); s.buffer = this.nb; s.playbackRate.value = .8 + Math.random() * .4; fl.type = ft; fl.frequency.setValueAtTime(f, t); fl.Q.value = o.q || 1; if (o.f2) fl.frequency.exponentialRampToValueAtTime(o.f2, t + dur);
-    const at = o.att || .003; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + at); a.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl).connect(a).connect(this.out(o)); s.start(t, Math.random() * 1.5); s.stop(t + dur + .05); },
+  tone(f, dur, type = 'sine', g = .2, f2, o = {}) { const c = this.ctx; if (!c || !(g > 1e-4) || !this.take(g, o.pri, dur)) return; const t = o.t || c.currentTime, osc = c.createOscillator(), a = c.createGain(); osc.type = type; osc.frequency.setValueAtTime(f, t); if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    const at = o.att || .005; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(Math.max(g, 1e-4), t + at); a.gain.exponentialRampToValueAtTime(.0001, t + dur); osc.connect(a).connect(this.out(o)); osc.start(t); osc.stop(t + dur + .05); return osc; },
+  noise(dur, g, ft = 'bandpass', f = 1000, o = {}) { const c = this.ctx; if (!c || !(g > 1e-4) || !this.take(g, o.pri, dur)) return; const t = o.t || c.currentTime, s = c.createBufferSource(), fl = c.createBiquadFilter(), a = c.createGain(); s.buffer = this.nb; s.playbackRate.value = .8 + Math.random() * .4; fl.type = ft; fl.frequency.setValueAtTime(f, t); fl.Q.value = o.q || 1; if (o.f2) fl.frequency.exponentialRampToValueAtTime(o.f2, t + dur);
+    const at = o.att || .003; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(Math.max(g, 1e-4), t + at); a.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl).connect(a).connect(this.out(o)); s.start(t, Math.random() * 1.5); s.stop(t + dur + .05); },
   duck(depth = .35, hold = .6) { if (!this.ctx) return; const t = this.ctx.currentTime, g = this.duckG.gain; g.cancelScheduledValues(t); g.setTargetAtTime(depth, t, .04); g.setTargetAtTime(1, t + hold, .4); },
   // position relative to the listener (camera + focus entity): gain, pan, muffling
   pos(x, y, z, maxD = 35) { const f = G.spectating ? (specTarget() || G.player) : (G.player || G.ptrk); if (!f) return null;
@@ -1716,13 +1727,13 @@ const AU = { ctx: null, voices: 0, scene: '', s16: 0, bar: 0, bl: 16, musSec: -1
     if (type === 'clap') { this.hit('roll', t + .012, g * .7, dest); } },
   note(m, t, dur, type, g, dest, o = {}) { const c = this.ctx, osc = c.createOscillator(), a = c.createGain(); osc.type = type; osc.frequency.value = mtof(m); if (o.det) osc.detune.value = o.det; let n = osc;
     if (o.lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; osc.connect(f); n = f; }
-    const at = o.att || .005; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + at); a.gain.setTargetAtTime(.0001, t + Math.max(at, dur - (o.rel || .05)), (o.rel || .05) / 3); n.connect(a).connect(dest); osc.start(t); osc.stop(t + dur + (o.rel || .05) + .1); },
+    const at = o.att || .005; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(Math.max(g, 1e-4), t + at); a.gain.setTargetAtTime(.0001, t + Math.max(at, dur - (o.rel || .05)), (o.rel || .05) / 3); n.connect(a).connect(dest); osc.start(t); osc.stop(t + dur + (o.rel || .05) + .1); },
   // instruments: pluck / lead / brass / bass / piano / bell / strings
   ins(k, m, t, dur, g, dest) { const c = this.ctx, f = mtof(m), a = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.connect(a); a.connect(dest);
     const osc = (type, fr, det = 0, gg = 1) => { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; o.detune.value = det; let n = o; if (gg !== 1) { const q = c.createGain(); q.gain.value = gg; o.connect(q); n = q; } n.connect(lp); o.start(t); o.stop(t + dur + 2); };
     const G0 = a.gain; G0.setValueAtTime(.0001, t);
-    const hold = (att, rel) => { G0.exponentialRampToValueAtTime(g, t + att); G0.setValueAtTime(g, t + Math.max(att, dur - rel)); G0.exponentialRampToValueAtTime(.0001, t + Math.max(att, dur - rel) + rel); };
-    const decay = (att, len) => { G0.exponentialRampToValueAtTime(g, t + att); G0.exponentialRampToValueAtTime(.0001, t + len); };
+    const hold = (att, rel) => { G0.exponentialRampToValueAtTime(Math.max(g, 1e-4), t + att); G0.setValueAtTime(g, t + Math.max(att, dur - rel)); G0.exponentialRampToValueAtTime(.0001, t + Math.max(att, dur - rel) + rel); };
+    const decay = (att, len) => { G0.exponentialRampToValueAtTime(Math.max(g, 1e-4), t + att); G0.exponentialRampToValueAtTime(.0001, t + len); };
     if (k === 'pluck') { osc('square', f); lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(700, t + .18); decay(.004, Math.max(.12, dur)); }
     else if (k === 'lead') { osc('square', f); osc('sawtooth', f, 8, .6); lp.frequency.value = 2600; hold(.012, .08); }
     else if (k === 'brass') { osc('sawtooth', f, -7); osc('sawtooth', f, 7); lp.Q.value = 2; lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(2400, t + .045); lp.frequency.exponentialRampToValueAtTime(1100, t + .22); hold(.02, .07); }
@@ -1871,8 +1882,8 @@ const AU = { ctx: null, voices: 0, scene: '', s16: 0, bar: 0, bl: 16, musSec: -1
 };
 const inBld = e => e.inB !== undefined ? e.inB : bldAt(e.x, e.z);
 function surface(e) { if (e.stair) return 'stairs'; const B = inBld(e); if (B) { if (B.name.includes('倉庫')) return (e.y || 0) > 1 ? 'metal' : 'indoor'; if (B.name.includes('オフィス')) return lvOf(e.y || 0) >= 1 && lvOf(e.y || 0) <= 2 ? 'wood' : 'indoor'; return 'indoor'; } return e.z > 63 ? 'metal' : 'asphalt'; }
-addEventListener('pointerdown', () => AU.resume(), { capture: true });
-addEventListener('keydown', () => AU.resume(), { capture: true });
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'mousedown', 'click', 'keydown']) addEventListener(ev, () => AU.resume(), { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AU.ctx && AU.ctx.state !== 'running') { try { AU.ctx.resume().catch(() => {}); } catch (_) {} } });
 document.addEventListener('click', e => { if (e.target.closest('button')) AU.ui(); });
 
 // ============ input ============
@@ -1989,9 +2000,10 @@ function updateCamera(dt, o, snap) {
 let camOffY = 0; const _pv = new THREE.Vector3();
 
 // ============ game state ============
-const DIFF = { easy: { fov: 100, vs: 18, vc: 9, chase: 6.8, search: 6, share: false, react: .7, pm: .9 }, normal: { fov: 120, vs: 25, vc: 12, chase: 7.5, search: 10, share: false, react: .5, pm: 1 }, hard: { fov: 140, vs: 32, vc: 16, chase: 8.2, search: 15, share: true, react: .3, pm: 1.1 } };
+const AIT = { fat: 10, fatR: 4 }; // chase fatigue (5.1): after this many seconds on the same runner, cruise speed for fatR seconds
+const DIFF = { easy: { fov: 100, vs: 18, vc: 9, chase: 6.8, search: 4, share: false, react: 1.0, pm: .9 }, normal: { fov: 120, vs: 25, vc: 12, chase: 7.5, search: 6, share: false, react: .8, pm: 1 }, hard: { fov: 140, vs: 32, vc: 16, chase: 8.2, search: 10, share: true, react: .4, pm: 1.1 } };
 const NAMES = ['ハル', 'ソラ', 'ミナト', 'ユイ', 'カイ', 'リン', 'ナギ', 'トワ', 'アオ', 'メイ', 'ヒナタ'];
-const settings = { time: 300, diff: 'normal', items: 'std', rtypes: 'free', hai: 'auto', misN: 'auto', stage: 'harbor', rk: '2' };
+const settings = { time: 300, diff: 'normal', items: 'std', rtypes: 'free', hai: 'auto', misN: 'auto', stage: 'harbor', rk: '2', rm: 'key' };
 // ============ room rules (4.6, 5.4, 5.7, 6.3, 9) ============
 const HP0 = { cr: 5.5, ds: 8.0, dT: 25, rs: 2, rec: 6, sr: 30, sd: 3, scd: 30, vd: 25 };
 // key, label, min, max, step, unit, runner reference. dT 31 = unlimited, scd 125 = off
@@ -2033,12 +2045,12 @@ function rulesDiffText() { const out = []; for (const [k, lab] of HPS) if (RULES
 const RPRESET_KEY = 'nigekiri-presets';
 const loadPresets = () => { try { const a = JSON.parse(localStorage.getItem(RPRESET_KEY) || '[]'); return Array.isArray(a) ? a.slice(0, 12) : []; } catch (_) { return []; } };
 const savePresets = a => { try { localStorage.setItem(RPRESET_KEY, JSON.stringify(a.slice(0, 12))); } catch (_) {} };
-const BASICK = ['time', 'diff', 'items', 'rtypes', 'hai', 'misN', 'stage', 'rk'];
+const BASICK = ['time', 'diff', 'items', 'rtypes', 'hai', 'misN', 'stage', 'rk', 'rm'];
 function cfgNow() { const s = {}; for (const k of BASICK) s[k] = settings[k]; return { s, r: RULES }; }
 function applyCfg(c) { if (!c || typeof c !== 'object') return; const s = c.s || {};
   if ([180, 300, 600].includes(+s.time)) settings.time = +s.time; if (DIFF[s.diff]) settings.diff = s.diff; if (ITEM_MULT[s.items] !== undefined) settings.items = s.items;
   if (['free', 'bal'].includes(s.rtypes)) settings.rtypes = s.rtypes; if (['auto', 'std', 'man'].includes(s.hai)) settings.hai = s.hai; if (s.misN === 'auto' || (+s.misN >= 2 && +s.misN <= 6)) settings.misN = String(s.misN);
-  if (STAGES[s.stage] || s.stage === 'rand' || s.stage === 'custom') settings.stage = s.stage; if (['1', '2', '3', 'all'].includes(String(s.rk))) settings.rk = String(s.rk);
+  if (STAGES[s.stage] || s.stage === 'rand' || s.stage === 'custom') settings.stage = s.stage; if (['1', '2', '3', 'all'].includes(String(s.rk))) settings.rk = String(s.rk); if (['key', 'door'].includes(s.rm)) settings.rm = s.rm;
   RULES = cleanRules(c.r); syncSegs(); if ($('rules').style.display === 'flex') renderRules(); }
 function syncSegs() { for (const k of BASICK) for (const x of document.querySelectorAll(`.seg[data-k="${k}"] button`)) x.classList.toggle('on', x.dataset.v === String(settings[k])); }
 // ---- rules panel ----
@@ -2146,7 +2158,7 @@ function startGame(mode, net = null) {
   const far = spawnPts.filter(([x, z]) => Math.hypot(x - HANGAR.x, z - HANGAR.z) > 45); let si = 0, fi = 0;
   const place = (r, preferFar) => { const [x, z] = preferFar && far.length ? far[fi++ % far.length] : spawnPts[si++ % spawnPts.length]; r.x = x + rand(-1, 1); r.z = z + rand(-1, 1); r.yaw = Math.random() * 6; };
   if (!net) {
-    const n = mode === 'runner' ? 8 : 10, bal = settings.rtypes === 'bal', myT = bal ? 0 : PREF.r;
+    const n = window.__nR || (mode === 'runner' ? 8 : 10), bal = settings.rtypes === 'bal', myT = bal ? 0 : PREF.r;
     const ats = bal ? new Array(n).fill(0) : aiRunnerTypes(mode === 'runner' ? n - 1 : n, mode === 'runner' ? [myT] : []);
     for (let i = 0; i < n; i++) {
       const isP = mode === 'runner' && i === 0;
@@ -2441,6 +2453,7 @@ function interactionFor(r) {
   if (m && m.type === 'lock') for (let i = 0; i < m.sw.length; i++) { const s = m.sw[i]; if (!s.done && dist(r, s) < 2) return { label: 'スイッチを押す', dur: 2, k: 'sw' + i, tgt: s }; }
   if (m && m.type === 'rescue') { if (!m.key.holder && dist(r, m.key) < 1.8) return { label: '鍵を拾う', dur: 0, k: 'key' }; if (m.key.holder === r && dist(r, BENCH) < 5.2) return { label: 'ベンチを開ける', dur: 2, k: 'bench' }; }
   if (m && m.type === 'post') { if (!m.pk.holder && !r.carry && dist(r, m.pk) < 1.8) return { label: '荷物を拾う', dur: 0, k: 'pick' }; if (m.pk.holder === r && dist(r, m.dst) < 2.5) return { label: '荷物を届ける', dur: 0, k: 'deliver' }; }
+  if (BD.on && r.state === 'alive' && dist(r, BENCH) < 5.2 && G.runners.some(b => b.state === 'benched')) { const w = G.isHost ? bdWait() : BD.left; return G.final ? { label: 'ラスト60秒はベンチが開かない', dur: 0, k: 'rkx' } : w > 0 ? { label: (G.t < 180 ? '開始3分後から開けられる' : 'ベンチの扉は開かない') + '（あと' + w + '秒）', dur: 0, k: 'rkx' } : { label: 'ベンチの扉を開ける（5秒）', dur: 5, k: 'rd', tgt: BENCH }; }
   if (r.rkey && r.state === 'alive' && dist(r, BENCH) < 5.2 && G.runners.some(b => b.state === 'benched')) return G.final ? { label: 'ラスト60秒はベンチが開かない', dur: 0, k: 'rkx' } : { label: '救出キーでベンチを開ける', dur: 3, k: 'rk', tgt: BENCH };
   if (!G.final) for (const t of G.terminals) if (dist(r, t) < 2.2) return { label: 'キャッシュアウト', dur: 3, k: 'cash', tgt: t };
   if (r.state === 'alive' && inElev(r)) return { label: elevLab(r.y), dur: 4, k: 'ev' };
@@ -2474,6 +2487,7 @@ function doAct(r, k, remote) {
   if (k === 'rkx') return;
   if (!G.isHost || !isLive(r)) return;
   if (k === 'rk') { if (dist(r, BENCH) < 5.2 + tol) rkOpen(r); return; }
+  if (k === 'rd') { if (dist(r, BENCH) < 5.2 + tol) bdOpen(r); return; }
   if (k.startsWith('sw') && m && m.type === 'lock') { const s = m.sw[+k.slice(2)]; if (s && !s.done && dist(r, s) < 2 + tol) { markSwitch(s); m.lastBy = r; news(nm(r) + 'がスイッチを押した'); AU.tone(660, .2, 'square', .1); } }
   else if (k === 'key' && m && m.type === 'rescue') { if (!m.key.holder && dist(r, m.key) < 1.8 + tol) { m.key.holder = r; r.key = true; news(nm(r) + 'が鍵を拾った'); } }
   else if (k === 'bench' && m && m.type === 'rescue') { if (m.key.holder === r && dist(r, BENCH) < 5.2 + tol) endMission(m, true, r); }
@@ -2564,11 +2578,32 @@ function rkMesh(on) { if (RK.g) { scene.remove(RK.g, RK.bc); RK.g = RK.bc = null
   const g = new THREE.Group(), km = std(0xffffff, { emissive: 0xeaf6ff, emissiveIntensity: 1.8, metalness: .5 });
   mesh(new THREE.TorusGeometry(.24, .07, 8, 20), km, g, 0, 1.15, 0, false); mesh(new THREE.BoxGeometry(.08, .5, .08), km, g, 0, .75, 0, false); mesh(new THREE.BoxGeometry(.2, .07, .07), km, g, .1, .6, 0, false);
   g.position.set(RK.x, RK.y, RK.z); scene.add(g); RK.g = g; RK.bc = beacon(RK.x, RK.z, 0xffffff); RK.bc.position.y = RK.y; }
-function rkReset() { RK.st = 'wait'; RK.next = 180; RK.holder = null; RK.dropped = false; RK.last = -1; rkMesh(false); }
+function rkReset() { RK.st = settings.rm === 'door' ? 'off' : 'wait'; RK.next = 180; RK.holder = null; RK.dropped = false; RK.last = -1; rkMesh(false); BD.on = settings.rm === 'door'; BD.until = 180; BD.left = 0; BD.noiseT = 0; bdLabel(); }
+// 扉を直接開ける: a live runner holds "use" for 5 s at the bench door; then the door stays shut for 90 s (not before 3:00, not in the last 60 s)
+const BD = { on: false, until: 180, left: 0, noiseT: 0, spr: null, cv: null, txt: '' };
+const bdWait = () => Math.max(0, Math.ceil(BD.until - (G.t || 0)));
+function bdLabel() { const show = BD.on && ['play', 'standby', 'opening'].includes(G.phase), w = G.isHost ? bdWait() : BD.left, txt = !show ? '' : G.final ? '開かない' : w > 0 ? 'あと ' + w + '秒' : '開けられる';
+  if (!BD.spr) { BD.cv = document.createElement('canvas'); BD.cv.width = 256; BD.cv.height = 64; const tx = new THREE.CanvasTexture(BD.cv); tx.colorSpace = THREE.SRGBColorSpace; BD.spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true })); BD.spr.scale.set(3.2, .8, 1); BD.spr.position.set(BENCH.x, 3.9, BENCH.z + 3.2); BD.spr.renderOrder = 5; scene.add(BD.spr); }
+  BD.spr.visible = !!txt; if (txt === BD.txt) return; BD.txt = txt; const c = BD.cv.getContext('2d'); c.clearRect(0, 0, 256, 64); if (!txt) return;
+  c.fillStyle = 'rgba(10,14,20,.55)'; c.fillRect(0, 6, 256, 52); c.font = 'bold 34px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = w > 0 || G.final ? '#ff8a7a' : '#7be08a'; c.fillText(txt, 128, 33); BD.spr.material.map.needsUpdate = true; }
+function bdOpen(r) { // host
+  if (!BD.on || G.final || bdWait() > 0) return; const n = rkCap(), q = G.runners.filter(b => b.state === 'benched' && (b.rkN || 0) < 2).sort((a, b) => (a.aliveTime || 0) - (b.aliveTime || 0)).slice(0, n); if (!q.length) return;
+  q.forEach((b, i) => { b.state = 'alive'; b.invul = 5; b.x = BENCH.x - 2 + i * 1.2; b.z = BENCH.z + 4.5; b.y = 0; b.model.visible = true; b.outcome = null; b.rkN = (b.rkN || 0) + 1; if (b.isPlayer) { G.localCaughtT = 0; centerMsg('救出された！<small>5秒間は無敵</small>', 2); AU.revive(); } });
+  r.pb = (r.pb || 0) + 30 * RATE * G.mult; if (r.isPlayer) centerMsg('ベンチの扉を開けた<small>' + q.length + '人を救出。一時金 +' + fmt(Math.floor(30 * RATE * G.mult)) + '</small>', 2.4);
+  BD.until = G.t + 90; pillarFx(BENCH.x, BENCH.z, 0xffffff, 2, 8); news(nm(r) + 'がベンチの扉を開けた（' + q.length + '人が復活。扉は90秒開かない）'); }
+function bdTick(dt) { // host
+  if (!BD.on) return; BD.left = bdWait();
+  const opening = G.runners.some(h => isLive(h) && ((h.useK === 'rd' && h.useT > 0) || (h.remote && h.state === 'using' && dist(h, BENCH) < 6)));
+  BD.noiseT -= dt; if (opening && BD.noiseT <= 0) { BD.noiseT = .5; for (const t of G.trackers) if (!t.isPlayer && !t.remote && t.state !== 'chase' && !['wait', 'spawn'].includes(t.state) && dist(t, BENCH) < 40) { t.state = 'investigate'; t.guard = 0; trkGoto(t, BENCH.x + rand(-3, 3), BENCH.z + 5, 0); }
+    const P = G.player || G.ptrk; if (P && dist(P, BENCH) < 40) AU.tone(1900 + Math.random() * 300, .05, 'square', .04); }
+  // director: one AI hunter keeps patrolling 20-40 m around the bench, never parking next to it
+  if (G.phase === 'play' && !G.trackers.some(t => t.benchGuard > 0 && !['wait', 'spawn'].includes(t.state))) { const t = G.trackers.filter(q => !q.isPlayer && !q.remote && !['wait', 'spawn'].includes(q.state)).sort((a, b) => dist(a, BENCH) - dist(b, BENCH))[0]; if (t) { t.benchGuard = 30; t.benchFar = true; } }
+  for (const t of G.trackers) if (t.benchFar && t.benchGuard > 0 && t.benchGuard < 1) t.benchGuard = 30; }
 function rkSpawn() { const c = RK.cand.map((p, i) => [p, i]).filter(([p, i]) => i !== RK.last && (!GATE.on || p[1] < GATEZ - 2)); if (!c.length) { RK.next = G.t + 30; return; }
   const [p, i] = pick(c); RK.last = i; RK.x = p[0]; RK.z = p[1]; RK.y = 0; RK.st = 'ground'; RK.left = 60; RK.dropped = false; rkMesh(true); news('救出キーが出現した（白い光の柱）'); AU.tone(1320, .3, 'triangle', .06); }
 function rkGone(msg) { if (RK.holder) RK.holder.rkey = false; RK.holder = null; RK.st = 'wait'; RK.next = G.t + 120; rkMesh(false); if (msg) news(msg); }
 function rkTick(dt) { // host
+  if (RK.st === 'off') return;
   if (RK.st === 'wait') { if (G.t >= RK.next && G.T - G.t > 60) rkSpawn(); return; }
   if (RK.st === 'ground') { RK.left -= dt; if (RK.g) RK.g.rotation.y += dt * 2;
     if (RK.left <= 0) { rkGone(RK.dropped ? '落ちた救出キーが消えた' : '救出キーは拾われないまま消えた'); return; }
@@ -2882,14 +2917,16 @@ function aiRunner(r, dt) {
   if (!isLive(r) || r.useT > 0) { if (r.useT > 0) { const th = threatFor(r); if (th && th.d < 5) { r.useT = 0; r.useAct = null; } } return inp; }
   ai.think -= dt;
   const th = threatFor(r);
+  if (th && ai.mode !== 'flee' && (th.hot || th.d < 12)) ai.think = 0; // react at once when a hunter is onto them (a person would)
   if (r.state === 'alive' && G.itemsOn) aiItems(r, th, dt);
   if (r.state === 'hiding') { ai.hideFor -= dt; if (ai.hideFor <= 0 && !(th && th.d < 20)) unhide(r); return inp; }
   if (ai.think <= 0) {
-    ai.think = th ? .4 : 1.2;
+    ai.think = th ? (th.hot ? .25 : .4) : 1.2;
     if (th) { ai.mode = 'flee';
-      const hs = hides.filter(h => !h.occ && dist(hx(h), r) < 9 && dist(hx(h), th.t) > th.d).sort((a, b) => dist(hx(a), r) - dist(hx(b), r))[0];
-      if (hs && th.d > 7 && (th.hot || th.d < 22)) { if (ai.task && /^(gp|gc|switch|rescue|post)$/.test(ai.task.kind)) ai.saved = ai.task; ai.task = { kind: 'hide', h: hs }; aiGoto(r, hs.ex, hs.ez, lvOf(hs.y)); }
-      else { let best = null, bs = -1e9; for (let k = 0; k < 16; k++) { const a = Math.random() * Math.PI * 2, R = rand(8, 24); const x = r.x + Math.cos(a) * R, z = r.z + Math.sin(a) * R; if (!freeAt(x, z, lvOf(r.y))) continue; const away = Math.hypot(x - th.t.x, z - th.t.z) - Math.hypot(r.x - th.t.x, r.z - th.t.z); const cover = losClear({ x, z }, th.t) ? 0 : 12; const dirOk = ((x - r.x) * (r.x - th.t.x) + (z - r.z) * (r.z - th.t.z)) > 0 ? 6 : -6; const s = away + cover + dirOk; if (s > bs) { bs = s; best = [x, z]; } } if (best) aiGoto(r, ...best); }
+      const hs = hides.filter(h => !h.occ && dist(hx(h), r) < (th.t.seeing ? 9 : 14) && dist(hx(h), th.t) > th.d && G.trackers.every(o => o === th.t || dist(hx(h), o) > 10)).sort((a, b) => dist(hx(a), r) - dist(hx(b), r))[0];
+      if (hs && (th.d > 7 || th.d > 4 && !th.t.seeing) && (th.hot || th.d < 22)) { if (ai.task && /^(gp|gc|switch|rescue|post)$/.test(ai.task.kind)) ai.saved = ai.task; ai.task = { kind: 'hide', h: hs }; aiGoto(r, hs.ex, hs.ez, lvOf(hs.y)); }
+      else if (ai.fg && th.hot && G.t - ai.fgT < 2.5 && Math.hypot(ai.fg[0] - r.x, ai.fg[1] - r.z) > 2.5 && ai.path && ai.pi < ai.path.length) { /* keep running for the corner already chosen */ }
+      else { let best = null, bs = -1e9; for (let k = 0; k < 24; k++) { const a = Math.random() * Math.PI * 2, R = rand(6, 22); const x = r.x + Math.cos(a) * R, z = r.z + Math.sin(a) * R; if (!freeAt(x, z, lvOf(r.y))) continue; const away = Math.hypot(x - th.t.x, z - th.t.z) - Math.hypot(r.x - th.t.x, r.z - th.t.z); const cover = losClear({ x, z, y: r.y || 0 }, th.t) ? 0 : 26; const dirOk = ((x - r.x) * (r.x - th.t.x) + (z - r.z) * (r.z - th.t.z)) > 0 ? 6 : -10; let others = 0; for (const o of G.trackers) if (o !== th.t && !['wait', 'spawn'].includes(o.state)) { const od = Math.hypot(o.x - x, o.z - z); if (od < 14) others -= (14 - od) * 3; } const s = away + cover + dirOk + others - R * .3; if (s > bs) { bs = s; best = [x, z]; } } if (best) { aiGoto(r, ...best); ai.fg = best; ai.fgT = G.t; } } // break line of sight: prefer the nearest spot the hunter cannot see
     } else {
       ai.mode = 'calm';
       if (!ai.task && ai.saved) { if (G.mission && !G.mission.over) ai.task = ai.saved; ai.saved = null; }
@@ -2900,6 +2937,7 @@ function aiRunner(r, dt) {
       const m = G.mission;
       if (tk && tk.kind === 'switch' && (!m || m.type !== 'lock' || tk.s.done)) ai.task = null;
       if (!ai.task && (RK.holder === r || (RK.st === 'ground' && dist(RK, r) < 45 && Math.random() < .5)) && G.runners.some(b => b.state === 'benched') && !G.final) ai.task = { kind: 'rkey' };
+      if (!ai.task && BD.on && bdWait() <= 0 && dist(BENCH, r) < 45 && Math.random() < .25 && G.runners.some(b => b.state === 'benched') && !G.final) ai.task = { kind: 'rkey' };
       if (tk && (tk.kind === 'rescue' || tk.kind === 'post') && (!m || m.type !== tk.kind)) ai.task = null;
       if (tk && tk.kind === 'item' && (!G.itemBoxes.includes(tk.b) || r.inv.includes(tk.b.type) || (r.inv[0] != null && r.inv[1] != null))) ai.task = null;
       if (!ai.task && G.itemsOn && (r.inv[0] == null || r.inv[1] == null)) { const b = G.itemBoxes.filter(b => !r.inv.includes(b.type) && dist(b, r) < 35).sort((p, q) => Math.hypot(p.x - r.x, p.z - r.z) - Math.hypot(q.x - r.x, q.z - r.z))[0]; if (b && Math.random() < .6) ai.task = { kind: 'item', b }; }
@@ -2912,7 +2950,7 @@ function aiRunner(r, dt) {
         else if (t2.kind === 'post') { if (m.pk.holder === r) [gx, gz] = [m.dst.x, m.dst.z]; else if (!m.pk.holder) [gx, gz] = [m.pk.x, m.pk.z]; else ai.task = null; }
         else if (t2.kind === 'gp') { if (!m || !m.gen || t2.p.done || !m.pts.includes(t2.p)) ai.task = null; else [gx, gz, gl] = [t2.p.x, t2.p.z, lvOf(t2.p.y)]; }
         else if (t2.kind === 'gc') { const mine = m && m.gen && m.items.find(it => it.holder === r); if (!m || !m.gen) ai.task = null; else if (mine) [gx, gz, gl] = [m.dst.x, m.dst.z, lvOf(m.dst.y)]; else { const it = m.items.filter(q => !q.holder && !q.done).sort((a, b) => dist(a, r) - dist(b, r))[0]; if (it) [gx, gz, gl] = [it.x, it.z, lvOf(it.y)]; else ai.task = null; } }
-        else if (t2.kind === 'rkey') { if (RK.holder === r && !G.final && G.runners.some(b => b.state === 'benched')) [gx, gz] = [BENCH.x, BENCH.z + 4.2]; else if (RK.st === 'ground') [gx, gz, gl] = [RK.x, RK.z, lvOf(RK.y)]; else ai.task = null; }
+        else if (t2.kind === 'rkey') { if ((RK.holder === r || BD.on && bdWait() <= 0) && !G.final && G.runners.some(b => b.state === 'benched')) [gx, gz] = [BENCH.x, BENCH.z + 4.2]; else if (RK.st === 'ground') [gx, gz, gl] = [RK.x, RK.z, lvOf(RK.y)]; else ai.task = null; }
         else if (t2.kind === 'hide') [gx, gz, gl] = [t2.h.ex, t2.h.ez, lvOf(t2.h.y)];
         else if (t2.kind === 'item') [gx, gz, gl] = [t2.b.x, t2.b.z, lvOf(t2.b.y)];
         if (gx !== undefined && (!ai.goal || Math.hypot(ai.goal[0] - gx, ai.goal[1] - gz) > 1 || !ai.path)) aiGoto(r, gx, gz, gl);
@@ -2924,14 +2962,16 @@ function aiRunner(r, dt) {
   }
   const it = interactionFor(r);
   if (it && ai.task && !(ai.task.delay > 0) && !(th && th.d < 6)) {
-    const want = (ai.task.kind === 'rkey' && it.k === 'rk') || (ai.task.kind === 'cash' && it.k === 'cash') || (ai.task.kind === 'switch' && it.tgt === ai.task.s) || (ai.task.kind === 'hide' && it.k.startsWith('hide')) || ((ai.task.kind === 'rescue' || ai.task.kind === 'post') && /^(key|bench|pick|deliver)$/.test(it.k)) || (ai.task.kind === 'gp' && it.tgt === ai.task.p && lightPartnerOk(ai.task.p)) || (ai.task.kind === 'gc' && /^(gi\d|gd)/.test(it.k));
+    const want = (ai.task.kind === 'rkey' && (it.k === 'rk' || it.k === 'rd')) || (ai.task.kind === 'cash' && it.k === 'cash') || (ai.task.kind === 'switch' && it.tgt === ai.task.s) || (ai.task.kind === 'hide' && it.k.startsWith('hide')) || ((ai.task.kind === 'rescue' || ai.task.kind === 'post') && /^(key|bench|pick|deliver)$/.test(it.k)) || (ai.task.kind === 'gp' && it.tgt === ai.task.p && lightPartnerOk(ai.task.p)) || (ai.task.kind === 'gc' && /^(gi\d|gd)/.test(it.k));
     if (want) { if (ai.task.kind === 'hide') { ai.hideFor = rand(10, 45); ai.task = null; } else if (it.k !== 'key' && it.k !== 'pick' && !/^g[id]/.test(it.k)) ai.task = null; beginUse(r, it); ai.path = null; return inp; }
   }
   if (r.waitT > 0) { r.waitT -= dt; return inp; }
   if (ai.path && ai.pi < ai.path.length) { const p = ai.path[ai.pi]; const dx = p[0] - r.x, dz = p[1] - r.z, d = Math.hypot(dx, dz); if (d < .7) ai.pi++; else { inp.x = dx / d; inp.z = dz / d; inp.mag = 1; if (aiDoor(r, inp.x, inp.z)) { r.waitT = .3; return { x: 0, z: 0, mag: 0 }; } } }
-  if (ai.mode === 'flee') inp.sprint = r.stamina > 80 && !r.recov && th && (th.hot || th.d < 12);
+  if (ai.mode === 'flee') inp.sprint = !r.recov && r.stamina > (th && th.hot ? 10 : 80) && th && (th.hot || th.d < 12);
   if (ai.mode === 'flee' && inp.mag > .5 && r.stamina > 90 && !r.tired && canJump(r) && vaultTarget(r, inp.x, inp.z, .9)) inp.jump = true;
   else inp.walk = ai.walk && !ai.task;
+  if (ai.mode === 'calm' && !ai.task && G.trackers.some(t => (t.state === 'search' || t.state === 'investigate') && dist(t, r) < 25)) inp.crouch = true; // a hunter is searching nearby: keep low and quiet
+  else if (ai.mode === 'calm' && r.crouch && !ai.crouchKeep) inp.crouch = false;
   return inp;
 }
 
@@ -2963,10 +3003,11 @@ const stageVis = r => CUR_STAGE === 'night' ? (inNeon(r) ? 1.15 : .8) : 1;
 const mirrorSee = (t, r) => { const B = bldAt(r.x, r.z); return !!(B && B.mirror && bldAt(t.x, t.z) === B); };
 function canSee(t, r, D0) {
   if (!isLive(r) || r.invul > 0) return false;
+  if (r.fx && r.fx[2] > 0) return false; // stealth: no hunter sees them at all (footsteps and touch still count)
   const d = dist(r, t);
   if (r.state === 'hiding') return d < 2;
   const nw = G.narrowT > 0 ? .6 : 1; let vr = (r.crouch && !inPaddy(r) ? D0.vc : D0.vs) * (G.final ? 1.1 : 1) * (nw < 1 ? .7 : 1);
-  vr *= stageVis(r) * (r.rkey ? 1.2 : 1); if (r.fx && r.fx[2] > 0) vr /= 3; // cloak
+  vr *= stageVis(r) * (r.rkey ? 1.2 : 1);
   if (fogOn()) vr = Math.min(vr * .6, 40); // the AI never sees 40 m anyway, so the fog takes 40 % off its sight
   if (d > vr) return false;
   if (r.state !== 'hiding' && mirrorSee(t, r)) return true;
@@ -2976,7 +3017,7 @@ function canSee(t, r, D0) {
   return losClear(t, r, r.crouch);
 }
 function trackerPatrolGoal(t) {
-  if (t && t.benchGuard > 0) { const a = Math.random() * Math.PI * 2, R = rand(8, 14); return [BENCH.x + Math.cos(a) * R, BENCH.z + Math.sin(a) * R, 0]; } // circles the bench, never parks next to it
+  if (t && t.benchGuard > 0) { const a = Math.random() * Math.PI * 2, R = t.benchFar ? rand(20, 40) : rand(8, 14); return [BENCH.x + Math.cos(a) * R, BENCH.z + Math.sin(a) * R, 0]; } // circles the bench, never parks next to it
   const longHide = G.runners.find(r => r.state === 'hiding' && G.t - r.hideSince > 60);
   if (longHide && Math.random() < .5) return [longHide.hideSpot.ex + rand(-4, 4), longHide.hideSpot.ez + rand(-4, 4), lvOf(longHide.hideSpot.y)];
   // director: runners camping inside a building draw a tracker there
@@ -3002,7 +3043,7 @@ function stepTracker(t, dt) {
   t.think -= dt;
   if (t.think <= 0) { t.think = .1;
     let seen = null, sd = 1e9; for (const r of seeables()) { if (canSee(t, r, D0)) { const d = dist(t, r); if (d < sd) { sd = d; seen = r; } } }
-    if (seen) { t.notice += .1; if (t.state === 'chase' || t.notice >= D0.react) { if (t.state !== 'chase') { t.state = 'chase'; if (seen.isPlayer) AU.found(); if (D0.share) for (const o of G.trackers) if (o !== t && !o.isPlayer && !o.peer && dist(o, t) < 30 && !['chase', 'spawn', 'capture'].includes(o.state)) { o.state = 'investigate'; trkGoto(o, seen.x, seen.z, lvOf(seen.y)); } } t.target = seen; t.last = { x: seen.x, z: seen.z, y: seen.y || 0 }; t.seeing = true; t.guarded = false; } }
+    t.spot = seen; if (seen) { t.notice += .1; if (t.state === 'chase' || t.notice >= D0.react - .01) { if (t.state !== 'chase') { t.state = 'chase'; t.chaseT = 0; if (seen.isPlayer) AU.found(); if (D0.share) for (const o of G.trackers) if (o !== t && !o.isPlayer && !o.peer && dist(o, t) < 30 && !['chase', 'spawn', 'capture'].includes(o.state)) { o.state = 'investigate'; trkGoto(o, seen.x, seen.z, lvOf(seen.y)); } } t.target = seen; t.last = { x: seen.x, z: seen.z, y: seen.y || 0 }; t.seeing = true; t.guarded = false; } }
     else { t.notice = Math.max(0, t.notice - .05); t.seeing = false; }
     if (STG.snow && (t.state === 'patrol' || t.state === 'search') && Math.random() < .15) snowTrack(t);
     if (t.state !== 'chase' && t.state !== 'investigate' && Math.random() < .04) { const rv = G.runners.filter(r => isLive(r) && r.state === 'alive' && (r.revealT > 0 || r.dbl)).sort((a, b) => dist(a, t) - dist(b, t))[0]; if (rv && dist(rv, t) < 90) { t.state = 'investigate'; t.guard = 0; trkGoto(t, rv.x, rv.z, lvOf(rv.y || 0)); } }
@@ -3025,15 +3066,24 @@ function stepTracker(t, dt) {
         if (B && !t.guarded) { const e = [...B.entr].sort((a, b) => Math.hypot(a[0] - t.x, a[1] - t.z) - Math.hypot(b[0] - t.x, b[1] - t.z))[0]; t.state = 'investigate'; t.guard = 5; t.guarded = true; t.guardLook = Math.atan2((B.x0 + B.x1) / 2 - e[0], (B.z0 + B.z1) / 2 - e[1]); trkGoto(t, e[0], e[1], 0); }
         else { t.state = 'search'; t.st = D0.search; } }
     }
-    if (r && !r.isDecoy && isLive(r) && r.invul <= 0 && dist(r, t) < 1.05 && (r.state !== 'hiding' || t.seeing)) { capture(t, r); placeTracker(t, dt, t.state); return; }
+    if (r && !r.isDecoy && isLive(r) && r.invul <= 0 && dist(r, t) < .85 && (r.state !== 'hiding' || t.seeing)) { capture(t, r); placeTracker(t, dt, t.state); return; }
   }
   else if (t.state === 'search') { t.st -= dt; speed = 0; t.look += dt * (t.st > D0.search * .6 ? .4 : 1.1); if (t.st <= 0) { t.state = 'patrol'; t.path = null; } }
   else if (t.state === 'investigate') { speed = 3 * D0.pm * 1.6 * boost; if (!t.path || t.pi >= t.path.length) { t.state = 'search'; t.st = D0.search * .6 + (t.guard || 0); if (t.guard) t.look = t.guardLook; t.guard = 0; } }
   else { speed = 3 * D0.pm * boost; if (!t.path || t.pi >= t.path.length) { const [x, z, L] = trackerPatrolGoal(t); trkGoto(t, x, z, L || 0); } }
-  if (t.state !== 'chase') for (const r of G.runners) if (r.state === 'alive' && r.invul <= 0 && dist(r, t) < .95) { capture(t, r); placeTracker(t, dt, t.state); return; }
+  if (t.state !== 'chase') for (const r of G.runners) if (r.state === 'alive' && r.invul <= 0 && dist(r, t) < .75) { capture(t, r); placeTracker(t, dt, t.state); return; }
   if (!desire && t.path && t.pi < t.path.length) { const p = t.path[t.pi]; desire = [p[0] - t.x, p[1] - t.z]; if (Math.hypot(...desire) < .8) t.pi++; }
   let sx = 0, sz = 0; for (const o of G.trackers) if (o !== t) { const dx = t.x - o.x, dz = t.z - o.z, d = Math.hypot(dx, dz); if (d < 3 && d > .01) { sx += dx / d * (3 - d); sz += dz / d * (3 - d); } }
   let vx = 0, vz = 0;
+  { const HT = t.ht || HTYPES[0], cruise = 3 * D0.pm * boost;
+    if (t.state === 'chase') { t.chaseT = (t.chaseT || 0) + dt; if (t.target !== t.chaseOf) { t.chaseOf = t.target; t.chaseSame = 0; } t.chaseSame = (t.chaseSame || 0) + dt;
+      if (!(t.tiredT > 0) && t.chaseSame >= (HT.fat || AIT.fat)) { t.tiredT = HT.fatR || AIT.fatR; t.chaseSame = 0; } // chase fatigue: back to cruise speed for a moment
+      if (t.tiredT > 0) speed = Math.min(speed, cruise); else if (t.chaseT < 1) speed = Math.min(speed, lerp(cruise, speed, t.chaseT)); } // 1 s to reach chase speed
+    else { t.chaseSame = 0; t.chaseOf = null; }
+    if (t.tiredT > 0) t.tiredT -= dt;
+    if (t.state !== 'chase' && t.spot && t.notice > 0 && !['spawn', 'capture', 'wait', 'search'].includes(t.state)) speed = 0; // reaction time: stops while it makes sure
+    if (desire && speed > 0) { const h = Math.atan2(desire[0], desire[1]); if (t.hd !== undefined && Math.abs(angDiff(h, t.hd)) >= Math.PI / 3 && (t.speed || 0) > 2) t.turnT = .4; t.hd = h; }
+    if (t.turnT > 0) { t.turnT -= dt; speed *= .7; } } // a turn of 60 degrees or more: 70 % speed for 0.4 s
   if (t.stair) speed *= .75;
   { const sl = slopeAt(t); if (sl && desire) { const l = Math.hypot(...desire) || 1; if ((desire[0] * sl.dx + desire[1] * sl.dz) / l > .5) speed *= 1.1; } }
   if (desire && speed > 0 && t.waitT > 0) { t.waitT -= dt; speed = 0; }
@@ -3046,6 +3096,7 @@ function stepTracker(t, dt) {
   if (t.speed > .3) t.yaw += angDiff(Math.atan2(t.vx, t.vz), t.yaw) * Math.min(1, dt * 8);
   if (t.state === 'chase' && t.target && t.seeing) t.look = Math.atan2(t.target.x - t.x, t.target.z - t.z);
   else if (t.state !== 'search') t.look = t.yaw + Math.sin(t.bob * Math.PI / 2) * 30 * D;
+  if (t.state !== 'chase' && t.spot && t.notice > 0) t.look = Math.atan2(t.spot.x - t.x, t.spot.z - t.z);
   placeTracker(t, dt, t.state);
 }
 
@@ -3054,7 +3105,7 @@ const AB = { fpCD: 40, fpDur: 6, fpR: 30, callCD: 45, callR: 60 };
 const FP_GEO = new THREE.CircleGeometry(.16, 10), FP_MAT = new THREE.MeshBasicMaterial({ color: 0x5fe3ff, transparent: true, opacity: .7, depthWrite: false });
 function abFootprints(t) { // the last 10 s of every runner's path within 30 m shows on the ground for 6 s
   G.fps = G.fps || []; const F = RP.fr, from = G.t - 10; let n = 0;
-  for (let k = F.length - 1; k >= 0 && F[k].t >= from; k--) { if (k % 2) continue; F[k].r.forEach((p, i) => { const r = G.runners[i]; if (!r || p[4] !== 0) return; if (Math.hypot(p[0] - t.x, p[1] - t.z) > AB.fpR || Math.abs(p[2] - (t.y || 0)) > 1.8) return;
+  for (let k = F.length - 1; k >= 0 && F[k].t >= from; k--) { if (k % 2) continue; F[k].r.forEach((p, i) => { const r = G.runners[i]; if (!r || p[4] !== 0 || p[7]) return; if (Math.hypot(p[0] - t.x, p[1] - t.z) > AB.fpR || Math.abs(p[2] - (t.y || 0)) > 1.8) return;
       const m = new THREE.Mesh(FP_GEO, FP_MAT); m.rotation.x = -Math.PI / 2; m.position.set(p[0] + Math.cos(p[3]) * (k % 4 ? .12 : -.12), p[2] + .05, p[1] - Math.sin(p[3]) * (k % 4 ? .12 : -.12)); m.scale.set(1, 1.6, 1); m.rotation.z = -p[3]; scene.add(m); G.fps.push(m); n++; }); }
   G.fpT = AB.fpDur; ringFx(t.x, .3, t.z, 0x5fe3ff, .6, AB.fpR, 1); AU.tone(520, .4, 'triangle', .08, 780); centerMsg('足跡サーチ<small>' + (n ? '30m以内の新しい足跡を表示' : '近くに新しい足跡はない') + '</small>', 1.2); }
 function fpTick(dt) { if (!(G.fpT > 0)) return; G.fpT -= dt; FP_MAT.opacity = .7 * clamp(G.fpT / 1.5, 0, 1); if (G.fpT <= 0) { for (const m of G.fps || []) scene.remove(m); G.fps = []; FP_MAT.opacity = .7; } }
@@ -3081,7 +3132,8 @@ function stepPlayerTracker(t, dt, inp) {
   const hp = RULES.hp, dTm = hp.dT > 30 ? Infinity : HT.dT * hp.dT / 25;
   if (dash) { if (dTm < Infinity) t.energy -= dt / dTm; if (t.energy <= 0) { t.energy = 0; t.rest = hp.rs; } } else t.energy = Math.min(1, t.energy + dt / (HT.rec * hp.rec / 6));
   t.dash = dash;
-  const sp = (dash ? HT.ds * hp.ds / 8 : hp.cr) * (G.final ? 1.1 : 1) * Math.min(1, inp.mag);
+  if (inp.mag > .1) { const h = Math.atan2(inp.x, inp.z); if (t.hd !== undefined && Math.abs(angDiff(h, t.hd)) >= Math.PI / 3 && Math.hypot(t.vx, t.vz) > 2) t.turnT = .4; t.hd = h; } if (t.turnT > 0) t.turnT -= dt;
+  const sp = (dash ? HT.ds * hp.ds / 8 : hp.cr) * (G.final ? 1.1 : 1) * Math.min(1, inp.mag) * (t.turnT > 0 ? .7 : 1);
   const a = Math.min(1, dt * 6) * (t.air ? .3 : 1); if (!t.air || inp.mag > .1) { t.vx = lerp(t.vx, inp.mag > .1 ? inp.x / Math.max(inp.mag, 1e-6) * sp : 0, a); t.vz = lerp(t.vz, inp.mag > .1 ? inp.z / Math.max(inp.mag, 1e-6) * sp : 0, a); }
   const ox = t.x, oz = t.z; t.x += t.vx * dt; t.z += t.vz * dt; beltPush(t, dt); collide(t, .4); updateLevel(t);
   t.speed = Math.hypot(t.x - ox, t.z - oz) / Math.max(dt, 1e-6);
@@ -3096,7 +3148,7 @@ function stepPlayerTracker(t, dt, inp) {
   G.scanPressed = false;
   if (t.state !== 'capture' && t.state !== 'chase') t.state = dash ? 'chase' : 'patrol';
   if (t.state === 'chase' && !dash) t.state = 'patrol';
-  if (G.isHost && t.state !== 'capture') { touchDecoys(t); for (const r of G.runners) if (isLive(r) && r.invul <= 0 && dist(r, t) < 1.1) { capture(t, r); break; } }
+  if (G.isHost && t.state !== 'capture') { touchDecoys(t); for (const r of G.runners) if (isLive(r) && r.invul <= 0 && dist(r, t) < .9) { capture(t, r); break; } }
   placeTracker(t, dt, t.state);
 }
 function interpTracker(t, dt) {
@@ -3110,7 +3162,7 @@ function interpTracker(t, dt) {
 function doScan(t) {
   G.ghosts.forEach(g => scene.remove(g.root)); G.ghosts = [];
   const gm = new THREE.MeshBasicMaterial({ color: 0x5fe3ff, transparent: true, opacity: .55, depthTest: false });
-  for (const r of G.runners) if (isLive(r) && dist(r, t) < (t.ht ? t.ht.sr : 30) * (t.isPlayer ? RULES.hp.sr / 30 : 1)) { const g = buildRunner(0, gm); applyPose(g.j, r.pose); g.root.position.set(r.x, r.y || 0, r.z); g.root.rotation.y = r.yaw; scene.add(g.root); G.ghosts.push(g); }
+  for (const r of G.runners) if (isLive(r) && !(r.fx[2] > 0) && dist(r, t) < (t.ht ? t.ht.sr : 30) * (t.isPlayer ? RULES.hp.sr / 30 : 1)) { const g = buildRunner(0, gm); applyPose(g.j, r.pose); g.root.position.set(r.x, r.y || 0, r.z); g.root.rotation.y = r.yaw; scene.add(g.root); G.ghosts.push(g); }
   ringFx(t.x, .3, t.z, 0x5fe3ff, 1, 30, 1.2); AU.tone(300, .8, 'sine', .15, 900);
 }
 const COL = { patrol: 0x33d6ff, chase: 0xff4040, search: 0xffc83a, investigate: 0xffc83a, spawn: 0x33d6ff, capture: 0xff4040, wait: 0x6f7780, pause: 0x6f7780 };
@@ -3182,7 +3234,7 @@ function drawMap() {
   for (const x of G.smokes) { c.fillStyle = 'rgba(220,215,205,.45)'; c.beginPath(); c.arc(mx(x.x), mz(x.z), 6 * MS, 0, Math.PI * 2); c.fill(); }
   if (m && m.gen) { for (const p of m.pts) if (!p.done && !(m.type === 'code' && p.i === m.pts.length - 1 && !codeReady(m))) dot(p.x, p.z, m.type === 'supply' ? '#8fd16a' : '#ffd23f', 7, true); for (const it of m.items) if (!it.holder && !it.done) dot(it.x, it.z, '#ffd23f', 6, true); if (m.dst) dot(m.dst.x, m.dst.z, '#57d17a', 7, true); }
   for (const dr of [...(m && m.drones && m.drones.length ? m.drones : []), ...(G.droneG || [])]) { c.strokeStyle = 'rgba(255,240,176,.8)'; c.lineWidth = 2; c.beginPath(); c.arc(mx(dr.position.x), mz(dr.position.z), 3.5 * MS, 0, Math.PI * 2); c.stroke(); }
-  if (G.ptrk) { for (const t of G.trackers) if (!t.isPlayer && t.state !== 'wait') { const col = t.peer ? '#33d6ff' : '#3ccf6a'; emDot(c, mx(t.x), mz(t.z), (t.ht || HTYPES[0]).em, col); if (t.peer) { c.fillStyle = col; c.font = 'bold 14px sans-serif'; c.fillText(trkName(t), mx(t.x) + 9, mz(t.z) + 5); } } for (const r of G.runners) if (isLive(r) && (r.revealT > 0 || r.dbl)) dot(r.x, r.z, '#ff4a4a', 6); }
+  if (G.ptrk) { for (const t of G.trackers) if (!t.isPlayer && t.state !== 'wait') { const col = t.peer ? '#33d6ff' : '#3ccf6a'; emDot(c, mx(t.x), mz(t.z), (t.ht || HTYPES[0]).em, col); if (t.peer) { c.fillStyle = col; c.font = 'bold 14px sans-serif'; c.fillText(trkName(t), mx(t.x) + 9, mz(t.z) + 5); } } for (const r of G.runners) if (isLive(r) && !(r.fx[2] > 0) && (r.revealT > 0 || r.dbl)) dot(r.x, r.z, '#ff4a4a', 6); }
   if (G.player && G.huntRevealT > 0) for (const t of G.trackers) if (t.state !== 'wait') dot(t.x, t.z, '#ff4a4a', 5);
   // fellow human runners (net, runner side)
   if (G.net && G.player) for (const r of G.runners) if (r.human && !r.isPlayer && isLive(r) && r.state !== 'hiding') dot(r.x, r.z, '#f07b2a', 5);
@@ -3372,7 +3424,7 @@ function snapshot() {
     if (m.type === 'rescue') md.k = [r1(m.key.x), r1(m.key.z), m.key.holder ? m.key.holder.id : 0];
     if (m.type === 'post') { md.pk = [r1(m.pk.x), r1(m.pk.z), m.pk.holder ? m.pk.holder.id : 0]; md.ds = [m.dst.x, m.dst.z]; }
     if (m.gen) { const d = m.d; Object.assign(md, { pp: d.pp, ip: d.ip, ds: d.ds, dg: d.dg, dc: d.dc, need: d.need, pd: m.pts.map(p => p.done ? 1 : 0).join(''), it: m.items.map(it => [r1(it.x), r1(it.z), r1(it.y), it.holder ? it.holder.id : 0, it.done ? 1 : 0]), dl: m.dl, vc: Object.keys(m.votes).length }); } }
-  const w = { st: CUR_STAGE, rk: RK.st === 'ground' || RK.st === 'held' ? [r1(RK.x), r1(RK.z), r1(RK.y), RK.holder ? RK.holder.id : 0] : 0, pa: G.pausedAll ? 1 : 0, an: G.annSeq ? [G.annSeq, G.annText] : 0, nt: Math.ceil(G.narrowT || 0), gz: GATE.on ? 1 : 0, so: Math.ceil(G.scanOffT || 0), dk: Math.ceil(G.darkT || 0), hr: Math.ceil(G.huntRevealT || 0), dn: G.droneLeft > 0 ? [Math.ceil(G.droneLeft), G.droneC] : 0, g: G.gid, ph: G.phase, t: r1(G.t), T: G.T, sb: r1(G.standby || 0), mu: G.mult, bo: Math.round(G.bonus), fi: G.final ? 1 : 0, tm: G.terminals.map(t => [t.x, t.z, t.y]), ro: G.roster,
+  const w = { bd: BD.on ? 1 + bdWait() : 0, st: CUR_STAGE, rk: RK.st === 'ground' || RK.st === 'held' ? [r1(RK.x), r1(RK.z), r1(RK.y), RK.holder ? RK.holder.id : 0] : 0, pa: G.pausedAll ? 1 : 0, an: G.annSeq ? [G.annSeq, G.annText] : 0, nt: Math.ceil(G.narrowT || 0), gz: GATE.on ? 1 : 0, so: Math.ceil(G.scanOffT || 0), dk: Math.ceil(G.darkT || 0), hr: Math.ceil(G.huntRevealT || 0), dn: G.droneLeft > 0 ? [Math.ceil(G.droneLeft), G.droneC] : 0, g: G.gid, ph: G.phase, t: r1(G.t), T: G.T, sb: r1(G.standby || 0), mu: G.mult, bo: Math.round(G.bonus), fi: G.final ? 1 : 0, tm: G.terminals.map(t => [t.x, t.z, t.y]), ro: G.roster,
     tr: G.trackers.map(t => [t.id, r1(t.x), r1(t.z), r1(t.speed || 0), r2(t.yaw), r2(t.look), t.pauseT > 0 ? 7 : TS.indexOf(t.state), t.peer || 0, t.target ? t.target.id : 0, t.seeing ? 1 : 0, r1(t.y || 0), r1(t.jy || 0), t.htk | 0]),
     ai: G.runners.filter(r => !r.human).map(r => [r1(r.x), r1(r.z), r2(r.yaw), r1(r.speed), rCode(r), r.crouch ? 1 : 0, r.amount, r.invul > 0 ? 1 : 0, fxMask(r), r1(r.y || 0), r1(r.jy || 0), r.rtk | 0, (r.revealT > 0 ? 1 : 0) | (r.dbl ? 2 : 0), r.itemT > 0 ? r.itemK + 1 : 0]),
     hu: [], m: md, mr: G.lastMr || 0, nw: G.news.map(n => n.text),
@@ -3467,7 +3519,7 @@ function syncMission(d) {
 function netItemAnim(r, v) { if (!v || r.itemT > 0 || G.realT < (r.itUntil || 0)) return; r.itemT = .3; r.itemK = v - 1; r.itUntil = G.realT + .45; }
 function applySnapshot(w) {
   if (w.g !== G.gid) return;
-  G.t = w.t; G.T = w.T; G.standby = w.sb; G.mult = w.mu; G.bonus = w.bo; rkApply(w.rk);
+  G.t = w.t; G.T = w.T; G.standby = w.sb; G.mult = w.mu; G.bonus = w.bo; rkApply(w.rk); BD.on = !!w.bd; BD.left = Math.max(0, (w.bd || 1) - 1);
   if (!!w.pa !== !!G.pausedAll) { G.pausedAll = !!w.pa; centerMsg(G.pausedAll ? '一時停止<small>司会がゲームを止めています</small>' : '再開', G.pausedAll ? 600 : 1.2); }
   if (Array.isArray(w.an) && w.an[0] > (G.annSeen || 0)) { G.annSeen = w.an[0]; centerMsg('司会より<small>' + esc(String(w.an[1]).slice(0, 40)) + '</small>', 3.5); AU.alert(); }
   G.narrowT = w.nt || 0; setSouthGate(!!w.gz); if (!w.lk && DOORS.some(d => d.locked)) lockDoors(false); G.scanOffT = w.so || 0; G.darkT = w.dk || 0; G.huntRevealT = w.hr || 0; if (w.dn) { G.droneLeft = w.dn[0]; G.droneC = w.dn[1]; } else G.droneLeft = 0; syncTerminals(w.tm);
@@ -3826,7 +3878,7 @@ $('avOpts').addEventListener('click', e => { const b = e.target.closest('[data-a
 const RP = { fr: [], ev: [], t: 0, t0: 0, sp: 1, play: true, fi: 0, view: 'back', who: 0, last: -1, cp: new THREE.Vector3(), seeking: false };
 function rpReset() { RP.fr = []; RP.ev = []; RP.last = -1; }
 function rpRec() { if (G.t - RP.last < .2) return; RP.last = G.t;
-  RP.fr.push({ t: G.t, r: G.runners.map(r => [r.x, r.z, (r.y || 0) + (r.jy || 0), r.yaw, RS.indexOf(r.state), r.crouch ? 1 : 0, r.rkey ? 1 : 0]), k: G.trackers.map(t => [t.x, t.z, (t.y || 0) + (t.jy || 0), t.yaw, TS.indexOf(t.state)]) });
+  RP.fr.push({ t: G.t, r: G.runners.map(r => [r.x, r.z, (r.y || 0) + (r.jy || 0), r.yaw, RS.indexOf(r.state), r.crouch ? 1 : 0, r.rkey ? 1 : 0, r.fx[2] > 0 ? 1 : 0]), k: G.trackers.map(t => [t.x, t.z, (t.y || 0) + (t.jy || 0), t.yaw, TS.indexOf(t.state)]) });
   if (RP.fr.length > 9000) RP.fr.splice(0, 1); }
 const RP_HI = /確保|キャッシュアウト|成功|失敗|救出|ミッション発令|復活/;
 function rpStart() { if (RP.fr.length < 5) { centerMsg('リプレイの記録がありません', 1.4); return; } RP.t0 = RP.fr[0].t; RP.t = RP.t0; RP.play = true; RP.fi = 0; RP.who = Math.max(0, G.runners.indexOf(G.player)); RP.cp.copy(cam.position);
@@ -3958,7 +4010,7 @@ function tick(rdt) {
       if (!G.addStopped && G.t >= G.nextAdd) { G.nextAdd += G.addEvery; if (aiTrackers() < G.maxTrk) addTracker(); }
       if (G.schedule.length && G.t >= G.schedule[0].at * G.T && !G.mission && G.t < G.T - 25) { G.schedule.shift(); const ty = pickMission(); if (ty) startMission(ty); }
       missionUpdate(dt); effectsUpdate(dt);
-      itemDirector(); itemPickups(); stepDecoys(dt); doorTick(dt); rkTick(dt);
+      itemDirector(); itemPickups(); stepDecoys(dt); doorTick(dt); rkTick(dt); bdTick(dt);
       if (!G.final && G.T - G.t <= 60) goFinal();
       if (G.t >= G.T) { G.t = G.T; endGame('time'); }
       else if ((G.net || G.ptrk) && !alive().length && !G.runners.some(r => r.state === 'cashing' || r.state === 'caught')) endGame('all');
@@ -3991,7 +4043,7 @@ function tick(rdt) {
     }
     missionVisuals(dt); extrasFrame();
     for (const r of G.runners) if (G.isHost || r.isPlayer) itemTick(r, dt);
-    updSmokes(dt); animBoxes(); animDecoys(dt); stageTick(dt); fpTick(dt); if (!G.isHost) doorTick(dt);
+    updSmokes(dt); animBoxes(); animDecoys(dt); stageTick(dt); bdLabel(); fpTick(dt); if (!G.isHost) doorTick(dt);
     for (const r of G.runners) { const B = bldAt(r.x, r.z); if (B !== r.inB) { r.inB = B; r.inSince = G.t; } }
     for (const r of G.runners) animRunner(r, dt);
   }
@@ -4010,7 +4062,7 @@ function tick(rdt) {
     else if (G.master) { const st = G.masterTop ? null : specTarget(); if (st) { followYaw(st.yaw, st.speed > 1, rdt); updateCamera(rdt, camParams('r', st, st.crouch, false)); }
       else { const mi = moveInput(); G.mcx = clamp((G.mcx || 0) + mi.x * rdt * 30, -70, 70); G.mcz = clamp((G.mcz || 0) + mi.z * rdt * 30, -70, 70); const k = 1 - Math.exp(-rdt * 4), tx = G.mcx - Math.sin(camYaw) * 55, tz = G.mcz - Math.cos(camYaw) * 55; camPos.x = lerp(camPos.x, tx, k); camPos.y = lerp(camPos.y, 70, k); camPos.z = lerp(camPos.z, tz, k); cam.position.copy(camPos); cam.lookAt(G.mcx, 0, G.mcz); } }
   }
-  if (G.ptrk && simulate) { const t = G.ptrk, H0 = t.ht || HTYPES[0]; const V = { ...G.D, fov: H0.fov, vs: H0.vs * RULES.hp.vd / 25, vc: H0.vc * RULES.hp.vd / 25 }; for (const r of G.runners) { if (r.state === 'alive') r.model.visible = t.state === 'wait' ? false : (dist(r, t) < 3 || r.revealT > 0 || r.dbl || canSee({ x: t.x, z: t.z, y: t.y || 0, look: camYaw }, r, V)) && (r.invul <= 0 || HUDS.noFlash || Math.floor(r.invul * 5) % 2 === 0); else if (r.state === 'benched' || r.state === 'caught') r.model.visible = true; }
+  if (G.ptrk && simulate) { const t = G.ptrk, H0 = t.ht || HTYPES[0]; const V = { ...G.D, fov: H0.fov, vs: H0.vs * RULES.hp.vd / 25, vc: H0.vc * RULES.hp.vd / 25 }; for (const r of G.runners) { if (r.state === 'alive') r.model.visible = t.state === 'wait' || r.fx[2] > 0 ? false : (dist(r, t) < 3 || r.revealT > 0 || r.dbl || canSee({ x: t.x, z: t.z, y: t.y || 0, look: camYaw }, r, V)) && (r.invul <= 0 || HUDS.noFlash || Math.floor(r.invul * 5) % 2 === 0); else if (r.state === 'benched' || r.state === 'caught') r.model.visible = true; }
     if (G.scanT > 0) { G.scanT -= rdt; if (G.scanT <= 0) { G.ghosts.forEach(g => scene.remove(g.root)); G.ghosts = []; } } }
   if (G.player && simulate) {
     const p = G.player; const live = isLive(p); const seen = live && G.trackers.some(t => t.state === 'chase' && (t.target === p || t.tg === p.id) && t.seeing);
@@ -4123,9 +4175,9 @@ function updCustomLabel() { const L = edCur(); for (const x of document.querySel
   $('sedImp').onclick = () => { let o = null; try { o = JSON.parse($('sedCode').value); } catch (_) {} const L = edClean(o); if (!L) { ED.msg = '読み込めない形式です'; edDraw(); return; } ED.L = L; $('sedName').value = L.n; CUSTOM = null; buildStage(L.b); edSeg(); edDraw(); };
   $('sedPlay').onclick = () => edUse(true); $('sedUse').onclick = () => edUse(false);
   updCustomLabel(); })();
-window.__setCam = y => { camYaw = y; camManualT = 0; }; window.__scene = scene;
+window.__AU = AU; window.__setCam = y => { camYaw = y; camManualT = 0; }; window.__scene = scene;
 window.__ed = { ED, edOpen, edClose, edDraw, edClean, edCur, edValid, edSave, edUse, edAuto, edSetBase };
-window.__dbg = { stepRunner, SNOWFP, snowTrack, veilBlock, slopeAt, loudAt, hearMul, fogOn, canSee: (t, r) => canSee(t, r, t.D || G.D), RK, BENCH, GATE, buildStage, STG, stage: () => CUR_STAGE, BLDG, freeAt, SLABS, GATE, setSouthGate, getRules: () => RULES, setRules: o => { RULES = cleanRules(o); }, applyCfg, cfgNow, typeOk, sendQC, pins, QDYN, applyQuality, perchLand, startMission, pickMission, MDEF, boxes, RTYPES, HTYPES, applyRType, applyHType, vaultTarget, HUDS, applyHUD, findPath, aiGoto, trkGoto, DOORS, STAIRS, hides, bldAt, setDoor, CAM, cycleCam }; window.__G = G; window.__tick = tick; window.__start = startGame; window.__settings = settings; window.__NET = NET;
+window.__dbg = { AIT, DIFF, BD, bdWait, useTarget: r => interactionFor(r), act, doScan, stepTracker, stepRunner, SNOWFP, snowTrack, veilBlock, slopeAt, loudAt, hearMul, fogOn, canSee: (t, r) => canSee(t, r, t.D || G.D), RK, BENCH, GATE, buildStage, STG, stage: () => CUR_STAGE, BLDG, freeAt, SLABS, GATE, setSouthGate, getRules: () => RULES, setRules: o => { RULES = cleanRules(o); }, applyCfg, cfgNow, typeOk, sendQC, pins, QDYN, applyQuality, perchLand, startMission, pickMission, MDEF, boxes, RTYPES, HTYPES, applyRType, applyHType, vaultTarget, HUDS, applyHUD, findPath, aiGoto, trkGoto, DOORS, STAIRS, hides, bldAt, setDoor, CAM, cycleCam }; window.__G = G; window.__tick = tick; window.__start = startGame; window.__settings = settings; window.__NET = NET;
 </script>
 </body>
 </html>
