@@ -135,6 +135,46 @@ tr.me td{color:var(--amber);font-weight:800}
 #mission .ln i{display:block;height:100%;background:var(--amber)}
 #mission .det{display:none;margin-top:5px;padding:6px 9px;border-radius:8px;background:rgba(12,18,28,.35);text-align:left;font-size:12px;line-height:1.5;white-space:normal}
 #mission.open .det{display:block}
+#mission.xwarn .chip{animation:xblink .5s steps(1) infinite}#mission.xwarn .ln i{background:#ff4d4d}
+@keyframes xblink{0%{color:#fff}50%{color:#ff5a4d}}
+#mission.xok .chip b{color:#57d17a}#mission.xng .chip b{color:#9aa4b0}
+/* v26: mission card stays at the top-left until the mission ends; counts move to the top-right */
+#mission{left:var(--sl);right:auto;text-align:left;width:min(372px,34vw);max-width:none;box-sizing:border-box;padding:8px 12px 14px;border-radius:10px;background:rgba(40,46,56,.78);border-left:5px solid var(--amber);text-shadow:none}
+#mission .chip{display:flex;justify-content:space-between;gap:8px;font-size:max(13px,calc(15px * var(--hs)))}#mission .chip b{overflow:hidden;text-overflow:ellipsis}#mission .chip .xtm{color:var(--amber);font-variant-numeric:tabular-nums;flex:none}
+#mission .ln{position:absolute;left:12px;right:12px;bottom:6px;margin:0;height:4px}
+#mission .det{display:block;margin:2px 0 0;padding:0;background:none;font-size:max(11px,calc(12.5px * var(--hs)))}
+#mission #mName{font-weight:500!important;font-size:.88em;color:#cfd8e3}#mission #mDesc{display:none;margin-top:3px;color:#e6ebf1}#mission #mStat{margin-top:3px;font-weight:800}
+#mission.open #mDesc,#mission.xfull #mDesc{display:block}
+#mission.xwarn,#mission.xesc{border-left-color:#ff3b30;box-shadow:0 0 0 2px rgba(255,59,48,.85)}#mission.xwarn .chip,#mission.xwarn .xtm{animation:xblink 1s steps(1) infinite}#mission.xesc .xtm,#mission.xesc .chip b{color:#ff6a5f}#mission.xesc .ln i{background:#ff3b30}
+#mission.xok{border-left-color:#34c759}#mission.xng{border-left-color:#ff3b30}#mission.xok .xtm,#mission.xng .xtm{font-size:1.3em}#mission.xok .xtm{color:#57d17a}#mission.xng .xtm{color:#ff6a5f}#mission.xok #mName,#mission.xng #mName{display:none}
+.hud.idle #mission{opacity:var(--ho)}#mission.xpulse{animation:xpulse .6s}@keyframes xpulse{50%{box-shadow:0 0 0 3px var(--amber)}}
+#counts{left:auto;right:var(--sr);text-align:right}
+body.port #hud #mission{width:calc(100vw - var(--sl) - var(--sr) - 20vw * var(--hs) - 10px);max-width:none}
+body.port #hud #mission .chip{white-space:nowrap}
+#xPhone{position:absolute;left:4vw;top:50%;height:min(62vh,520px);aspect-ratio:250/470;display:none;z-index:30;pointer-events:auto;cursor:pointer;transform:translate(-30%,30%) rotate(-4deg) scale(.6);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .3s;margin-top:calc(min(62vh,520px)/-2)}
+#xPhone.on{transform:rotate(-4deg);opacity:1}
+#xPhone.go{transform:translate(-10%,-120%) scale(.25);opacity:0;transition:transform .4s ease-in,opacity .4s ease-in}
+#xPhone.off{transform:translate(-40%,20%) rotate(-8deg) scale(.7);opacity:0}
+#xPhone .xb{position:absolute;inset:0;border-radius:13% / 7%;background:#111;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 3px #2a2a2a;padding:5%}
+#xPhone .xs{position:relative;width:100%;height:100%;border-radius:10% / 5.5%;background:linear-gradient(180deg,#1b2433,#0e131c);color:#fff;overflow:hidden;font-family:"M PLUS 1p",sans-serif;text-align:center}
+#xPhone .xn{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);width:30%;height:3.6%;border-radius:9px;background:#000}
+#xPhone .xt{display:flex;justify-content:space-between;font:700 clamp(9px,1.4vh,12px) "M PLUS 1p",sans-serif;padding:4% 8% 0;color:#cfd8e3}
+#xpFrom{font:700 clamp(9px,1.35vh,11px) "M PLUS 1p",sans-serif;color:#9fb0c3;margin-top:5%}
+#xPhone .xl{font:800 clamp(10px,1.6vh,13px) "M PLUS 1p",sans-serif;color:#ffd23f;letter-spacing:.1em;margin-top:1%}
+#xPhone .xr{margin:6% auto 3%;width:30%;aspect-ratio:1;border-radius:50%;background:#ffcc33;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .6em rgba(255,204,51,.25),0 0 0 1.3em rgba(255,204,51,.1);font:400 clamp(20px,4vh,38px) "Dela Gothic One",sans-serif;color:#1b2433}
+#xpName{font:400 clamp(15px,2.6vh,24px) "Dela Gothic One",sans-serif;margin:3% 6% 0;line-height:1.2}
+#xpDesc{font:500 clamp(10px,1.5vh,13px)/1.55 "M PLUS 1p",sans-serif;color:#d9e1ea;margin:4% 8% 0;text-align:left}
+#xPhone .xc{position:absolute;bottom:13%;left:0;right:0;font:700 clamp(9px,1.4vh,12px) "M PLUS 1p",sans-serif;color:#9fb0c3}
+#xpCnt{display:block;font:400 clamp(20px,4vh,34px) "Dela Gothic One",sans-serif;color:#fff}
+#xpHint{position:absolute;bottom:3.5%;left:8%;right:8%;font:500 clamp(8px,1.25vh,11px) "M PLUS 1p",sans-serif;color:#8c9bb0;border-top:1px solid #2c3a4f;padding-top:3%}
+#xPhone .xv{position:absolute;top:18%;font:400 24px "Dela Gothic One",sans-serif;color:#ffcc33;text-shadow:0 2px 0 #000;animation:xvib .15s linear infinite}
+@keyframes xvib{0%{translate:0 0}50%{translate:2px 0}}
+body.port #xPhone{height:auto;width:45vw;margin-top:-42vw}
+#xEdge{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px 10px rgba(255,255,255,.6);opacity:0;transition:opacity .5s;z-index:29}
+#xEdge.on{opacity:1}
+#xArrow{position:absolute;left:50%;top:calc(var(--st) + 86px);transform:translateX(-50%);display:none;text-align:center;pointer-events:none;z-index:20}
+#xArI{width:38px;height:38px;margin:0 auto;border-radius:50%;background:rgba(20,60,36,.75);border:2px solid #57d17a;color:#8fffb0;font:900 22px/34px sans-serif}
+#xArD{font:800 12px "M PLUS 1p",sans-serif;color:#8fffb0;text-shadow:0 1px 2px #000;margin-top:2px}
 #map{right:var(--sr);bottom:var(--sb);width:calc(22vmin * var(--hs));height:calc(22vmin * var(--hs));border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(12,18,28,.35)}
 #map.big{width:min(560px,90vmin);height:min(560px,90vmin);right:50%;bottom:50%;top:auto;transform:translate(50%,50%);opacity:1;background:rgba(12,18,28,.8)}
 #meter{width:max(60px,10vw);transform:translateX(-50%);display:none;left:50%;top:70%}
@@ -241,6 +281,9 @@ body.editing #tUse{display:none!important}
   <div class="hel tx fade" id="scan"><span class="key">Q</span>スキャン <span id="scanStat"></span>　<span class="key">F</span>足跡 <span id="ab1Stat"></span>　<span class="key">G</span>呼び寄せ <span id="ab2Stat"></span></div>
   <div class="hel tx" id="ctx"><span class="key" id="ctxKey">E</span><span id="ctxText">使う</span><div id="prog"><div></div></div></div>
   <div id="center"></div>
+  <div id="xEdge"></div>
+  <div id="xPhone"><span class="xv" style="left:-14%">((</span><span class="xv" style="right:-14%">))</span><div class="xb"><div class="xs"><div class="xn"></div><div class="xt"><span id="xpTime">0:00</span><span>●●●</span></div><div id="xpFrom">本部からの連絡</div><div class="xl">新しいミッション</div><div class="xr">!</div><div id="xpName"></div><div id="xpDesc"></div><div class="xc">発令まで<span id="xpCnt">5</span></div><div id="xpHint">走りながら読めます</div></div></div></div>
+  <div id="xArrow"><div id="xArI">▲</div><div id="xArD"></div></div>
   <div class="hel tx" id="camName"></div>
   <div class="hel tx" id="spec"></div>
   <div class="hel tx" id="hint"></div>
@@ -299,7 +342,7 @@ body.editing #tUse{display:none!important}
       </div></details>
       <details class="snd"><summary>視点のお気に入りとカスタム</summary><div id="camOpts" style="text-align:left;font-size:13px"></div></details>
       <details class="snd"><summary>画質と見やすさ</summary><div class="opts">
-      <div>画質<span class="seg" data-k="gq"><button data-v="auto">自動</button><button data-v="low">低</button><button data-v="mid">中</button><button data-v="high">高</button><button data-v="max">最高</button></span><span id="qNow" style="opacity:.7;font-size:12px"></span></div>
+      <div>画質<span class="seg" data-k="gq"><button data-v="auto">自動</button><button data-v="low">省電力</button><button data-v="mid">標準</button><button data-v="high">高</button><button data-v="max">最高</button></span><span id="qNow" style="opacity:.7;font-size:12px"></span></div>
       <div>周辺減光（画質「高」「最高」）<span class="seg" data-k="vig"><button data-v="on">オン</button><button data-v="off">オフ</button></span></div>
       <div>動的解像度<span class="seg" data-k="gdyn"><button data-v="on">オン</button><button data-v="off">オフ</button></span></div>
       <div>点滅を減らす<span class="seg" data-k="noFlash"><button data-v="off">オフ</button><button data-v="on">オン</button></span></div>
@@ -460,7 +503,7 @@ THREE.ShaderChunk.worldpos_vertex = THREE.ShaderChunk.worldpos_vertex.replace('w
 
 // ============ renderer ============
 const canvas = $('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.5 : 1.75));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
@@ -512,6 +555,155 @@ function realTick(dt) { const T = performance.now() / 1000;
   for (const e of ents) { let b = e._blob; if (!b && want) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: REAL.k === 'low' ? .8 : .55 })); m.rotation.x = -Math.PI / 2; m.renderOrder = 1; scene.add(m); b = e._blob = { e, m }; REAL.blobs.push(b); }
     if (!b) continue; const vis = want && (e.model ? e.model.visible : e.g ? e.g.visible : true) && e.state !== 'hiding' && e.state !== 'wait'; b.m.visible = vis; if (!vis) continue;
     if (!e.air) e._gy = e.y || 0; const up = Math.max(0, (e.y || 0) - (e._gy || 0)), s = 1 / (1 + up * .6); b.m.position.set(e.x, (e._gy || 0) + .035, e.z); b.m.scale.setScalar(s); b.m.material.opacity = (REAL.k === 'low' ? .8 : .55) * s; } }
+// ============ 軽量化 (見た目を変えない): 静止物の結合・人物の一括描画・影の使い回し・遠くの曲面の間引き ============
+// 元のメッシュは残したまま描画だけを肩代わりする。動いた・消えた・材質が変わった物は、その場で元のメッシュの描画に戻る
+// レイヤー: 0 = 普通の物, 1 = 肩代わり中で描かない元メッシュ, 3 = 動かない物 (影を焼き付けて使い回す)
+function makePerf(T, R, scene, opt = {}) {
+  const NOOP = () => {}, HID = 2, STA = 8, P = { ver: 0, static: null, rigs: new Map(), lods: [], cam: null, stat: { batches: 0, items: 0, out: 0, shadowStatic: 0 } };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), thaw = o => { if (own(o, 'updateMatrixWorld')) { delete o.updateMatrixWorld; o.matrixWorldNeedsUpdate = true; } };
+  // ---- material table: colour / roughness / metalness / emission of every joined material, one row of texels each, refreshed when a value changes ----
+  const MW = 256, PER = 64; let mRows = 16, mData, mDirty = true, mTop = 0; const mFree = [], slots = new Map(), uMat = { value: null };
+  const FT = (d, w, h) => { const t = new T.DataTexture(d, w, h, 1023, 1015); t.needsUpdate = true; return t; };
+  const mAlloc = () => { const d = new Float32Array(MW * mRows * 4); if (mData) d.set(mData); mData = d; if (uMat.value) uMat.value.dispose(); uMat.value = FT(d, MW, mRows); }; mAlloc();
+  function slotOf(m) { let s = slots.get(m); if (!s) { const i = mFree.length ? mFree.pop() : mTop++; if (i >= mRows * PER) { mRows *= 2; mAlloc(); } slots.set(m, s = { i, n: 0, m, v: new Array(10).fill(NaN) }); slotSync(s); } s.n++; return s; }
+  const slotFree = s => { if (--s.n <= 0) { slots.delete(s.m); mFree.push(s.i); } };
+  function slotSync(s) { const m = s.m, v = s.v, c = m.color, e = m.emissive, k = e ? m.emissiveIntensity : 0, r = m.roughness ?? 1, t = m.metalness ?? 0, q = m.clearcoat ?? 0, w = m.clearcoatRoughness ?? 0;
+    const er = e ? e.r * k : 0, eg = e ? e.g * k : 0, eb = e ? e.b * k : 0;
+    if (v[0] === c.r && v[1] === c.g && v[2] === c.b && v[3] === r && v[4] === er && v[5] === eg && v[6] === eb && v[7] === t && v[8] === q && v[9] === w) return;
+    v[0] = c.r; v[1] = c.g; v[2] = c.b; v[3] = r; v[4] = er; v[5] = eg; v[6] = eb; v[7] = t; v[8] = q; v[9] = w; mData.set(v, s.i * 16); mDirty = true; }
+  // ---- joint table: one row per character, three texels (an affine matrix) per joint ----
+  const JN = 16, JR = 64, jData = new Float32Array(JN * 3 * JR * 4), uJnt = { value: FT(jData, JN * 3, JR) }, jFree = []; for (let i = JR - 1; i >= 0; i--) jFree.push(i);
+  // ---- shaders ----
+  const VJ = 'uniform highp sampler2D pJnt;\nvec4 pR(int k) { int j = int(pIdx.x + .5); return texelFetch(pJnt, ivec2((j % 16) * 3 + k, j / 16), 0); }\n';
+  const jointed = v => v.replace('#include <begin_vertex>', 'vec4 pP = vec4(position, 1.0); vec3 transformed = vec3(dot(pR(0), pP), dot(pR(1), pP), dot(pR(2), pP));')
+    .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n{ mat3 pM = transpose(mat3(pR(0).xyz, pR(1).xyz, pR(2).xyz)); objectNormal = cross(pM[1], pM[2]) * objectNormal.x + cross(pM[2], pM[0]) * objectNormal.y + cross(pM[0], pM[1]) * objectNormal.z; }');
+  function patch(m, rig, rim) { const phys = !!m.isMeshPhysicalMaterial, lit = !!m.isMeshStandardMaterial;
+    m.onBeforeCompile = sh => { sh.uniforms.pMat = uMat; if (rig) sh.uniforms.pJnt = uJnt; if (rim) sh.uniforms.uRim = opt.rim;
+      sh.vertexShader = 'attribute vec2 pIdx;\nuniform highp sampler2D pMat;\nflat varying vec4 pA, pB;\nflat varying vec2 pC;\n' + (rig ? VJ : '') + (rig ? jointed(sh.vertexShader) : sh.vertexShader).replace('#include <color_vertex>', '#include <color_vertex>\n{ int s = int(pIdx.y + .5); ivec2 q = ivec2((s % 64) * 4, s / 64); pA = texelFetch(pMat, q, 0); pB = texelFetch(pMat, q + ivec2(1, 0), 0); pC = texelFetch(pMat, q + ivec2(2, 0), 0).xy; }');
+      let f = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= pA.rgb;');
+      if (lit) f = f.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor *= pA.w;').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= pB.w;')
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = pB.rgb;\n#include <emissivemap_fragment>' + (rim ? '\n{ float rimF = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 2.6); totalEmissiveRadiance += uRim * rimF * diffuseColor.a; }' : ''));
+      if (phys) f = f.replace('#include <lights_physical_fragment>', T.physChunk.replace('material.clearcoat = clearcoat;', 'material.clearcoat = pC.x;').replace('material.clearcoatRoughness = clearcoatRoughness;', 'material.clearcoatRoughness = pC.y;'));
+      sh.fragmentShader = 'flat varying vec4 pA, pB;\nflat varying vec2 pC;\n' + (rim ? 'uniform vec3 uRim;\n' : '') + f; };
+    const key = 'perf' + (rig ? 'J' : 'S') + (rim ? 'r' : ''); m.customProgramCacheKey = () => key; return m; }
+  const rigDepth = new T.MeshDepthMaterial({ depthPacking: 3201 }); rigDepth.onBeforeCompile = sh => { sh.uniforms.pJnt = uJnt; sh.vertexShader = 'attribute vec2 pIdx;\n' + VJ + jointed(sh.vertexShader); }; rigDepth.customProgramCacheKey = () => 'perfD';
+  // two materials can be joined when everything outside the table is the same
+  const TAB = new Set(['uuid', 'id', 'name', 'version', 'userData', '_listeners', 'color', 'roughness', 'metalness', 'emissive', 'emissiveIntensity', 'clearcoat', '_clearcoat', 'clearcoatRoughness', 'map', 'onBeforeCompile', 'customProgramCacheKey', 'needsUpdate', 'defines', '_alphaTest', 'forceSinglePass']);
+  const sigs = new WeakMap(), mats = new Map();
+  function sigOf(m) { let s = sigs.get(m); if (s !== undefined) return s; const L = [m.type, m.alphaTest]; let ok = !(own(m, 'onBeforeCompile') && !m.userData.rim) && /^Mesh(Standard|Physical|Basic)Material$/.test(m.type), tex = false;
+    for (const k of Object.keys(m).sort()) { if (TAB.has(k)) continue; const v = m[k]; if (v === null || v === undefined || typeof v === 'function') continue; if (v.isTexture) { L.push(k + v.uuid); tex = true; } else if (typeof v === 'object') L.push(k + (v.toArray ? v.toArray().join() : JSON.stringify(v))); else L.push(k + v); }
+    if (m.type === 'MeshPhysicalMaterial' && !(m.clearcoat > 0)) ok = false; s = ok ? { k: L.join('|') + (m.userData.rim ? '|rim' : ''), tex, rim: !!m.userData.rim } : null; sigs.set(m, s); return s; }
+  const opaque = m => !m.transparent && m.visible !== false && m.opacity === 1 && m.colorWrite !== false && m.depthWrite !== false;
+  function tabMat(src, sig, rig, map) { const k = sig.k + (rig ? '|J' : '|S') + (map ? map.uuid : ''); let m = mats.get(k); if (!m) { m = src.clone(); m.userData = {}; m.color.setRGB(1, 1, 1); if (m.isMeshStandardMaterial) { m.roughness = m.metalness = 1; } if (m.isMeshPhysicalMaterial) m.clearcoat = 1; m.map = map || null; patch(m, rig, sig.rim); m.userData.rim = true; mats.set(k, m); } return m; }
+  // repeated wall textures: the repeat goes into the vertices, so every wall with the same picture can share one draw
+  const flat = new Map(), idT = t => t.repeat.x === 1 && t.repeat.y === 1 && !t.offset.x && !t.offset.y && !t.rotation;
+  function flatMap(t) { if (idT(t) || !t.matrixAutoUpdate || t.channel) return t; const k = [t.source.uuid, t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.anisotropy, t.colorSpace, t.flipY, t.format, t.type, t.generateMipmaps].join(); let c = flat.get(k); if (!c) { c = t.clone(); c.repeat.set(1, 1); c.offset.set(0, 0); c.rotation = 0; c.needsUpdate = true; flat.set(k, c); } return c; }
+  // ---- joining geometry ----
+  const v3 = new T.Vector3(), n3 = new Float64Array(9);
+  function bake(L, uvs, cols) { let nv = 0, ni = 0; for (const e of L) { nv += e.geo.attributes.position.count; ni += e.cnt; } const pos = new Float32Array(nv * 3), nor = new Int16Array(nv * 4), pi = new Uint16Array(nv * 2), uv = uvs ? new Float32Array(nv * 2) : null, col = cols ? new Float32Array(nv * 3) : null, ix = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let o = 0, q = 0;
+    for (const e of L) { const a = e.geo.attributes, c = a.position.count, m = e.mat.elements; // normal matrix = cofactors
+      n3[0] = m[5] * m[10] - m[6] * m[9]; n3[1] = m[6] * m[8] - m[4] * m[10]; n3[2] = m[4] * m[9] - m[5] * m[8]; n3[3] = m[2] * m[9] - m[1] * m[10]; n3[4] = m[0] * m[10] - m[2] * m[8]; n3[5] = m[1] * m[8] - m[0] * m[9]; n3[6] = m[1] * m[6] - m[2] * m[5]; n3[7] = m[2] * m[4] - m[0] * m[6]; n3[8] = m[0] * m[5] - m[1] * m[4];
+      const det = m[0] * n3[0] + m[1] * n3[1] + m[2] * n3[2], fl = det < 0, sg = fl ? -1 : 1; let tm = null; if (uv && e.map && !idT(e.map)) { e.map.updateMatrix(); tm = e.map.matrix.elements; }
+      for (let i = 0; i < c; i++) { const x = a.position.getX(i), y = a.position.getY(i), z = a.position.getZ(i), j = (o + i) * 3; pos[j] = m[0] * x + m[4] * y + m[8] * z + m[12]; pos[j + 1] = m[1] * x + m[5] * y + m[9] * z + m[13]; pos[j + 2] = m[2] * x + m[6] * y + m[10] * z + m[14];
+        if (a.normal) { const X = a.normal.getX(i), Y = a.normal.getY(i), Z = a.normal.getZ(i), nx = (n3[0] * X + n3[3] * Y + n3[6] * Z) * sg, ny = (n3[1] * X + n3[4] * Y + n3[7] * Z) * sg, nz = (n3[2] * X + n3[5] * Y + n3[8] * Z) * sg, l = Math.hypot(nx, ny, nz) || 1; const w = (o + i) * 4; nor[w] = Math.round(nx / l * 32767); nor[w + 1] = Math.round(ny / l * 32767); nor[w + 2] = Math.round(nz / l * 32767); }
+        if (uv && a.uv) { const u = a.uv.getX(i), w = a.uv.getY(i), h = (o + i) * 2; if (tm) { uv[h] = tm[0] * u + tm[3] * w + tm[6]; uv[h + 1] = tm[1] * u + tm[4] * w + tm[7]; } else { uv[h] = u; uv[h + 1] = w; } }
+        if (col && a.color) { col[j] = a.color.getX(i); col[j + 1] = a.color.getY(i); col[j + 2] = a.color.getZ(i); }
+        pi[(o + i) * 2] = e.joint || 0; pi[(o + i) * 2 + 1] = e.slot; }
+      const I = e.geo.index; e.at = q; for (let i = 0; i < e.cnt; i += 3) { const s = e.start + i, A = I ? I.getX(s) : s, B = I ? I.getX(s + 1) : s + 1, C = I ? I.getX(s + 2) : s + 2; ix[q++] = A + o; ix[q++] = (fl ? C : B) + o; ix[q++] = (fl ? B : C) + o; } o += c; }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 4, true)); if (uv) g.setAttribute('uv', new T.BufferAttribute(uv, 2)); if (col) g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setAttribute('pIdx', new T.BufferAttribute(pi, 2)); g.setIndex(new T.BufferAttribute(ix, 1)); return g; }
+  function put(geo, mat, cast, recv, mask) { const m = new T.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = recv; m.matrixAutoUpdate = false; m.updateMatrixWorld = NOOP; m.raycast = NOOP; m.layers.mask = mask; m.userData.perf = true; scene.add(m); return m; }
+  // ---- 静止物 ----
+  const SNAP = o => { const p = o.position, q = o.quaternion, s = o.scale; return [p.x, p.y, p.z, q.x, q.y, q.z, q.w, s.x, s.y, s.z]; };
+  const same = (o, a) => { const p = o.position, q = o.quaternion, s = o.scale; return p.x === a[0] && p.y === a[1] && p.z === a[2] && q.x === a[3] && q.y === a[4] && q.z === a[5] && q.w === a[6] && s.x === a[7] && s.y === a[8] && s.z === a[9]; };
+  P.clearStatic = () => { const S = P.static; P.pending = null; if (!S) return; P.static = null; for (const n of S.nodes) { thaw(n.o); if (n.mesh) n.o.layers.mask = n.mask; } for (const b of S.batches) { scene.remove(b.m); b.m.geometry.dispose(); } for (const s of S.slots) slotFree(s); P.ver++; };
+  P.buildStatic = (roots, o = {}) => { P.pending = { roots, o }; };
+  function buildStatic({ roots, o }) { P.clearStatic(); const tile = o.tile || 50, S = { nodes: [], batches: [], slots: [], mats: new Map() }, bins = new Map(); scene.updateMatrixWorld(true);
+    const visit = (x, par) => { if (!x.visible || (o.skip && o.skip(x))) return false; const n = { o: x, par, s: SNAP(x), kids: x.children.length, alive: true, vis: true, up: x.parent, mesh: false, items: null, on: false, mask: x.layers.mask, freeze: true }; S.nodes.push(n); let all = true;
+      if (x.isMesh || x.isInstancedMesh) { if (x.isSkinnedMesh || x.morphTargetInfluences || x.layers.mask !== 1) all = false; else { n.mesh = true; n.geo = x.geometry; n.mat = x.material; n.cast = x.castShadow; n.recv = x.receiveShadow; if (x.isInstancedMesh) { n.iv = x.instanceMatrix.version; n.ic = x.count; } plan(n, bins, tile, S); } }
+      else if (x.isLight || x.isPoints || x.isLine || x.isSprite) all = false;
+      for (const c of x.children) if (!visit(c, n)) all = false; n.freeze = all; return all; };
+    for (const r of roots) visit(r, null);
+    for (const L of bins.values()) if (L.length < 2 && L[0].n.items && L[0].n.items.length < 2) L[0].n.items = null; // nothing to join it with
+    for (const [k, L0] of bins) { const L = L0.filter(e => e.n.items); if (!L.length) continue; const e0 = L[0]; for (const e of L) { const s = slotOf(e.m); S.slots.push(s); e.slot = s.i; if (!S.mats.has(e.m)) S.mats.set(e.m, { map: e.m.map, mv: e.m.map ? e.m.map.version : 0, ms: e.m.map ? [e.m.map.offset.x, e.m.map.offset.y, e.m.map.repeat.x, e.m.map.repeat.y] : null, side: e.m.side, ok: true }); }
+      const g = bake(L, !!e0.map || e0.sig.tex, e0.m.vertexColors); g.computeBoundingSphere(); g.boundingSphere.radius += opt.pad ? opt.pad() : 0; const b = { m: put(g, tabMat(e0.m, e0.sig, false, e0.map ? flatMap(e0.map) : null), e0.n.cast, e0.n.recv, STA), live: L.length, full: null }; for (const e of L) { e.b = b; e.on = true; } S.batches.push(b); }
+    for (const n of S.nodes) { if (n.mesh) { n.on = true; n.o.layers.mask = n.items ? HID : STA; if (n.items && !n.o.isInstancedMesh) n.geo.dispose(); n.shown = n.vis; } if (n.freeze) n.o.updateMatrixWorld = NOOP; }
+    P.static = S; P.ver++; P.stat.batches = S.batches.length; P.stat.items = S.nodes.filter(n => n.items).length; P.stat.single = S.nodes.filter(n => n.mesh && !n.items).length; }
+  function plan(n, bins, tile, S) { const x = n.o, g = x.geometry, A = Array.isArray(x.material), ms = A ? x.material : [x.material]; if (x.isInstancedMesh || x.renderOrder || !x.frustumCulled || g.attributes.position && g.attributes.position.count > (opt.big || 6000) || x.customDepthMaterial || own(x, 'onBeforeRender') || !g.attributes.position || g.attributes.position.isInterleavedBufferAttribute || g.drawRange.start || g.drawRange.count !== Infinity) return;
+    for (const m of ms) if (!m || !opaque(m) || !sigOf(m) || (m.vertexColors && (!g.attributes.color || g.attributes.color.itemSize !== 3))) return;
+    if (!g.boundingSphere) g.computeBoundingSphere(); v3.copy(g.boundingSphere.center).applyMatrix4(x.matrixWorld); const sc = x.matrixWorld.getMaxScaleOnAxis(), big = g.boundingSphere.radius * sc > tile * .6, tk = big ? 'L' : Math.floor(v3.x / tile) + ',' + Math.floor(v3.z / tile); if (!isFinite(v3.x)) return;
+    const tot = g.index ? g.index.count : g.attributes.position.count, parts = A ? g.groups.map(q => [q.start, Math.min(q.count, tot - q.start), ms[q.materialIndex]]) : [[0, tot, ms[0]]]; if (parts.some(p => !p[2])) return; n.items = [];
+    for (const [start, cnt, m] of parts) { if (cnt < 3) continue; const sig = sigOf(m), map = m.map, k = sig.k + '#' + (map ? (sig.tex ? map.uuid : flatMap(map).uuid) : '') + '#' + (n.cast ? 1 : 0) + (n.recv ? 1 : 0) + tk + (sig.tex && map ? 'T' : ''); if (sig.tex && map && !idT(map)) { n.items = null; return; } const e = { n, geo: g, mat: x.matrixWorld, start, cnt, m, map, sig }; n.items.push(e); (bins.get(k) || bins.set(k, []).get(k)).push(e); } }
+  function show(e, on) { if (e.on === on) return; e.on = on; const b = e.b, I = b.m.geometry.index; if (!b.full) b.full = I.array.slice(); if (on) I.array.set(b.full.subarray(e.at, e.at + e.cnt), e.at); else I.array.fill(b.full[e.at], e.at, e.at + e.cnt); I.addUpdateRange(e.at, e.cnt); I.needsUpdate = true; b.live += on ? 1 : -1; b.m.visible = b.live > 0; }
+  function checkStatic() { const S = P.static; if (!S) return;
+    for (const [m, q] of S.mats) { const t = m.map; q.ok = true; if (!opaque(m) || t !== q.map || m.side !== q.side || (t && (t.version !== q.mv || t.offset.x !== q.ms[0] || t.offset.y !== q.ms[1] || t.repeat.x !== q.ms[2] || t.repeat.y !== q.ms[3]))) q.ok = false; }
+    let out = 0; for (const n of S.nodes) { const o = n.o, p = n.par;
+      if (n.alive && ((p && !p.alive) || !same(o, n.s) || o.parent !== n.up)) { n.alive = false; for (let q = n; q; q = q.par) thaw(q.o); } // it moved: back to normal for good
+      else if (n.freeze && o.children.length !== n.kids) { n.kids = -1; n.freeze = false; for (let q = n; q; q = q.par) thaw(q.o); }
+      n.vis = o.visible && (!p || p.vis) && (!!o.parent); if (!n.mesh) continue;
+      if (n.alive && o.isInstancedMesh && (o.instanceMatrix.version !== n.iv || o.count !== n.ic)) n.alive = false;
+      let on = n.alive && o.material === n.mat && o.geometry === n.geo && o.castShadow === n.cast && o.receiveShadow === n.recv; if (n.items) { on = on && n.vis; if (on) for (const e of n.items) if (!S.mats.get(e.m).ok) { on = false; break; } }
+      if (on !== n.on) { n.on = on; if (n.cast || o.castShadow) P.ver++; if (n.items) for (const e of n.items) show(e, on); o.layers.mask = on ? (n.items ? HID : STA) : n.mask; }
+      else if (!n.items && n.vis !== n.shown && n.cast) P.ver++; n.shown = n.vis; if (!on) out++; }
+    P.stat.out = out; }
+  // ---- 人物: 関節ごとの部品を1つにまとめ、関節の行列はテクスチャで渡す ----
+  // 遠くでは曲面の分割を減らす。形のずれが画面の 0.35 画素を超える距離では使わない
+  const LV = [0, .004, .016], lowC = new Map();
+  function lowGeo(g, sc, err) { const q = g.parameters, t = g.type; if (!q || !/^(Sphere|Capsule|Cylinder|Cone|Torus)Geometry$/.test(t)) return g; const ck = g.uuid + '|' + err; if (lowC.has(ck)) return lowC.get(ck); let r = g;
+    const seg = (rad, full, min) => { const n = Math.PI / Math.acos(Math.max(.2, 1 - err / Math.max(rad * sc, err * 1.3))); return Math.min(full, Math.max(min, Math.ceil(n))); }, C = g.constructor, F2 = Math.PI * 2; let A = null, B = null;
+    if (t === 'SphereGeometry') { A = [q.radius, q.widthSegments, q.heightSegments, q.phiStart, q.phiLength, q.thetaStart, q.thetaLength]; B = A.slice(); const n = seg(q.radius, 999, 7); B[1] = Math.min(A[1], Math.max(3, Math.ceil(n * q.phiLength / F2))); B[2] = Math.min(A[2], Math.max(3, Math.ceil(n * q.thetaLength / F2))); }
+    else if (t === 'CapsuleGeometry') { A = [q.radius, q.length, q.capSegments, q.radialSegments]; B = A.slice(); const n = seg(q.radius, 999, 7); B[2] = Math.min(A[2], Math.max(2, Math.ceil(n / 4))); B[3] = Math.min(A[3], n); }
+    else if (t === 'TorusGeometry') { A = [q.radius, q.tube, q.radialSegments, q.tubularSegments, q.arc]; B = A.slice(); B[2] = seg(q.tube, A[2], 4); B[3] = Math.min(A[3], Math.max(3, Math.ceil(seg(q.radius + q.tube, 999, 7) * q.arc / F2))); }
+    else { const cone = t === 'ConeGeometry', rad = cone ? q.radius : Math.max(q.radiusTop, q.radiusBottom), n = Math.min(q.radialSegments, Math.max(3, Math.ceil(seg(rad, 999, 6) * q.thetaLength / F2))); A = cone ? [q.radius, q.height, q.radialSegments, q.heightSegments, q.openEnded, q.thetaStart, q.thetaLength] : [q.radiusTop, q.radiusBottom, q.height, q.radialSegments, q.heightSegments, q.openEnded, q.thetaStart, q.thetaLength]; B = A.slice(); B[cone ? 2 : 3] = n; }
+    if (A.some((v, i) => v !== B[i])) { const f = new C(...A), a = f.attributes.position.array, b = g.attributes.position.array; let ok = a.length === b.length; for (let i = 0; ok && i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-6) ok = false; if (ok) r = new C(...B); } // only shapes still as they were generated
+    lowC.set(ck, r); return r; }
+  // every character is built from the same shapes: keep one copy of each
+  const canon = new Map(); function shared(g) { if (!g.parameters) return g; const k = g.type + JSON.stringify(g.parameters), c = canon.get(k); if (!c) { canon.set(k, g); return g; } if (c === g) return g; const a = c.attributes, b = g.attributes; for (const n of ['position', 'normal']) { const x = a[n].array, y = b[n].array; if (x.length !== y.length) return g; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return g; } g.dispose(); return c; }
+  P.rig = root => { P.rigs.set(root, { root, wait: 0, src: null, on: false }); };
+  function rigFree(e) { if (!e.src) return; rigOn(e, false); for (const g of e.grp) { scene.remove(g.m); for (const q of g.lod) q.dispose(); } for (const s of e.slots) slotFree(s); jFree.push(e.row); e.src = null; }
+  function rigOn(e, on) { if (e.on === on) return; e.on = on; for (const s of e.src) { s.o.layers.mask = on ? HID : 1; if (on) s.o.updateMatrixWorld = NOOP; else thaw(s.o); } }
+  function rigBuild(e) { const { root } = e, src = [], joints = [], bins = new Map(), walk = x => { for (const c of x.children) { if (!c.visible) continue; const m = c.material; if (c.isMesh && !c.children.length && !c.isInstancedMesh && m && !Array.isArray(m) && !m.map && c.layers.mask === 1 && !c.renderOrder && !c.userData.live && opaque(m) && /Standard|Physical/.test(m.type)) { const sig = sigOf(m); if (sig && !sig.tex && !m.vertexColors) { let j = joints.indexOf(x); if (j < 0) j = joints.push(x) - 1; c.updateMatrix(); c.geometry = shared(c.geometry); src.push({ o: c, m, sig, j, s: SNAP(c), par: x, geo: c.geometry }); } } if (!c.isMesh) walk(c); } }; walk(root);
+    if (src.length < 4 || joints.length > JN || !jFree.length) { P.rigs.delete(root); return; }
+    e.row = jFree.pop(); e.src = src; e.joints = joints; e.slots = []; e.mats = [...new Set(src.map(s => s.m))]; const slot = new Map(e.mats.map(m => { const s = slotOf(m); e.slots.push(s); return [m, s.i]; })); e.grp = [];
+    for (const s of src) { const k = s.sig.k + (s.o.castShadow ? 1 : 0) + (s.o.receiveShadow ? 1 : 0); (bins.get(k) || bins.set(k, []).get(k)).push(s); }
+    for (const L of bins.values()) { const lod = LV.map(err => bake(L.map(s => { const geo = err ? lowGeo(s.geo, s.o.matrix.getMaxScaleOnAxis(), err) : s.geo; return { geo, mat: s.o.matrix, start: 0, cnt: geo.index ? geo.index.count : geo.attributes.position.count, slot: slot.get(s.m), joint: e.row * JN + s.j }; }), false, false)); for (const g of lod) { g.computeBoundingSphere(); g.boundingSphere.radius = 1.9; }
+      const m = put(lod[0], tabMat(L[0].m, L[0].sig, true, null), L[0].o.castShadow, L[0].o.receiveShadow, 1); m.customDepthMaterial = rigDepth; m.visible = false; e.grp.push({ m, lod, s0: L[0].o }); } }
+  function rigTick(cam, px) { let any = false;
+    for (const e of [...P.rigs.values()]) { const r = e.root; if (!r.parent) { rigFree(e); P.rigs.delete(r); continue; } if (!e.src) { if (e.wait-- > 0) continue; rigBuild(e); if (!e.src) continue; }
+      let ok = true, bad = false; if (!opt.solid) for (const m of e.mats) if (!opaque(m)) { ok = false; break; } for (const s of e.src) { const o = s.o; if (o.parent !== s.par || o.material !== s.m || o.geometry !== s.geo || !same(o, s.s)) { bad = true; if (o.parent === s.par && !same(o, s.s)) o.userData.live = true; break; } if (!o.visible) { ok = false; } }
+      if (bad) { rigFree(e); e.wait = 0; continue; } if (ok !== e.on) rigOn(e, ok); let vis = ok; for (let q = r; q && vis; q = q.parent) if (!q.visible) vis = false; for (const g of e.grp) { g.m.visible = vis; g.m.castShadow = g.s0.castShadow; } if (!vis) continue; any = true;
+      for (let i = 0; i < e.joints.length; i++) { const a = e.joints[i].matrixWorld.elements, o = (e.row * JN + i) * 12; jData[o] = a[0]; jData[o + 1] = a[4]; jData[o + 2] = a[8]; jData[o + 3] = a[12]; jData[o + 4] = a[1]; jData[o + 5] = a[5]; jData[o + 6] = a[9]; jData[o + 7] = a[13]; jData[o + 8] = a[2]; jData[o + 9] = a[6]; jData[o + 10] = a[10]; jData[o + 11] = a[14]; }
+      const w = r.matrixWorld.elements, cw = cam.matrixWorld.elements, d = Math.hypot(w[12] - cw[12], w[13] + .95 - cw[13], w[14] - cw[14]), size = Math.max(0, d - 1) * px; let l = 0; for (let i = 1; i < LV.length; i++) if (LV[i] <= size * .35) l = i;
+      for (const g of e.grp) { g.m.geometry = g.lod[l]; g.lvl = l; for (const q of g.lod) q.boundingSphere.center.set(w[12], w[13] + 1, w[14]); } }
+    if (any) uJnt.value.needsUpdate = true; }
+  // ---- 角の丸みなど、1画素より細かい形だけを省いた版を遠くの区画に使う ----
+  P.addLod = (m, low, size) => { P.lods.push({ m, hi: m.geometry, low, size }); };
+  // ---- 大きな1枚の地面・大量に並ぶ物を区画に分け、画面の外を描かない ----
+  P.splitGrid = (m, tile) => { const g = m.geometry, I = g.index.array, pos = g.attributes.position, bins = new Map(); for (let i = 0; i < I.length; i += 3) { const k = Math.floor(pos.getX(I[i]) / tile) * 4096 + Math.floor(pos.getZ(I[i]) / tile); let b = bins.get(k); if (!b) bins.set(k, b = []); b.push(I[i], I[i + 1], I[i + 2]); }
+    const out = []; for (const b of bins.values()) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; for (const i of b) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+      const q = new T.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(new T.BufferAttribute(pos.count > 65535 ? new Uint32Array(b) : new Uint16Array(b), 1)); q.computeBoundingSphere(); q.boundingSphere.center.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); q.boundingSphere.radius = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + .01; const c = new T.Mesh(q, m.material); c.castShadow = m.castShadow; c.receiveShadow = m.receiveShadow; out.push(c); }
+    m.layers.mask = 0; for (const c of out) m.add(c); return out; };
+  P.splitInst = (m, tile) => { const M = new T.Matrix4(), bins = new Map(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M); const e = M.elements, k = Math.floor(e[12] / tile) + ',' + Math.floor(e[14] / tile); (bins.get(k) || bins.set(k, []).get(k)).push(i); } if (bins.size < 2) return [m]; const out = [];
+    for (const L of bins.values()) { const q = new m.constructor(m.geometry, m.material, L.length); L.forEach((i, j) => { m.getMatrixAt(i, M); q.setMatrixAt(j, M); if (m.instanceColor) { if (!q.instanceColor) q.instanceColor = new m.instanceColor.constructor(new Float32Array(L.length * 3), 3); for (let c = 0; c < 3; c++) q.instanceColor.array[j * 3 + c] = m.instanceColor.array[i * 3 + c]; } }); q.castShadow = m.castShadow; q.receiveShadow = m.receiveShadow; q.renderOrder = m.renderOrder; q.computeBoundingSphere(); m.add(q); out.push(q); } m.layers.mask = 0; return out; };
+  // ---- 影: 動かない物の影は焼き付けておき、太陽の枠が 2m 動くか物が変わった時だけ描き直す。人や動く物は毎フレーム重ねる ----
+  const sm = R.shadowMap, sm0 = sm.render, SH = { rt: null, key: '', w: 0 }, STEP = 2; P.shadow = SH;
+  sm.render = function (lights, sc, cam) { const L = lights[0]; if (sc !== scene || !sm.enabled || !sm.autoUpdate || lights.length !== 1 || !L.isDirectionalLight || !P.static || P.noShadowCache) { sm0.call(sm, lights, sc, cam); return; }
+    const s = L.shadow, c = s.camera, a = L.matrixWorld.elements, t = L.target.matrixWorld.elements, texel = (c.right - c.left) / s.mapSize.x; for (const i of [12, 13, 14]) { const d = Math.round(t[i] / STEP) * STEP - t[i]; t[i] += d; a[i] += d; }
+    for (const e of P.rigs.values()) if (e.src && e.on) for (const g of e.grp) { let l = 0; for (let i = 1; i < LV.length; i++) if (LV[i] <= texel * .35) l = i; g.m.geometry = g.lod[Math.max(l, g.lvl || 0)]; }
+    if (SH.rt && (SH.w !== s.mapSize.x || !s.map)) { SH.rt.dispose(); SH.rt = null; }
+    const f = v => Math.round(v * 1e4), key = [P.ver, f(t[12]), f(t[13]), f(t[14]), f(a[12] - t[12]), f(a[13] - t[13]), f(a[14] - t[14]), f(c.left), f(c.right), f(c.top), f(c.bottom), ...(opt.key ? opt.key() : [])].join(); const live = s.map;
+    if (!SH.rt || SH.key !== key) { s.map = SH.rt; sm0.call(sm, lights, sc, { layers: { mask: STA } }); SH.rt = s.map; SH.w = s.mapSize.x; SH.key = key; s.map = live; P.stat.shadowStatic++; }
+    const cl = R.clear; R.clear = () => { const gl = R.getContext(), W = s.map.width, H = s.map.height; gl.bindFramebuffer(gl.READ_FRAMEBUFFER, R.properties.get(SH.rt).__webglFramebuffer); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, R.properties.get(s.map).__webglFramebuffer); };
+    try { sm0.call(sm, lights, sc, { layers: { mask: 1 } }); } finally { R.clear = cl; }
+    for (const e of P.rigs.values()) if (e.src && e.on) for (const g of e.grp) g.m.geometry = g.lod[g.lvl || 0]; };
+  P.dispose = () => { if (SH.rt) SH.rt.dispose(); SH.rt = null; uMat.value.dispose(); uJnt.value.dispose(); for (const e of P.rigs.values()) rigFree(e); };
+  // ---- once per rendered frame ----
+  function update(cam) { if (P.pending) buildStatic(P.pending); checkStatic(); for (const s of slots.values()) slotSync(s); scene.updateMatrixWorld(); if (!cam.parent) cam.updateMatrixWorld(); cam.layers.mask = 1 | STA; const px = 2 * Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1) / R.domElement.height; rigTick(cam, px); if (mDirty) { mDirty = false; uMat.value.needsUpdate = true; }
+    const w = cam.matrixWorld.elements; for (const l of P.lods) { const b = l.hi.boundingSphere || (l.hi.computeBoundingSphere(), l.hi.boundingSphere), d = Math.hypot(b.center.x - w[12], b.center.y - w[13], b.center.z - w[14]) - b.radius; l.m.geometry = d * px > l.size ? l.low : l.hi; } }
+  scene.matrixWorldAutoUpdate = false; const r0 = R.render; R.render = function (s, c) { if (s === scene) update(c); r0.call(R, s, c); };
+  return P;
+}
+const PERF = makePerf({ Mesh: THREE.Mesh, BufferGeometry: THREE.BufferGeometry, BufferAttribute: THREE.BufferAttribute, DataTexture: THREE.DataTexture, MeshDepthMaterial: THREE.MeshDepthMaterial, Vector3: THREE.Vector3, Matrix4: THREE.Matrix4, physChunk: THREE.ShaderChunk.lights_physical_fragment }, renderer, scene,
+  { big: 16000, rim: REAL.rim, key: () => [HBU[0], Math.round(HBU[1] * 1e4)], pad: () => HB.on ? 3.2 : 0 }); // the harbour is drawn up to 3 m higher or lower than its boxes
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 // sky dome
@@ -1222,7 +1414,7 @@ function snowFpTick() {
   if (!STG.snow) { if (SNOWFP.im) SNOWFP.im.visible = false; return; }
   if (!SNOWFP.im) { SNOWFP.im = new THREE.InstancedMesh(new THREE.CircleGeometry(.15, 8), new THREE.MeshBasicMaterial({ color: 0x8a9ab4, transparent: true, opacity: .75, depthWrite: false }), SNOWFP.max); SNOWFP.im.frustumCulled = false; scene.add(SNOWFP.im); }
   const now = G.t || 0, L = SNOWFP.list; SNOWFP.im.visible = true;
-  if (['play', 'standby'].includes(G.phase)) G.runners.forEach((r, i) => { if (r.state !== 'alive' || r.air || (r.y || 0) > .3 || bldAt(r.x, r.z)) { r._fx = undefined; return; }
+  if (['play', 'standby'].includes(G.phase)) G.runners.forEach((r, i) => { if (r.state !== 'alive' || r.air || (r.y || 0) > .3 || bldAt(r.x, r.z) || xNoPrint(r)) { r._fx = undefined; return; }
     if (r._fx === undefined) { r._fx = r.x; r._fz = r.z; return; } const d = Math.hypot(r.x - r._fx, r.z - r._fz); if (d < .7) return; if (d > 4) { r._fx = r.x; r._fz = r.z; return; }
     const yaw = Math.atan2(r.x - r._fx, r.z - r._fz), side = (r._fs = -(r._fs || 1)) * .13; L.push({ x: r.x + Math.cos(yaw) * side, z: r.z - Math.sin(yaw) * side, yaw, t: now, i }); r._fx = r.x; r._fz = r.z; });
   while (L.length && (now - L[0].t > 10 || now < L[0].t - 1 || L.length > SNOWFP.max)) L.shift();
@@ -1245,7 +1437,7 @@ const every = (N, L, t = s4T()) => s4Play() && t >= N && (t % N) < L;
 const hornOn = () => CUR_STAGE === 'harbor' && every(300, 5);
 const blizOn = () => CUR_STAGE === 'snow' && every(300, 30);
 const paradeOn = () => CUR_STAGE === 'park' && every(360, 120);
-const trainOn = () => CUR_STAGE === 'factory' && every(240, 20);
+const trainOn = () => CUR_STAGE === 'factory' && every(240, 20) && !xTrainOff();
 // a blocker that comes and goes (crane rows, shutters, the freight train). Ignored by rebuildNav; marks its own nav cells while it is up
 function dynWall(x, z, w, d, h, mat, o = {}) {
   const m = mat ? mesh(rbox(w, h, d), mat, world, x, h / 2, z) : null; const b = solid(x, z, w, d, h, { navSkip: true, noVault: true, dynW: true }); b.off = true; if (m) m.visible = false;
@@ -1402,7 +1594,7 @@ function s4Airport() {
   belt(-70, -21, -30, -19, 3, 0, { name: '手荷物のコンベヤー', only: 'r', col: 0xb8c0c8 });
   for (let x = -68; x < -30; x += 5) mesh(rbox(.8, .5, .5), std([0x3a6fd0, 0xd04040, 0x40a060, 0x303030][Math.abs(x) % 4]), world, x, .35, -20, false);
 }
-function airportTick() { const S = SEV.shut; if (!S) return; const n = s4Play() ? Math.floor(s4T() / 300) : 0; S.forEach((set, k) => set.forEach(W => W.set(k === n % 2)));
+function airportTick() { const S = SEV.shut; if (!S) return; const n = s4Play() ? Math.floor(s4T() / 300) : 0; S.forEach((set, k) => set.forEach(W => W.set(xShut(k, n))));
   if (s4Play() && n > 0 && SEV.phase.sh !== n) { SEV.phase.sh = n; news('搭乗口変更のお知らせ: 一部の通路のシャッターが閉まった'); centerMsg('搭乗口変更<small>通路のシャッターが入れ替わった</small>', 2); [659, 880, 659].forEach((f, i) => setTimeout(() => AU.tone(f, .35, 'sine', .05), i * 300)); } }
 // ---- 山あいの村: the shrine bell (a decoy, 3 times a match) ----
 function s4Village() {
@@ -1416,8 +1608,9 @@ function s4Vis(r) { let v = STAGE_TUNE[CUR_STAGE] || 1;
   if (CUR_STAGE === 'night' && nearVend(r)) v *= 1.3;
   if (parkDusk() && !onRoad(r)) v *= .8;
   if (ML.on) v *= mlVis(r);
+  v *= xVis(r);
   return v; }
-function s4Lim(t, r) { let lim = Infinity; if (blizOn()) lim = 20;
+function s4Lim(t, r) { let lim = Infinity; if (blizOn()) lim = 20; lim = Math.min(lim, xLim());
   const Bt = bldAt(t.x, t.z), Br = bldAt(r.x, r.z);
   if ((Bt && Bt.dark) || (Br && Br.dark)) lim = Math.min(lim, 5);
   if (CUR_STAGE === 'school' && SEV.gymDark && ((Bt && Bt.name === '体育館') || (Br && Br.name === '体育館'))) lim = Math.min(lim, 6);
@@ -1428,6 +1621,7 @@ function s4Hear(r) { let m = 1;
   if (CUR_STAGE === 'night' && inPuddle(r)) m *= 1.5;
   if (CUR_STAGE === 'school' && r.inB) m *= 1.2;
   if (CUR_STAGE === 'snow' && !r.inB && (r.y || 0) < .3) m *= 1.2;
+  m *= xHear(r);
   return m; }
 function terrMul(e) { let m = 1; if (inPaddy(e) && (e.y || 0) < .3 && !e.air && !window.__noPaddy) m *= .6; if (CUR_STAGE === 'snow' && inDrift(e)) m *= .8; if (inParade(e)) m *= .5; return m; }
 const regenMul = r => CUR_STAGE === 'snow' && inBath(r) ? 2 : 1;
@@ -3449,6 +3643,7 @@ function mlMapBg() { const c = mapBg.getContext('2d'), R = (x0, z0, x1, z1, f) =
 function mlMapTop(c) { if (!mlCamOn()) return; const P = G.player || G.ptrk, L = P ? lvOf(P.y || 0) : 0; c.fillStyle = 'rgba(255,60,60,.85)'; for (const k of ML.cams) if (k.L === L) { c.beginPath(); c.arc(mx(k.x), mz(k.z), 2.2, 0, 7); c.fill(); } }
 // rebuilds the stage part of the world. init: first build at load (minimap, occluders and item spots are set up later in the file)
 function buildStage(id, init) {
+  PERF.clearStatic();
   if (!STAGES[id]) id = 'harbor';
   if (STG.g) { WORLD0.remove(STG.g); STG.g.traverse(o => { if (o.isMesh || o.isInstancedMesh) { o.geometry && o.geometry.dispose(); } });
     for (let i = boxes.length - 1; i >= 0; i--) if (boxes[i].stg) boxes.splice(i, 1);
@@ -3518,7 +3713,7 @@ calcPatrol(); calcPcand();
 function collide(e, r) {
   const y = (e.y || 0) + (e.air ? e.jy || 0 : 0);
   for (const b of boxes) {
-    if (b.off || b.y0 >= y + 1.7 || b.y0 + b.h <= y + .3) continue;
+    if (e.x - r >= b.x1 || e.x + r <= b.x0 || e.z - r >= b.z1 || e.z + r <= b.z0 || b.off || b.y0 >= y + 1.7 || b.y0 + b.h <= y + .3) continue;
     const cx = clamp(e.x, b.x0, b.x1), cz = clamp(e.z, b.z0, b.z1); const dx = e.x - cx, dz = e.z - cz, d2 = dx * dx + dz * dz;
     if (d2 < r * r) { if (d2 > 1e-8) { const d = Math.sqrt(d2); e.x = cx + dx / d * r; e.z = cz + dz / d * r; }
       else { const l = e.x - b.x0, rr = b.x1 - e.x, t = e.z - b.z0, bb = b.z1 - e.z, m = Math.min(l, rr, t, bb); if (m === l) e.x = b.x0 - r; else if (m === rr) e.x = b.x1 + r; else if (m === t) e.z = b.z0 - r; else e.z = b.z1 + r; } }
@@ -3531,8 +3726,9 @@ function perchLand(e) { const base = e.y || 0, h = base + (e.jy || 0);
   for (const b of boxes) { if (b.off || b.door || b.noVault || Math.abs(b.y0 - base) > .1) continue; const top = b.y0 + b.h; if (top - base < .25 || top > h + .02 || top - base > (e.vmax || 1.1)) continue;
     if (e.x > b.x0 && e.x < b.x1 && e.z > b.z0 && e.z < b.z1) return b; } return null; }
 function segHit(ax, az, bx, bz, test) {
-  let tmin = 1; const dx = bx - ax, dz = bz - az;
+  let tmin = 1; const dx = bx - ax, dz = bz - az, sx0 = Math.min(ax, bx), sx1 = Math.max(ax, bx), sz0 = Math.min(az, bz), sz1 = Math.max(az, bz);
   for (const b of boxes) {
+    if (b.x1 < sx0 || b.x0 > sx1 || b.z1 < sz0 || b.z0 > sz1) continue;
     if (!test(b)) continue; let t0 = 0, t1 = tmin;
     if (Math.abs(dx) < 1e-9) { if (ax < b.x0 || ax > b.x1) continue; } else { let u0 = (b.x0 - ax) / dx, u1 = (b.x1 - ax) / dx; if (u0 > u1) [u0, u1] = [u1, u0]; t0 = Math.max(t0, u0); t1 = Math.min(t1, u1); if (t0 > t1) continue; }
     if (Math.abs(dz) < 1e-9) { if (az < b.z0 || az > b.z1) continue; } else { let u0 = (b.z0 - az) / dz, u1 = (b.z1 - az) / dz; if (u0 > u1) [u0, u1] = [u1, u0]; t0 = Math.max(t0, u0); t1 = Math.min(t1, u1); if (t0 > t1) continue; }
@@ -4127,7 +4323,7 @@ const AU = { ctx: null, voices: 0, scene: '', s16: 0, bar: 0, bl: 16, musSec: -1
       if (paused && !prev.paused && !own) { const p = this.pos(tr.x, tr.y, tr.z, 30); if (p) this.powerDown(p); if (tr.pauseT > 2.5 && P && dist(tr, P) < 10 && !frz) { frz = 1; this.use(5); } }
       this.trkPrev.set(tr, { paused });
       const sp = tr.speed || 0; if (sp < .5 || paused) continue;
-      let acc = (this.trkAcc.get(tr) || 0) + dt * sp / 1.5; if (acc >= 1) { acc -= 1; if (own) this.step(surface(tr), .09); else { const p = this.pos(tr.x, tr.y, tr.z, loudAt(tr) || loudAt(P) ? 17 : 35); if (p) this.trkStep(p); } } this.trkAcc.set(tr, acc);
+      let acc = (this.trkAcc.get(tr) || 0) + dt * sp / 1.5; if (acc >= 1) { acc -= 1; if (own) this.step(surface(tr), .09); else { const p = this.pos(tr.x, tr.y, tr.z, (loudAt(tr) || loudAt(P)) && !G.xQuiet ? 17 : 35); if (p) this.trkStep(p); } } this.trkAcc.set(tr, acc);
     }
     if (nt && nt.state === 'search' && P) { this.scanT -= dt; if (this.scanT <= 0) { this.scanT = 1.6 + Math.random() * 1.2; const p = this.pos(nt.x, nt.y, nt.z, 25); if (p) this.scanBlip(p); } }
     // items: detect starts (works on host and client)
@@ -4193,6 +4389,7 @@ if (isTouch) {
   $('map').addEventListener('touchend', e => { e.preventDefault(); clearTimeout(mapHold); if (mapLong || (G.phase !== 'play' && G.phase !== 'standby')) return; mapBig = !mapBig; $('map').classList.toggle('big', mapBig); }, { passive: false });
 }
 $('mission').addEventListener('pointerdown', e => { e.preventDefault(); G.misOpen = !G.misOpen; });
+$('xPhone').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); xHidePhone(false); });
 // layout editor: drag the touch buttons
 { let drag = null;
   for (const id of ['tJump', 'tCrouch', 'tItem', 'tItem2', 'tCam']) { const el = $(id);
@@ -4378,14 +4575,14 @@ function news(text) { if (G.phase === 'play') { AU.notify(); RP.ev.push({ t: G.t
 function centerMsg(html, dur = 2.2) { $('center').innerHTML = html; G.centerT = dur; $('center').style.opacity = 1; }
 
 function makeRunnerEnt(id, name, color, isPlayer, av) {
-  const { root, j, mats } = buildRunner(color, null, av || null); scene.add(root); rimPatch(root);
+  const { root, j, mats } = buildRunner(color, null, av || null); scene.add(root); rimPatch(root); PERF.rig(root);
   return { mats, inv: [null, null], sel: 0, fx: [0, 0, 0, 0, 0, 0, 0], cd: [0, 0, 0, 0, 0, 0, 0], itemT: 0, itemK: -1, y: 0, stair: null, inB: null, inSince: 0, id, name, color, isPlayer, human: false, peer: null, remote: false, net: false, lastAct: 0, x: 0, z: 0, yaw: 0, vx: 0, vz: 0, speed: 0, stamina: 400, tired: 0, crouch: false, state: 'alive', useT: 0, useDur: 0, phase: 0, noise: 0, invul: 0, phoneT: 0, carry: null, key: false,
     model: root, j, pose: { ...POSE0 }, hideSpot: null, hideSince: 0, outcome: null, amount: 0, aliveTime: 0, missions: 0, ai: { task: null, path: null, pi: 0, think: 0, greed: rand(.55, 1.25), hideFor: 0 } };
 }
 function makeRunner(id, name, color, isPlayer, rtk = 0, av) { const r = makeRunnerEnt(id, name, color, isPlayer, av); applyRType(r, rtk); return r; }
 const peerAv = peer => { if (peer === NET.me) return MYAV; try { const p = lobbyPeers().find(q => q.peer === peer); return (p && avDec(p.presence.av)) || null; } catch (_) { return null; } };
 function makeTrackerEnt(isPlayer = false, htk = 0) {
-  const d = buildTrackerModel(); scene.add(d.g); rimPatch(d.g);
+  const d = buildTrackerModel(); scene.add(d.g); rimPatch(d.g); PERF.rig(d.g);
   const t = { ...d, id: ++G.trkSeq, isPlayer, peer: null, remote: false, net: false, x: HANGAR.x, z: HANGAR.z + .3, y: 0, stair: null, speed: 0, pauseT: 0, yaw: Math.PI, look: Math.PI, state: 'spawn', st: 0, target: null, last: null, path: null, pi: 0, notice: 0, think: Math.random(), bob: Math.random() * 6, seeing: false, captures: 0, energy: 1, rest: 0, scanCD: 0, vx: 0, vz: 0, cool: 0 };
   applyHType(t, htk); return t;
 }
@@ -4492,7 +4689,7 @@ const MDEF = {
 const PROP_MAT = {};
 const pmat = (c, o = {}) => PROP_MAT[c + JSON.stringify(o)] || (PROP_MAT[c + JSON.stringify(o)] = new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o }));
 function digitTex(d) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#f4efe2'; x.fillRect(0, 0, 128, 128); x.strokeStyle = '#2a2f38'; x.lineWidth = 8; x.strokeRect(4, 4, 120, 120); x.fillStyle = '#c4501b'; x.font = 'bold 96px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(d), 64, 70); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-function propMesh(kind, x, z, y = 0, arg) { const g = new THREE.Group(); g.position.set(x, y, z); let lamp = null;
+function propMesh(kind, x, z, y = 0, arg) { if (XPROP[kind]) return xProp(kind, x, z, y); const g = new THREE.Group(); g.position.set(x, y, z); let lamp = null;
   if (kind === 'antenna') { mesh(new THREE.CylinderGeometry(.05, .12, 4, 20), pmat(0x9aa4b0, { metalness: .7 }), g, 0, 2, 0); for (const h of [1.4, 2.4, 3.3]) mesh(rbox(.7 - h * .12, .05, .05), pmat(0x9aa4b0, { metalness: .7 }), g, 0, h, 0, false); lamp = new THREE.MeshStandardMaterial({ color: 0xff5040, emissive: 0xff3020, emissiveIntensity: 2 }); mesh(new THREE.SphereGeometry(.13, 14, 10), lamp, g, 0, 4.1, 0, false); mesh(rbox(.6, 1, .4), pmat(0x4a525d, { metalness: .4 }), g, 0, .5, 0); }
   else if (kind === 'panel') { mesh(rbox(.7, 1.3, .45), pmat(0x4a525d, { metalness: .5 }), g, 0, .65, 0); lamp = new THREE.MeshStandardMaterial({ color: 0xff6040, emissive: 0xff3020, emissiveIntensity: 2 }); mesh(rbox(.4, .22, .5), lamp, g, 0, 1.12, 0, false); }
   else if (kind === 'board') { mesh(rbox(.08, 2.2, .08), pmat(0x3a3f46), g, -.55, 1.1, 0); mesh(rbox(.08, 2.2, .08), pmat(0x3a3f46), g, .55, 1.1, 0); const tm = new THREE.MeshStandardMaterial({ map: digitTex(arg), roughness: .7 }); for (const s of [-1, 1]) { const q = mesh(new THREE.PlaneGeometry(1.1, 1.1), tm, g, 0, 1.7, s * .03, false); q.rotation.y = s < 0 ? Math.PI : 0; } }
@@ -4530,8 +4727,9 @@ function syncTerminals(tm) { if (!tm) return; const key = tm.map(a => a.join(','
 function giveItemTo(r, k) { const sl = r.inv[0] == null ? 0 : r.inv[1] == null ? 1 : -1; if (sl < 0) return false; r.inv[sl] = k; if (r.isPlayer) gotItem(sl, k); return true; }
 function namesOf(rs) { const a = [...rs].map(nm); return a.length > 3 ? a.slice(0, 3).join('・') + 'ほか' : a.join('・'); }
 // lottery (6.3): first one is coop or all and easy; no category twice in a row; each mission once; choice and vote after half time; double-or-nothing in the last 5 minutes
-function pickMission() {
+function pickMission(slot) {
   if (ML.on) { const k = mlPick(); if (k) return k; }
+  if (RULES.ms !== 'man') return xPick(slot ?? G.missions.length);
   const used = new Set(G.missions.map(m => m.type)), last = G.missions.length ? MCAT[G.missions[G.missions.length - 1].type] : null;
   const half = G.t >= G.T / 2, left = G.T - G.t, benched = G.runners.some(r => r.state === 'benched');
   if (RULES.ms !== 'man' && RULES.mo.rescue !== 0 && benched && !used.has('rescue') && last !== 'solo' && Math.random() < .55) return 'rescue';
@@ -4541,7 +4739,7 @@ function pickMission() {
   if (!G.missions.length && c.some(k => ['lock', 'antenna', 'supply', 'gate'].includes(k))) c = c.filter(k => ['lock', 'antenna', 'supply', 'gate'].includes(k));
   if (!c.length) c = Object.keys(MCAT).filter(okBase);
   if (!c.length) return null; const W = k => RULES.cf[MCAT[k]] || 1; let x = Math.random() * c.reduce((a, k) => a + W(k), 0); for (const k of c) { x -= W(k); if (x <= 0) return k; } return c[c.length - 1]; }
-function missionPlan() { const n = RULES.ms === 'man' ? Math.max(1, RULES.mq.filter(Boolean).length) : settings.misN === 'auto' ? (Math.random() < .5 ? 3 : 4) : clamp(+settings.misN || 3, 2, 6); const out = []; for (let i = 0; i < n; i++) out.push({ at: .14 + .72 * (i + .3) / n }); return out; }
+function missionPlan() { const n = RULES.ms === 'man' ? Math.max(1, RULES.mq.filter(Boolean).length) : settings.misN === 'auto' ? (Math.random() < .5 ? 3 : 4) : clamp(+settings.misN || 3, 2, 6); xReset(); if (RULES.ms !== 'man') return xPlan(n); const out = []; for (let i = 0; i < n; i++) out.push({ at: .14 + .72 * (i + .3) / n }); return out; }
 function buildMission(d) {
   let m;
   if (MDEF[d.ty]) m = buildGen(d); else
@@ -4580,7 +4778,8 @@ function startMission(type) {
 }
 function startGen(type) { // host: lay out a 6.3 mission
   const def = MDEF[type], few = alive().length <= 3, d = { i: ++G.missionSeq, ty: type, l: def.time >= 120 ? Math.min(def.time, Math.max(90, G.T * .4)) : def.time };
-  if (HB.on && hbGen(type, d, few)) { /* 港町: its own points */ }
+  if (XDEF[type]) XDEF[type].gen(d, few);
+  else if (HB.on && hbGen(type, d, few)) { /* 港町: its own points */ }
   else if (ML.on && mlGen(type, d, few)) { /* ショッピングモール: its own points */ }
   else if (type === 'antenna') d.pp = spreadPts(few ? 2 : 3, 55);
   else if (type === 'fuel') { const n = few ? 3 : 6; d.ip = spreadPts(n, 18); d.ds = [HANGAR.x + 14, HANGAR.z + 12, 0]; d.need = n; }
@@ -4596,7 +4795,8 @@ function startGen(type) { // host: lay out a 6.3 mission
   if (type === 'gate') { if (GATE.on) news('南側のゲートを開ければエリアが広がる'); else { setSouthGate(true); news('南側のエリアがゲートで閉鎖された'); } }
   // AI runners join in
   const pool = G.runners.filter(r => !r.human && !r.isPlayer && r.state === 'alive').sort(() => Math.random() - .5), chance = MCAT[type] === 'coop' ? .8 : G.runners.some(r => r.human || r.isPlayer) ? .5 : .8;
-  if (def.choice) { for (const r of G.runners) if (!r.human && !r.isPlayer && isLive(r)) later(rand(1, def.time - 2), () => { if (G.mission === m && isLive(r)) m.votes[r.id] = type === 'dbl' ? (Math.random() < .3 * r.ai.greed ? 0 : 1) : (Math.random() < .5 ? 0 : 1); }); }
+  if (XDEF[type] && XDEF[type].start) XDEF[type].start(m);
+  else if (def.choice) { for (const r of G.runners) if (!r.human && !r.isPlayer && isLive(r)) later(rand(1, def.time - 2), () => { if (G.mission === m && isLive(r)) m.votes[r.id] = type === 'dbl' ? (Math.random() < xPers(r) ? 0 : 1) : (Math.random() < .5 ? 0 : 1); }); }
   else if (m.items.length) m.items.forEach((it, i) => { const r = pool[i]; if (r && Math.random() < chance) r.ai.task = { kind: 'gc', delay: rand(2, 15) }; });
   else m.pts.forEach((p, i) => { if (type === 'code' && i === m.pts.length - 1) return; const r = [...pool].filter(q => (!q.ai.task || q.ai.task.kind === 'item') && (type !== 'gate' || (q.z > GATEZ) === (p.z > GATEZ))).sort((a, b) => dist(a, p) - dist(b, p))[0]; if (r && Math.random() < chance) r.ai.task = { kind: 'gp', p, delay: type === 'antenna' ? 0 : rand(2, 12) }; });
 }
@@ -4631,7 +4831,7 @@ function cleanupMission(m) {
   if (m.type === 'rescue') { scene.remove(m.key.g, m.bc, m.bc2); BENCH.lock.material.emissiveIntensity = .3; if (m.key.holder) m.key.holder.key = false; }
   if (m.type === 'post') { scene.remove(m.pk.g, m.bc, m.bc2); if (m.pk.holder) { m.pk.holder.carry = null; m.pk.holder.j.pkg.visible = false; } }
 }
-function showMissionResult(m, ok) { const neutral = ['supply', 'dbl', 'vote'].includes(m.type) || (['flag', 'radio'].includes(m.type) && !ok); AU.missionEnd(ok || neutral);
+function showMissionResult(m, ok) { const neutral = ['supply', 'dbl', 'vote'].includes(m.type) || (['flag', 'radio'].includes(m.type) && !ok) || (!!XDEF[m.type] && XDEF[m.type].neutral && !ok); AU.missionEnd(ok || neutral); xAfter(m, ok, neutral);
   centerMsg((neutral ? 'ミッション終了' : ok ? 'ミッション成功' : 'ミッション失敗') + '<small>' + m.name + (m.type === 'vote' && G.lastMr && G.lastMr[2] ? '：' + G.lastMr[2] : '') + '</small>', 2.5); }
 function endMission(m, ok, who) {
   if (m.over) return; m.over = true; G.mission = null; cleanupMission(m);
@@ -4639,7 +4839,7 @@ function endMission(m, ok, who) {
   if (m.gen) { const T = m.type;
     if (T === 'antenna') { if (ok) { G.scanOffT = 180; news('成功: ' + crew + 'アンテナ起動。ハンターのスキャン3分停止'); } else { for (const r of G.runners) if (isLive(r)) r.revealT = 15; news('失敗: ランナー全員の位置を15秒公開'); } }
     if (T === 'fuel') { if (ok) { news(addTerminal() ? '成功: ' + crew + '燃料補給。端末が1台増えた' : '成功: 燃料補給'); } else news(closeTerminal() ? '失敗: キャッシュアウト端末が1台閉鎖' : '失敗: 燃料補給'); }
-    if (T === 'code' && HB.on) hbCargoEnd(ok, crew); else if (T === 'code') { if (ok) { for (const t of G.trackers) if (t.state !== 'wait') t.pauseT = Math.max(t.pauseT || 0, 10); news('成功: ' + crew + '暗号を入力。ハンター全員10秒停止'); } else { addTracker(); news('失敗: 暗号は解けなかった'); } }
+    if (T === 'code' && HB.on) hbCargoEnd(ok, crew); else if (T === 'code') { if (ok) { for (const t of G.trackers) if (t.state !== 'wait') t.pauseT = Math.max(t.pauseT || 0, 10); news('成功: ' + crew + '暗号を入力。ハンター全員10秒停止'); } else { xAddHunters(1); news('失敗: 暗号は解けなかった'); } }
     if (T === 'drone') { if (ok) news('成功: ' + crew + 'ドローンが撤収'); else { G.droneLeft = 180; G.droneC = m.d.dc; news('失敗: ドローンがさらに3分間巡回'); } }
     if (T === 'black') { if (ok && DOORS.some(d => d.locked)) { lockDoors(false); later(.5, () => news('鍵のかかった会議室（オフィス2階）が開いた')); } if (ok) { let n = 0; const ic = ITEM_CAND.map((c, i) => [c, i]).filter(([c]) => c.y > 0 || bldAt(c.x, c.z)).sort(() => Math.random() - .5); for (const [c, i] of ic) { if (n >= 3) break; if (G.itemBoxes.some(b => b.ci === i)) continue; makeBox(++G.boxSeq, c.x, c.z, pickItemType(c), i, c.y); n++; } news('成功: ' + crew + '電気が戻った。屋内にアイテムボックス'); } else { G.darkT = 180; news('失敗: 屋内は3分間暗いまま'); } }
     if (T === 'flag') { if (ok && who) { who.pb = (who.pb || 0) + 60 * RATE * G.mult; if (!giveItemTo(who, 6)) { who.fx[6] = 30; } news('成功: ' + by + (HB.on ? '展望台' : '屋上') + 'の旗を取った（一時金とシールド）'); if (who.isPlayer) centerMsg('旗を取った<small>一時金 ' + fmt(60 * RATE * G.mult) + ' とシールド</small>', 2.5); } else news((HB.on ? '展望台' : '屋上') + 'の旗は誰も取れなかった'); }
@@ -4647,15 +4847,16 @@ function endMission(m, ok, who) {
     if (T === 'supply') news('救援物資の箱は回収された');
     if (T === 'gate') { if (ok) { setSouthGate(false); news('成功: ' + by + 'ゲートを開けた。エリア縮小は取り消し'); } else news('失敗: 南側のエリアは閉鎖されたまま'); }
     if (T === 'light' && ML.on) mlCamEnd(ok, crew); else if (T === 'light') { if (ok) { G.narrowT = 60; news('成功: ' + crew + 'サーチライト停止。ハンターの視野が60秒狭くなる'); } else { for (const r of G.runners) if (isLive(r)) r.revealT = 10; news('失敗: ランナー全員の位置を10秒公開'); } }
+    if (XDEF[T] && XDEF[T].end) XDEF[T].end(ok, m, who, by, crew);
     if (T === 'dbl') { const ins = G.runners.filter(r => isLive(r) && m.votes[r.id] === 0); ins.forEach(r => { r.dbl = true; }); news(ins.length ? 'ダブルオアナッシング: ' + namesOf(ins) + 'が参加' : 'ダブルオアナッシング: 参加者なし'); }
     if (T === 'vote') { const v = Object.values(m.votes), a = v.filter(x => x === 0).length, b = v.filter(x => x === 1).length, pickA = a > b || (a === b && Math.random() < .5);
-      if (pickA) { addTracker(); later(.8, addTracker); news('投票の結果（' + a + '対' + b + '）: ハンター2体を追加'); } else { closeTerminal(); news('投票の結果（' + b + '対' + a + '）: 端末を1台閉鎖'); } m.res = pickA ? 'ハンター追加' : '端末閉鎖'; }
+      if (pickA) { xAddHunters(2); news('投票の結果（' + a + '対' + b + '）: ハンター2体を追加'); } else { closeTerminal(); news('投票の結果（' + b + '対' + a + '）: 端末を1台閉鎖'); } m.res = pickA ? 'ハンター追加' : '端末閉鎖'; }
     for (const r of m.part || []) r.missions++;
     G.lastMr = [m.id, ok ? 1 : 0, m.res || ''];
     showMissionResult(m, ok); return; }
-  if (m.type === 'lock') { if (ok) { G.addStopped = true; news('成功: ' + by + '格納庫をロック。ハンター追加中止'); } else { news('失敗: ハンター3体が一斉放出'); for (let i = 0; i < 3; i++) later(i * .7, addTracker); } }
+  if (m.type === 'lock') { if (ok) { G.addStopped = true; news('成功: ' + by + '格納庫をロック。ハンター追加中止'); } else { news('失敗: ハンター3体が一斉放出'); xAddHunters(3); } }
   if (m.type === 'rescue') {
-    if (ok) { const rev = G.runners.filter(r => r.state === 'benched'); rev.forEach((r, i) => { r.state = 'alive'; r.invul = 5; r.x = BENCH.x - 3 + i * .9; r.z = BENCH.z + 4.5; r.model.visible = true; r.outcome = null; if (r.isPlayer) { G.localCaughtT = 0; centerMsg('復活！<small>5秒間は無敵</small>', 2); } }); news('成功: ' + by + 'ベンチを開放。' + rev.length + '人が復活'); if (rev.some(r => r.isPlayer)) AU.revive(); pillarFx(BENCH.x, BENCH.z, 0xffd23f, 2, 8); }
+    if (ok) { const n = xRevive(99); news('成功: ' + by + 'ベンチを開放。' + n + '人が復活'); }
     else news('失敗: ベンチの鍵は時間切れ'); }
   if (m.type === 'post') { if (ok) { G.mult *= 1.5; G.bonus = G.t * RATE * (1 / 1.5 - 1) * G.mult; news('成功: ' + by + '荷物を配達。賞金単価×1.5'); } else news('失敗: 荷物は届かなかった'); }
   if (who) who.missions++;
@@ -4665,6 +4866,8 @@ function endMission(m, ok, who) {
 function genUpdate(m, dt) {
   for (const it of m.items) if (it.holder) { if (!isLive(it.holder) || it.holder.carry !== it) { const h = it.holder; it.x = h.x; it.z = h.z; it.y = h.y || 0; if (h.carry === it) h.carry = null; h.j.pkg.visible = false; it.holder = null; } else { it.x = it.holder.x; it.z = it.holder.z; it.y = it.holder.y || 0; } }
   const T = m.type;
+  if (XDEF[T] && XDEF[T].upd && XDEF[T].upd(m, dt)) return;
+  if (XDEF[T] && !XDEF[T].upd && !m.items.length && m.pts.length && m.pts.every(p => p.done)) return endMission(m, true, m.lastBy);
   if (['antenna', 'drone', 'black', 'light'].includes(T) && m.pts.every(p => p.done)) return endMission(m, true);
   if (T === 'gate' && m.pts.some(p => p.done)) return endMission(m, true, m.lastBy);
   if (T === 'light') for (const p of m.pts) if (p.done && G.t - p.doneAt > (ML.on ? 10 : 6)) { unmarkGenPt(m, p); news('制御盤が元に戻った（2人で同時に操作しよう）'); }
@@ -4697,6 +4900,7 @@ function missionUpdate(dt) {
   if (m.left <= 0) endMission(m, false);
 }
 function missionVisuals(dt) {
+  xFrame(dt);
   if (G.droneLeft > 0 && G.droneC) { if (!G.droneG || !G.droneG.length) G.droneG = G.droneC.map(() => droneMesh()); updDrones(G.droneG, G.droneC, dt); } else if (G.droneG && G.droneG.length) removeDrones(G.droneG);
   const m = G.mission; if (!m) return;
   if (m.gen) { for (const it of m.items) { it.g.visible = !it.holder && !it.done; it.g.position.set(it.x, it.y, it.z); it.bc.position.set(it.x, it.y, it.z); it.bc.visible = !it.holder && !it.done; }
@@ -4707,12 +4911,231 @@ function missionVisuals(dt) {
   if (m.type === 'rescue') { const k = m.key; k.g.position.set(k.x, 0, k.z); k.g.rotation.y += dt * 2; m.bc.position.set(k.x, 0, k.z); m.bc.visible = !k.holder; k.g.visible = !k.holder; }
   if (m.type === 'post') { const p = m.pk; p.g.position.set(p.x, .25, p.z); m.bc.position.set(p.x, 0, p.z); m.bc.visible = !p.holder; p.g.visible = !p.holder; }
 }
+// ============ ミッション仕様書（v25）: 7つの型、発令の流れ、新しい共通ミッション5種、ステージ専用ミッション16種 ============
+// type of each mission (仕様書 2章): block 阻止 / rescue 救出 / close 封鎖 / money 賞金 / deal 取引 / watch 監視 / final 最終
+const XT = { lock: 'block', antenna: 'block', code: 'block', tower: 'block', rescue: 'rescue', flare: 'rescue', gate: 'close', fuel: 'close', post: 'money', flag: 'money', supply: 'money', vote: 'deal', dbl: 'deal', safe: 'deal', drone: 'watch', black: 'watch', light: 'watch', radio: 'watch', watch: 'watch', escape: 'final',
+  bridge: 'close', cargo: 'money', parade: 'watch', wheel: 'rescue', lamps: 'block', shop: 'deal', broadcast: 'rescue', firedoor: 'close', shovel: 'watch', footbath: 'rescue', trainstop: 'block', silent: 'watch', gatechg: 'close', baggage: 'money', bell: 'block', paddy: 'rescue' };
+const XTN = { block: '阻止', rescue: '救出', close: '封鎖', money: '賞金', deal: '取引', watch: '監視', final: '最終' };
+// 1試合の並び (3章): which types each slot may draw
+const XSLOT = [['block', 'money'], ['rescue', 'close', 'watch'], ['deal', 'rescue', 'block'], ['watch', 'deal']];
+const XWIN = [[.20, .25], [.40, .50], [.60, .70], [.75, .85]];
+const XSTN = { harbor: '港町', park: '遊園地', night: '夜の商店街', school: '学園', snow: '雪の温泉街', factory: '工場地帯', airport: '空港ターミナル', village: '山あいの村' };
+const xNear = (L, x, z) => L.reduce((b, p) => (!b || Math.hypot(p[0] - x, p[1] - z) < Math.hypot(b[0] - x, b[1] - z) ? p : b), null);
+const xFree = (x, z) => { for (let k = 0; k < 24; k++) { const a = k * 2.4, d = k * .45, X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; if (freeAt(X, Z)) return [r1(X), r1(Z), 0]; } return [x, z, 0]; };
+const xLump = (r, sec) => { if (r) r.pb = (r.pb || 0) + sec * RATE * G.mult; };
+const xPers = r => { const g = (r.ai && r.ai.greed) || 1; return g < .78 ? .2 : g < 1.02 ? .4 : .7; }; // 慎重 20% / 普通 40% / 大胆 70%
+const xDuskOK = () => CUR_STAGE === 'park' && G.t / Math.max(60, G.T) > .5;
+function xNextTrain() { const t = G.t; let a = Math.max(240, Math.ceil((t + 1) / 240) * 240); if (a - t < 40) a += 240; return a; }
+// the new missions: MDEF rows (name, text, prop kinds) + the parts the shared mission code calls (gen, end, upd, onP, canP, stat, vis, start)
+const XDEF = {
+  // ---- 共通（新しく足す5種） ----
+  tower: { name: '監視塔の停止', desc: '町の監視塔2基の電源盤を、制限時間内に両方とも切れ', trk: '止められなければ、塔の明かりに照らされたランナーの位置が5秒ずつわかる', time: 180, cat: 'coop', pk: () => 'xtower', lab: '電源盤を切る', dur: 2,
+    gen: (d, few) => { d.pp = spreadPts(2, 50); }, end: (ok, m, who, by, crew) => { if (ok) { G.addStopped = true; news('成功: ' + crew + '監視塔を止めた。ハンター追加中止'); } else { G.xTowers = m.pts.map(p => ({ x: p.x, z: p.z, cd: {} })); for (const p of G.xTowers) { const g = xProp('xtower', p.x, p.z, 0); G.dyn.push(g); p.g = g; } news('失敗: 監視塔が残り時間ずっと動く。照らされると位置が5秒ばれる'); } } },
+  flare: { name: '救出の合図', desc: '町の3か所の発煙筒に、1本ずつ火をつけろ', trk: '成功されると確保者のうち2人が復活', time: 120, cat: 'coop', pk: () => 'xflare', lab: '発煙筒に火をつける', dur: 2, need: () => G.runners.some(r => r.state === 'benched'),
+    gen: (d, few) => { d.pp = spreadPts(few ? 2 : 3, 40); }, end: (ok, m, who, by, crew) => { if (ok) { const n = xRevive(2); news('成功: ' + crew + '合図を上げた。' + n + '人が復活'); } else news('失敗: 合図は上がらなかった'); } },
+  safe: { name: '独り占めの金庫', desc: '金庫を開けた先着1人が、賞金90秒分の一時金を受け取る。開けた瞬間、ほかの全員の位置が10秒ハンターにばれる', trk: '金庫が開くと、開けた人以外のランナー全員の位置が10秒見える', time: 90, cat: 'solo', pk: () => 'xsafe', lab: '金庫を開ける', dur: 3,
+    gen: (d) => { d.pp = spreadPts(1, 0); }, neutral: true,
+    start: m => { for (const r of G.runners) if (!r.human && !r.isPlayer && r.state === 'alive' && Math.random() < xPers(r) * .5) r.ai.task = { kind: 'gp', p: m.pts[0], delay: rand(1, 8) }; m.aiT = 1e9; },
+    onP: (m, p, r) => { p.g.visible = false; xLump(r, 90); for (const q of G.runners) if (q !== r && isLive(q)) q.revealT = 10; if (r.isPlayer) centerMsg('金庫を開けた<small>一時金 ' + fmt(90 * RATE * G.mult) + '。ほかの全員の位置が10秒ばれる</small>', 2.6); },
+    upd: m => m.pts[0].done ? (endMission(m, true, m.lastBy), true) : false,
+    end: (ok, m, who, by) => news(ok ? by + '金庫を開けて一時金を独り占め。ほかの全員の位置が10秒公開' : '金庫は誰も開けなかった') },
+  watch: { name: '見張り役の巡回', desc: '見張り役3人が町を歩き、ランナーを見つけるとハンターに知らせる。背後から近づいて3秒触れると止められる', trk: '見張り役がランナーを見つけると、その場所に向かえる', time: 120, cat: 'coop', pk: () => 'xwatch', lab: '見張り役を止める（背後から）', dur: 3, neutral: true,
+    gen: (d) => { const p = spreadPts(6, 22); d.wr = [0, 1, 2].map(i => [p[i * 2] || p[0], p[i * 2 + 1] || p[1]].map(q => [q[0], q[1]])); d.pp = d.wr.map(w => [w[0][0], w[0][1], 0]); d.t0 = r1(G.t); },
+    canP: (m, p, r) => { const h = p.hd || 0, a = Math.atan2(r.x - p.x, r.z - p.z); return Math.abs(angDiff(a, h)) > 1.9; },
+    vis: (m, dt) => { m.pts.forEach((p, i) => { if (p.done) { p.g.visible = false; return; } const w = m.d.wr[i], L = Math.hypot(w[1][0] - w[0][0], w[1][1] - w[0][1]) || 1, s = ((G.t - m.d.t0) * 2 / L + i * .37) % 2, u = s < 1 ? s : 2 - s;
+      const x = w[0][0] + (w[1][0] - w[0][0]) * u, z = w[0][1] + (w[1][1] - w[0][1]) * u; p.hd = Math.atan2((w[1][0] - w[0][0]) * (s < 1 ? 1 : -1), (w[1][1] - w[0][1]) * (s < 1 ? 1 : -1)); p.x = x; p.z = z; p.g.position.set(x, 0, z); p.g.rotation.y = p.hd; p.bc.position.set(x, 0, z); }); },
+    upd: (m, dt) => { for (const p of m.pts) { if (p.done) continue; for (const r of G.runners) { if (r.state !== 'alive' || (r.y || 0) > 1 || inBld(r) || r.invul > 0 || (r.fx && r.fx[2] > 0)) continue; const d = Math.hypot(r.x - p.x, r.z - p.z); if (d > 12 || d < .5) continue;
+        if (Math.abs(angDiff(Math.atan2(r.x - p.x, r.z - p.z), p.hd || 0)) > .8) continue; if ((r.xSeenW || 0) > G.t) continue; r.xSeenW = G.t + 8; r.revealT = Math.max(r.revealT || 0, 3);
+        const h = G.trackers.filter(t => !t.isPlayer && !t.peer && !['spawn', 'capture', 'wait', 'chase'].includes(t.state)).sort((a, b) => dist(a, r) - dist(b, r))[0]; if (h) { h.state = 'investigate'; h.guard = 0; trkGoto(h, r.x, r.z, 0); }
+        news('見張り役が' + nm(r) + 'を見つけてハンターに知らせた'); if (r.isPlayer) centerMsg('見張り役に見つかった<small>ハンターが向かってくる</small>', 1.6); } }
+      if (m.pts.every(p => p.done)) { endMission(m, true, m.lastBy); return true; } return false; },
+    onP: (m, p, r) => { p.g.visible = false; news(nm(r) + 'が見張り役を止めた（' + m.pts.filter(q => q.done).length + '/' + m.pts.length + '）'); },
+    stat: m => '見張り役 残り' + m.pts.filter(p => !p.done).length + '人',
+    end: (ok, m, who, by, crew) => news(ok ? '成功: ' + crew + '見張り役を全員止めた' : '見張り役の巡回が終わった（残りは引き上げた）') },
+  escape: { name: '最後の脱出路', desc: '脱出口が1か所開いた。たどり着けばその場で逃げ切りが確定し、今の賞金を受け取れる。出口の周りにはハンターが2体いる', trk: '脱出口に来るランナーを確保せよ。出口の周りに2体を配置した', time: 180, cat: 'solo', pk: () => 'xexit', lab: '脱出する', dur: 1.5, neutral: true,
+    gen: (d) => { const hs = G.trackers.length ? G.trackers : [HANGAR], cx = hs.reduce((a, t) => a + t.x, 0) / hs.length, cz = hs.reduce((a, t) => a + t.z, 0) / hs.length; const c = [...PCAND].filter(([x, z]) => freeAt(x, z)).sort((a, b) => Math.hypot(b[0] - cx, b[1] - cz) - Math.hypot(a[0] - cx, a[1] - cz)); const p = c[Math.floor(Math.random() * Math.min(3, c.length))] || PCAND[0]; d.pp = [[p[0], p[1], 0]]; d.l = Math.max(20, G.T - G.t - 1); },
+    start: m => { const p = m.pts[0]; for (let i = 0; i < 2; i++) { addTracker(); const t = G.trackers[G.trackers.length - 1]; const q = xFree(p.x + (i ? 5 : -5), p.z + (i ? -4 : 4)); t.x = q[0]; t.z = q[1]; t.xGuard = p; } m.aiT = 1e9;
+      for (const r of G.runners) if (!r.human && !r.isPlayer && r.state === 'alive' && Math.random() < xPers(r)) r.ai.task = { kind: 'gp', p, delay: rand(1, 12) }; },
+    onP: (m, p, r) => { unmarkGenPt(m, p); if (isLive(r) && r.state !== 'cashing') { cashOut(r); news(nm(r) + 'が脱出口から逃げ切った（' + fmt(r.amount) + '）'); } m.esc = (m.esc || 0) + 1; for (const q of G.runners) if (q.ai && q.ai.task && q.ai.task.p === p && q !== r) {} },
+    stat: m => '脱出 ' + (m.esc || 0) + '人', end: () => news('最後の脱出路が閉じた') },
+  // ---- ステージ専用（各2種） ----
+  bridge: { st: 'harbor', name: '跳ね橋の固定', desc: '上がり始めた跳ね橋の制御室2か所を、制限時間内に押せ', trk: '止められなければ跳ね橋が3分間上がり、南側の岸壁へ渡れなくなる', time: 90, cat: 'coop', pk: () => 'panel', lab: '制御室のボタンを押す', dur: 2,
+    gen: (d, few) => { d.pp = spreadPts(2, 45); d.l = 90; }, end: (ok, m, who, by, crew) => { if (ok) news('成功: ' + crew + '跳ね橋を固定した。南側の岸壁へ渡れる'); else { if (!GATE.on) { setSouthGate(true); G.xBridgeT = G.t + 180; } news('失敗: 跳ね橋が上がった。3分間、南側の岸壁へ渡れない'); } } },
+  cargo: { st: 'harbor', name: '積み荷の目印', desc: 'コンテナの上の目印3個を取れ。1個ごとに、取った人に賞金20秒分', trk: '目印を取りに来るランナーを狙え', time: 120, cat: 'all', pk: () => 'flag', lab: '目印を取る', dur: 1,
+    gen: (d) => { d.pp = spreadPts(3, 25); }, onP: (m, p, r) => { p.g.visible = false; xLump(r, 20); news(nm(r) + 'が目印を取った（' + m.pts.filter(q => q.done).length + '/3）'); if (r.isPlayer) centerMsg('目印を取った<small>一時金 ' + fmt(20 * RATE * G.mult) + '</small>', 1.8); },
+    upd: m => m.pts.every(p => p.done) ? (endMission(m, true), true) : false, neutral: true, stat: m => '目印 残り' + m.pts.filter(p => !p.done).length + '個', end: () => news('積み荷の目印は終了') },
+  parade: { st: 'park', name: 'パレードの合図', desc: '夕暮れのパレード車の照明盤3台を、制限時間内にすべて消せ', trk: '消されなければ、パレード車のライトがランナーを照らす', time: 120, cat: 'coop', pk: () => 'panel', lab: '照明を消す', dur: 2, need: xDuskOK,
+    gen: (d, few) => { d.pp = spreadPts(few ? 2 : 3, 30); }, end: (ok, m, who, by, crew) => { if (ok) { G.xParadeDark = true; news('成功: ' + crew + 'パレードの照明を消した。行列の中は見つかりにくいまま'); } else { G.xParadeLitT = G.t + 180; news('失敗: パレード車のライトがランナーを照らす（3分間）'); } } },
+  wheel: { st: 'park', name: '観覧車の救出', desc: '観覧車の操作盤で、止まったゴンドラを下ろせ', trk: '成功されると確保者のうち2人が復活', time: 120, cat: 'solo', pk: () => 'panel', lab: 'ゴンドラを下ろす', dur: 3, need: () => G.runners.some(r => r.state === 'benched'),
+    gen: (d) => { const f = SEV.fw || { x: 55, z: 63.4 }; d.pp = [xFree(f.x - 3, f.z - 3)]; }, upd: m => m.pts[0].done ? (endMission(m, true, m.lastBy), true) : false,
+    end: (ok, m, who, by) => { if (ok) { const n = xRevive(2); news('成功: ' + by + 'ゴンドラを下ろした。' + n + '人が復活'); } else news('失敗: ゴンドラは止まったまま'); } },
+  lamps: { st: 'night', name: '街灯の消灯', desc: '配電箱3か所を、制限時間内にすべて切れ', trk: '切られると通りが暗くなり、ハンターの追加も止まる', time: 120, cat: 'coop', pk: () => 'panel', lab: '配電箱を切る', dur: 2,
+    gen: (d, few) => { d.pp = spreadPts(few ? 2 : 3, 35); }, end: (ok, m, who, by, crew) => { if (ok) { G.addStopped = true; G.xStreetDark = true; news('成功: ' + crew + '街灯を消した。通りが暗くなり、ハンター追加中止'); } else { G.xSignT = G.t + 180; news('失敗: 全部の看板が点いた。3分間、見つかる距離が1.3倍'); } } },
+  shop: { st: 'night', name: '閉店前の買い物', desc: '開いている店で品物を受け取った人に、賞金60秒分。ただし店の明かりで3秒照らされる', trk: '店で品物を受け取ったランナーの位置が3秒見える', time: 90, cat: 'solo', pk: () => 'xsafe', lab: '品物を受け取る', dur: 2, neutral: true,
+    gen: (d) => { d.pp = spreadPts(1, 0); }, start: m => { for (const r of G.runners) if (!r.human && !r.isPlayer && r.state === 'alive' && Math.random() < xPers(r) * .5) r.ai.task = { kind: 'gp', p: m.pts[0], delay: rand(1, 8) }; m.aiT = 1e9; },
+    onP: (m, p, r) => { xLump(r, 60); r.revealT = Math.max(r.revealT || 0, 3); if (r.isPlayer) centerMsg('品物を受け取った<small>一時金 ' + fmt(60 * RATE * G.mult) + '。3秒間、位置がばれる</small>', 2.2); },
+    upd: m => m.pts[0].done ? (endMission(m, true, m.lastBy), true) : false, end: (ok, m, who, by) => news(ok ? by + '閉店前に品物を受け取った（一時金）' : '店が閉まった') },
+  broadcast: { st: 'school', name: '校内放送室', desc: '職員室で放送室の鍵を拾い、放送室まで運んで放送せよ', trk: '成功されると確保者が全員復活', time: 150, cat: 'solo', ik: 'xkey', dk: 'panel', pick: '放送室の鍵を拾う', drop: '放送する', need: () => G.runners.some(r => r.state === 'benched'),
+    gen: (d) => { d.ip = spreadPts(1, 0); const b = SEV.bc || { x: -40.4, z: 63.75 }; d.ds = xFree(b.x - 1.2, b.z); d.need = 1; }, upd: m => m.dl >= 1 ? (endMission(m, true, m.lastBy), true) : false, dropNews: '放送した',
+    end: (ok, m, who, by) => { if (ok) { const n = xRevive(99); news('成功: ' + by + '校内放送で呼びかけた。' + n + '人が復活'); } else news('失敗: 放送室の鍵は届かなかった'); } },
+  firedoor: { st: 'school', name: '防火扉の点検', desc: '閉まり始めた防火扉の解除レバー3か所を引け', trk: '引かれなければ、校舎の西棟に3分間入れなくなる', time: 120, cat: 'coop', pk: () => 'xlever', lab: 'レバーを引く', dur: 2,
+    gen: (d, few) => { d.pp = spreadPts(few ? 2 : 3, 30); }, end: (ok, m, who, by, crew) => { if (ok) news('成功: ' + crew + '防火扉を解除した。校舎の通路は開いたまま'); else { xFireDoors(true); G.xFireT = G.t + 180; news('失敗: 防火扉が閉まった。3分間、西側の建物に入れない'); } } },
+  shovel: { st: 'snow', name: '雪かき当番', desc: '指定の通り2か所を除雪せよ。除雪した通りには足跡が残らなくなる', trk: '除雪された通りは足跡で追えなくなる', time: 150, cat: 'coop', pk: () => 'xshovel', lab: '雪かきをする', dur: 3, neutral: true,
+    gen: (d) => { d.pp = spreadPts(2, 40); }, onP: (m, p, r) => { (G.xClear = G.xClear || []).push([p.x, p.z, 12]); news(nm(r) + 'が通りを除雪した（足跡が残らない）'); },
+    end: (ok, m, who, by, crew) => news(ok ? '成功: ' + crew + '通り2か所を除雪した。そこには足跡が残らない' : '雪かき当番は終了') },
+  footbath: { st: 'snow', name: '足湯の鍵', desc: '3つの足湯の札を集め、湯守の小屋に運べ（1人1枚）', trk: '成功されると確保者のうち2人が復活', time: 180, cat: 'coop', ik: 'xtoken', dk: 'panel', pick: '足湯の札を拾う', drop: '札を納める', need: () => G.runners.some(r => r.state === 'benched'),
+    gen: (d) => { const B = SEV.baths && SEV.baths.length ? SEV.baths : [[7.75, -47.75], [32.25, 7.75]]; d.ip = [xFree(B[0][0] + 3.6, B[0][1]), xFree(B[1 % B.length][0] + 3.6, B[1 % B.length][1]), spreadPts(1)[0]]; d.ds = spreadPts(1, 0)[0]; d.need = 3; },
+    upd: m => m.dl >= m.need ? (endMission(m, true, m.lastBy), true) : false, dropNews: '札を納めた', stat: m => '札 ' + m.dl + ' / ' + m.need,
+    end: (ok, m, who, by, crew) => { if (ok) { const n = xRevive(2); news('成功: ' + crew + '足湯の札をそろえた。' + n + '人が復活'); } else news('失敗: 札はそろわなかった'); } },
+  trainstop: { st: 'factory', name: '貨物列車の停止', desc: '列車が来る前に、線路脇の非常停止ボタン2つを2人同時に押せ（片方を押してから6秒以内）', trk: '止められなければ、列車がハンター2体を降ろしていく', time: 60, cat: 'coop', need: () => xNextTrain() - G.t <= 120, pk: () => 'xestop', lab: '非常停止ボタンを押す', dur: 1,
+    gen: (d) => { const x = pick(ROADS.length ? ROADS : [0]); d.pp = [xFree(x + 6, 16.2), xFree(x - 6, 23.8)]; d.at = xNextTrain(); d.l = Math.max(30, d.at - G.t - 1); },
+    upd: m => { for (const p of m.pts) if (p.done && !m.pts.every(q => q.done) && G.t - p.doneAt > 6) { unmarkGenPt(m, p); news('非常停止ボタンが戻った（2人で同時に押そう）'); } if (m.pts.every(p => p.done)) { endMission(m, true); return true; } return false; },
+    end: (ok, m, who, by, crew) => { if (ok) { G.xTrainOffT = (m.d.at || G.t) + 25; G.addStopped = true; news('成功: ' + crew + '貨物列車を止めた。ハンター追加中止'); } else { const n = xAddHunters(2, (m.d.pp[0] || [0, 20])); news('失敗: 貨物列車がハンター' + n + '体を降ろしていった'); } } },
+  silent: { st: 'factory', name: '静音モード', desc: '工場の機械3台を止めろ。止まると機械音が消え、ハンターの足音がよく聞こえる', trk: '止められなければ、機械音がランナーの足音を目立たせる', time: 180, cat: 'coop', pk: () => 'xmachine', lab: '機械を止める', dur: 2,
+    gen: (d, few) => { d.pp = spreadPts(few ? 2 : 3, 35); }, end: (ok, m, who, by, crew) => { if (ok) { G.xQuiet = true; news('成功: ' + crew + '機械を止めた。ハンターの足音がよく聞こえる'); } else { G.xLoudT = G.t + 180; news('失敗: 機械音が大きくなった。3分間、ランナーの足音が聞こえる範囲が1.3倍'); } } },
+  gatechg: { st: 'airport', name: '搭乗口の変更', desc: '案内板の端末2か所で搭乗口を切り替えろ', trk: '切り替えられると通路の閉まり方が変わる。失敗なら連絡通路が閉じる', time: 120, cat: 'coop', pk: () => 'panel', lab: '搭乗口を切り替える', dur: 2,
+    gen: (d) => { d.pp = spreadPts(2, 40); }, end: (ok, m, who, by, crew) => { if (ok) { G.xShutMode = 'open'; G.xShutT = G.t + 180; news('成功: ' + crew + '搭乗口を切り替えた。3分間、通路のシャッターがすべて開く'); } else { G.xShutMode = 'closed'; G.xShutT = G.t + 180; news('失敗: 出発ロビーへの連絡通路が3分間閉じた'); } } },
+  baggage: { st: 'airport', name: '手荷物の回収', desc: '手荷物レーンに流れたスーツケース5個を取れ。1個ごとに、取った人に賞金15秒分', trk: '手荷物レーンに来るランナーを狙え', time: 120, cat: 'all', pk: () => 'xcase', lab: 'スーツケースを取る', dur: 1, neutral: true,
+    gen: (d) => { d.pp = [-66, -58, -50, -42, -34].map(x => xFree(x, -22.5)); }, onP: (m, p, r) => { p.g.visible = false; xLump(r, 15); if (r.isPlayer) centerMsg('スーツケースを取った<small>一時金 ' + fmt(15 * RATE * G.mult) + '</small>', 1.6); },
+    upd: m => m.pts.every(p => p.done) ? (endMission(m, true), true) : false, stat: m => 'スーツケース 残り' + m.pts.filter(p => !p.done).length + '個', end: () => news('手荷物の回収は終了') },
+  bell: { st: 'village', name: '鐘つき', desc: '高台の寺の鐘を、制限時間内に鳴らせ', trk: '鳴らされると霧が濃くなり、ハンターの追加も止まる', time: 120, cat: 'solo', pk: () => 'xrope', lab: '鐘をつく', dur: 2,
+    gen: (d) => { const b = SEV.bell || { x: -48, z: -22.2 }; d.pp = [xFree(b.x + 2.6, b.z + 1.6)]; }, upd: m => m.pts[0].done ? (endMission(m, true, m.lastBy), true) : false,
+    end: (ok, m, who, by) => { if (ok) { G.addStopped = true; G.xFogT = G.t + 120; news('成功: ' + by + '鐘をついた。ハンター追加中止、2分間霧が濃くなる'); [0, .6].forEach(dl => setTimeout(() => AU.tone(174, 2.6, 'sine', .08, 0, { rv: .5 }), dl * 1000)); } else { G.xClearT = G.t + 180; news('失敗: 霧が晴れた。3分間、見通しが良い'); } } },
+  paddy: { st: 'village', name: '棚田の水門', desc: '棚田の水門3か所を、上の段から順に開けろ', trk: '成功されると確保者が全員復活', time: 150, cat: 'coop', pk: () => 'xlever', lab: '水門を開ける', dur: 2, need: () => G.runners.some(r => r.state === 'benched'),
+    gen: (d) => { d.pp = [xFree(.5, -55.5), xFree(.5, -40.5), xFree(.5, -25.2)]; },
+    canP: (m, p, r) => m.pts.slice(0, p.i).every(q => q.done), stat: m => { const k = m.pts.findIndex(p => !p.done); return '水門 ' + m.pts.filter(p => p.done).length + ' / 3' + (k >= 0 ? '（次は' + ['上', '中', '下'][k] + 'の段）' : ''); },
+    end: (ok, m, who, by, crew) => { if (ok) { const n = xRevive(99); news('成功: ' + crew + '水門を開けた。' + n + '人が復活'); } else news('失敗: 水門は開かなかった'); } },
+};
+for (const [k, v] of Object.entries(XDEF)) { MDEF[k] = v; MCAT[k] = v.cat; MNAME[k] = v.name + (v.st ? '（' + XSTN[v.st] + '）' : ''); }
+MDEF.vote.time = 10; // 迷う時間は10秒
+
+// ---- props of the new missions ----
+const XPROP = { xtower: 1, xflare: 1, xsafe: 1, xwatch: 1, xexit: 1, xlever: 1, xshovel: 1, xtoken: 1, xkey: 1, xestop: 1, xmachine: 1, xcase: 1, xrope: 1 };
+function xProp(kind, x, z, y = 0) { const g = new THREE.Group(); g.position.set(x, y, z); let lamp = null; const M = pmat;
+  if (kind === 'xtower') { for (const s of [-1, 1]) for (const t of [-1, 1]) mesh(rbox(.14, 7, .14), M(0x7a828c, { metalness: .6 }), g, s * .7, 3.5, t * .7); mesh(rbox(2, .3, 2), M(0x4a525d), g, 0, 7.1, 0); lamp = new THREE.MeshStandardMaterial({ color: 0xffffe0, emissive: 0xffffb0, emissiveIntensity: 2 }); mesh(rbox(.6, .5, .6), lamp, g, 0, 7.5, 0, false);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(4, 9, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff6c8, transparent: true, opacity: .08, side: THREE.DoubleSide, depthWrite: false })); cone.position.set(0, 3.5, 3); cone.rotation.x = -.5; const piv = new THREE.Group(); piv.add(cone); piv.position.y = 3.5; cone.position.y = 0; g.add(piv); g.userData.spin = piv; mesh(rbox(.6, 1, .4), M(0x4a525d, { metalness: .4 }), g, 0, .5, .9); }
+  else if (kind === 'xflare') { mesh(new THREE.CylinderGeometry(.05, .05, .5, 12), M(0xd63a2a), g, 0, .25, 0); lamp = new THREE.MeshStandardMaterial({ color: 0xff7050, emissive: 0xff4020, emissiveIntensity: 1 }); mesh(new THREE.SphereGeometry(.09, 12, 8), lamp, g, 0, .55, 0, false); mesh(rbox(.5, .3, .5), M(0x6a5a4a), g, 0, .15, .4); }
+  else if (kind === 'xsafe') { mesh(rbox(.9, 1.1, .8), M(0x5a6068, { metalness: .6, roughness: .35 }), g, 0, .55, 0); mesh(new THREE.CylinderGeometry(.16, .16, .05, 24), M(0xd8c060, { metalness: .8 }), g, 0, .65, .42, false).rotation.x = Math.PI / 2; lamp = new THREE.MeshStandardMaterial({ color: 0xffd23f, emissive: 0xffb000, emissiveIntensity: 1.2 }); mesh(rbox(.5, .08, .02), lamp, g, 0, .95, .41, false); }
+  else if (kind === 'xwatch') { const v = M(0xf2d03a), d = M(0x2a2f38); mesh(new THREE.CapsuleGeometry(.25, .7, 6, 16), v, g, 0, 1, 0); mesh(new THREE.SphereGeometry(.18, 16, 12), M(0xe2b48a), g, 0, 1.68, 0, false); mesh(new THREE.CylinderGeometry(.2, .2, .1, 16), d, g, 0, 1.82, 0, false); for (const s of [-.12, .12]) mesh(rbox(.12, .6, .14), d, g, s, .3, 0);
+    lamp = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2b0, emissiveIntensity: 2 }); mesh(rbox(.08, .08, .25), lamp, g, .25, 1.1, .3, false); const cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff2b8, transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false })); cone.rotation.x = -Math.PI / 2; cone.position.set(.25, 1, 4.8); g.add(cone); }
+  else if (kind === 'xexit') { const gm = M(0x2e9a5a, { emissive: 0x106030, emissiveIntensity: .6 }); for (const s of [-1.6, 1.6]) mesh(rbox(.3, 3.2, .3), gm, g, s, 1.6, 0); mesh(rbox(3.5, .5, .3), gm, g, 0, 3.3, 0); lamp = new THREE.MeshStandardMaterial({ color: 0x8fffb0, emissive: 0x40ff80, emissiveIntensity: 2 }); mesh(rbox(2, .28, .05), lamp, g, 0, 3.3, .18, false); }
+  else if (kind === 'xlever') { mesh(rbox(.6, 1.2, .3), M(0x8a2a2a), g, 0, .6, 0); mesh(rbox(.06, .5, .06), M(0xdddddd, { metalness: .7 }), g, .15, 1.35, .1).rotation.z = .5; lamp = new THREE.MeshStandardMaterial({ color: 0xff6040, emissive: 0xff3020, emissiveIntensity: 2 }); mesh(rbox(.2, .12, .32), lamp, g, -.15, 1.1, 0, false); }
+  else if (kind === 'xshovel') { mesh(rbox(.06, 1.1, .06), M(0x8a5a30), g, 0, .6, 0); mesh(rbox(.4, .3, .05), M(0x3a7ad0, { metalness: .3 }), g, 0, .1, 0); lamp = new THREE.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffd23f, emissiveIntensity: 1 }); mesh(new THREE.SphereGeometry(.07, 10, 8), lamp, g, 0, 1.2, 0, false); }
+  else if (kind === 'xtoken') { lamp = new THREE.MeshStandardMaterial({ color: 0xd8b070, emissive: 0x806030, emissiveIntensity: .8 }); mesh(rbox(.24, .36, .04), lamp, g, 0, .5, 0, false); mesh(new THREE.TorusGeometry(.05, .015, 8, 16), M(0xd04040), g, 0, .72, 0, false); }
+  else if (kind === 'xkey') { lamp = std(0xffd23f, { emissive: 0xffb000, emissiveIntensity: 1.5, metalness: .6 }); mesh(new THREE.TorusGeometry(.2, .06, 12, 30), lamp, g, 0, .9, 0, false); mesh(rbox(.07, .42, .07), lamp, g, 0, .55, 0, false); }
+  else if (kind === 'xestop') { mesh(rbox(.35, 1.1, .3), M(0xe0c020), g, 0, .55, 0); lamp = new THREE.MeshStandardMaterial({ color: 0xff3030, emissive: 0xff1010, emissiveIntensity: 1.6 }); mesh(new THREE.CylinderGeometry(.12, .12, .1, 20), lamp, g, 0, 1.15, 0, false); }
+  else if (kind === 'xmachine') { mesh(rbox(1.8, 1.5, 1.2), M(0x5a6a5a, { metalness: .5 }), g, 0, .75, 0); mesh(new THREE.CylinderGeometry(.35, .35, 1.3, 20), M(0x3a3f46, { metalness: .6 }), g, .3, 1.6, 0, false).rotation.z = Math.PI / 2; lamp = new THREE.MeshStandardMaterial({ color: 0x40ff80, emissive: 0x20ff60, emissiveIntensity: 1.5 }); mesh(rbox(.3, .2, 1.22), lamp, g, -.6, 1.2, 0, false); g.userData.spin = g.children[1]; }
+  else if (kind === 'xcase') { mesh(rbox(.7, .5, .28), M([0x3a6fd0, 0xd04040, 0x40a060, 0x303030][Math.floor(Math.abs(x)) % 4], { roughness: .5 }), g, 0, .3, 0); mesh(rbox(.24, .08, .05), M(0x222222), g, 0, .6, 0, false); lamp = new THREE.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffd23f, emissiveIntensity: .8 }); mesh(rbox(.72, .06, .3), lamp, g, 0, .08, 0, false); }
+  else if (kind === 'xrope') { mesh(new THREE.CylinderGeometry(.04, .04, 2.4, 10), M(0xc8a060), g, 0, 1.6, 0); mesh(rbox(.9, .3, .3), M(0x6a4a30), g, 0, 2.8, 0); lamp = new THREE.MeshStandardMaterial({ color: 0xff6040, emissive: 0xff3020, emissiveIntensity: 1.2 }); mesh(new THREE.SphereGeometry(.12, 12, 8), lamp, g, 0, .4, 0, false); }
+  scene.add(g); g.userData.lamp = lamp; return g; }
+
+// ---- helpers ----
+function xRevive(want) { // brings back benched runners at the bench. A full revive (everyone) happens once per match; after that it is 2 people
+  let list = G.runners.filter(r => r.state === 'benched'); if (!list.length) return 0;
+  if (want >= list.length && list.length > 2) { if (G.xFullRev) want = 2; else G.xFullRev = true; }
+  list = list.slice(0, want);
+  list.forEach((r, i) => { r.state = 'alive'; r.invul = 5; r.x = BENCH.x - 3 + i * .9; r.z = BENCH.z + 4.5; r.model.visible = true; r.outcome = null; if (r.isPlayer) { G.localCaughtT = 0; centerMsg('復活！<small>5秒間は無敵</small>', 2); } });
+  if (list.some(r => r.isPlayer)) AU.revive(); pillarFx(BENCH.x, BENCH.z, 0xffd23f, 2, 8); return list.length; }
+function xAddHunters(n, at) { // failure adds at most 3 at once, and never above twice the number at the start
+  const cap = Math.max(2, (G.trk0 || 2) * 2), k = Math.max(0, Math.min(n, 3, cap - aiTrackers()));
+  for (let i = 0; i < k; i++) later(i * .7, () => { addTracker(); if (at) { const t = G.trackers[G.trackers.length - 1], q = xFree(at[0] + rand(-3, 3), at[1] + rand(-3, 3)); t.x = q[0]; t.z = q[1]; } AU.door({ x: at ? at[0] : HANGAR.x, y: 0, z: at ? at[1] : HANGAR.z }, true); });
+  if (k < n && k === 0) news('ハンターはこれ以上増えない（開始時の2倍まで）'); return k; }
+function xFireDoors(on) { // 学園: doors of the west buildings close and lock (and open again)
+  if (on) G.xFireD = DOORS.filter(d => d.x < -15 && !d.locked); const L = G.xFireD || [];
+  for (const d of L) { const lv = lvOf(d.y || 0); if (on) { d.xNav = []; for (let a = -1; a <= 1; a += .5) for (const o of [-.5, 0, .5]) { const [ci, cj] = cellOf(d.x + (d.alongX ? a : o), d.z + (d.alongX ? o : a)); const k = lv * NGN + cj * NG.n + ci; d.xNav.push([k, NG.blk[k]]); NG.blk[k] = 1; } setDoor(d, false, true); d.locked = true; }
+    else { if (d.xNav) for (const [k, v] of d.xNav.reverse()) NG.blk[k] = v; d.xNav = null; d.locked = false; } }
+  if (!on) G.xFireD = null; }
+// ---- hooks the stages ask (sight, hearing, view limit, footprints, the freight train, the airport shutters) ----
+function xVis(r) { let v = 1; const t = G.t;
+  if (G.xStreetDark && CUR_STAGE === 'night' && !inBld(r)) v *= .85;
+  if (G.xSignT > t && CUR_STAGE === 'night') v *= 1.3;
+  if (G.xParadeDark && CUR_STAGE === 'park' && inParade(r)) v *= .7;
+  if (G.xClearT > t && CUR_STAGE === 'village') v *= 1.25;
+  return v; }
+function xHear(r) { return G.xLoudT > G.t && CUR_STAGE === 'factory' ? 1.3 : 1; }
+function xLim() { return G.xFogT > G.t && CUR_STAGE === 'village' ? 25 : Infinity; }
+function xNoPrint(r) { return !!(G.xClear && G.xClear.some(([x, z, R]) => Math.hypot(r.x - x, r.z - z) < R)); }
+function xTrainOff() { return G.xTrainOffT > s4T(); }
+function xShut(k, n) { if (G.xShutT > G.t) return G.xShutMode === 'closed'; return k === n % 2; }
+// hunter mode: a capture near the point of a 阻止 / 救出 mission scores 1.5 x
+function xNearTgt(r) { const m = G.mission; if (!m || !['block', 'rescue'].includes(XT[m.type])) return false; const P = m.gen ? [...m.pts.filter(p => !p.done), ...m.items.filter(i => !i.done), ...(m.dst ? [m.dst] : [])] : m.type === 'lock' ? m.sw.filter(s => !s.done) : m.type === 'rescue' ? [m.key, { x: BENCH.x, z: BENCH.z }] : [];
+  return P.some(p => Math.hypot(r.x - p.x, r.z - p.z) < 15); }
+
+// ---- the lottery (3章「1試合の並び」と本編6.3の決まり) ----
+function xPick(slot) {
+  const used = new Set(G.missions.map(m => m.type)), lastCat = G.missions.length ? MCAT[G.missions[G.missions.length - 1].type] : null, half = G.t >= G.T / 2, left = G.T - G.t, benched = G.runners.some(r => r.state === 'benched');
+  const ok = k => { const X = XDEF[k]; if (RULES.mo[k] === 0 || used.has(k) || k === 'escape' || !XT[k]) return false; if (X && X.st && X.st !== CUR_STAGE) return false; if (X && X.need && !X.need()) return false;
+    if (XT[k] === 'rescue' && !benched) return false; if (['dbl', 'vote'].includes(k) && !half) return false; if (k === 'dbl' && left > 300) return false; if (k === 'black' && !BLDG.some(B => !B.small)) return false;
+    if (k === 'trainstop' && xNextTrain() > G.T - 10) return false; if (ML.on && ['bridge', 'cargo'].includes(k)) return false; return true; };
+  const types = XSLOT[slot] || null, all = Object.keys(MCAT).filter(ok);
+  let c = all.filter(k => (!types || types.includes(XT[k])) && MCAT[k] !== lastCat);
+  if (!c.length) c = all.filter(k => !types || types.includes(XT[k]));
+  if (!c.length) c = all.filter(k => MCAT[k] !== lastCat);
+  if (!c.length) c = all; if (!c.length) return null;
+  // the first one: a coop or "all" mission when the slot has one (本編6.3)
+  if (!G.missions.length) { const e = c.filter(k => ['coop', 'all'].includes(MCAT[k])); if (e.length) c = e; }
+  // at least one stage mission per match: on the last slot for sure, earlier half the time
+  const stageUsed = G.missions.some(m => XDEF[m.type] && XDEF[m.type].st), isSt = k => XDEF[k] && XDEF[k].st, sc = c.filter(isSt), lastSlot = slot >= (G.xSlots || 3) - 1;
+  if (!stageUsed && sc.length && (lastSlot || Math.random() < .5)) c = sc;
+  else if (!stageUsed && lastSlot && all.some(isSt)) { const a = all.filter(k => isSt(k) && MCAT[k] !== lastCat); c = a.length ? a : all.filter(isSt); }
+  const W = k => RULES.cf[MCAT[k]] || 1; let x = Math.random() * c.reduce((a, k) => a + W(k), 0); for (const k of c) { x -= W(k); if (x <= 0) return k; } return c[c.length - 1]; }
+function xPlan(n) { const out = []; G.xSlots = n;
+  const win = n === 2 ? [XWIN[0], XWIN[2]] : n <= 4 ? XWIN.slice(0, n) : Array.from({ length: n }, (_, i) => { const c = .2 + .65 * i / (n - 1); return [c - .02, c + .02]; });
+  win.forEach(([a, b], i) => out.push({ at: rand(a, b), slot: n === 2 && i === 1 ? 2 : i })); return out; }
+
+// ---- 予告（5秒）: the phone in the character's hand, shown big on the left ----
+function xPre(dt) { // host, every frame of play
+  if (G.trk0 == null) G.trk0 = Math.max(2, aiTrackers());
+  const P = G.xPre;
+  if (P) { if (G.t >= P.at) { G.xPre = null; xHidePhone(true); if (P.final) { if (!G.mission) { startMission('escape'); G.xFinalDone = true; } } else if (!G.mission) { startMission(P.ty); } } return; }
+  if (G.mission) return;
+  // the final mission: at 3 minutes left (a quarter of the match when shorter)
+  const fl = Math.min(180, G.T * .25);
+  if (!G.xFinalDone && RULES.ms !== 'man' && RULES.mo.escape !== 0 && G.t >= G.T - fl - 5 && G.T - G.t > 45) { G.xFinalDone = true; xWarn({ ty: 'escape', final: true }); return; }
+  if (G.schedule.length && G.t >= G.schedule[0].at * G.T - 5 && G.t < G.T - 30) { const s = G.schedule.shift(); const ty = pickMission(s.slot); if (ty) xWarn({ ty }); }
+}
+function xWarn(o) { o.at = G.t + 5; G.xPre = o; for (const r of G.runners) if (isLive(r)) r.phoneT = 5.2;
+  const def = mlDef(o.ty) || {}; AU.tone(110, .14, 'square', .05, 0, { lp: 300 }); setTimeout(() => AU.tone(110, .14, 'square', .05, 0, { lp: 300 }), 180);
+  const me = G.player || G.ptrk; if (!me || (G.player && !isLive(G.player))) return;
+  if (G.player && AU.seenT < 5) { news('端末が振動: まもなくミッション（' + def.name + '）'); return; } // being chased: no big screen
+  const el = $('xPhone'); $('xpFrom').textContent = G.ptrk ? '指令室からの連絡' : '本部からの連絡'; $('xpName').textContent = def.name || '';
+  $('xpDesc').textContent = G.ptrk ? def.trk || '' : def.desc || ''; $('xpHint').textContent = G.ptrk ? '目標地点は発令と同時に地図に出る' : '走りながら読めます';
+  el.classList.remove('go', 'off'); el.style.display = 'block'; void el.offsetWidth; el.classList.add('on'); $('xEdge').classList.add('on'); setTimeout(() => $('xEdge').classList.remove('on'), 600); }
+function xHidePhone(toCard) { const el = $('xPhone'); if (el.style.display !== 'block') return; el.classList.remove('on'); if (toCard) el.classList.add('go'); else el.classList.add('off'); setTimeout(() => { el.style.display = 'none'; el.classList.remove('go', 'off'); }, 420); }
+addEventListener('keydown', e => { if (e.code === 'KeyM' && $('xPhone').style.display === 'block' && !e.repeat) { xHidePhone(false); mapBig = !mapBig; $('map').classList.toggle('big', mapBig); } });
+
+// ---- every frame on every screen: the countdown on the phone, the 30 s blink and ticks, the exit arrow, the moving props ----
+function xFrame(dt) {
+  if (G.xPre && $('xPhone').style.display === 'block') { const n = Math.max(1, Math.ceil(G.xPre.at - G.t)); if ($('xpCnt')._n !== n) { $('xpCnt')._n = n; $('xpCnt').textContent = n; } $('xpTime').textContent = mmss(Math.max(0, G.T - G.t)); }
+  if (!G.xPre && $('xPhone').style.display === 'block' && !$('xPhone').classList.contains('go') && !$('xPhone').classList.contains('off')) xHidePhone(true);
+  const m = G.mission;
+  if (m && G.phase === 'play' && m.left < 30 && m.left > 0 && !MDEF[m.type]?.choice && m.type !== 'escape') { const k = Math.floor(m.left * 2); if (k !== G.xTick) { G.xTick = k; AU.tone(k % 2 ? 1500 : 1200, .03, 'square', .02, 0, { lp: 3000 }); } }
+  // the exit arrow of the final mission
+  const ar = $('xArrow'), P = G.player; if (m && m.type === 'escape' && P && isLive(P) && m.pts[0]) { const p = m.pts[0], rel = angDiff(Math.atan2(p.x - P.x, p.z - P.z), camYaw); ar.style.display = 'block'; $('xArI').style.transform = 'rotate(' + (-rel) + 'rad)'; tx($('xArD'), '脱出口 ' + Math.round(dist(P, p)) + 'm');
+    G.xPul = (G.xPul || 0) - dt; if (G.xPul <= 0) { G.xPul = .5; AU.tone(65, .12, 'sine', .05, 0, { lp: 300 }); } } else ar.style.display = 'none';
+  if (m && m.gen) { const X = XDEF[m.type]; if (X && X.vis) X.vis(m, dt); for (const p of m.pts) { const s = p.g.userData.spin; if (s && !p.done) s.rotation.y += dt * (m.type === 'silent' ? 6 : 1.2); } }
+  if (G.xTowers) for (const t of G.xTowers) if (t.g && t.g.userData.spin) t.g.userData.spin.rotation.y += dt * 1.2; }
+// ---- host: effects that run on after a mission ----
+function xEff(dt) { const t = G.t;
+  if (G.xBridgeT && t >= G.xBridgeT) { G.xBridgeT = 0; if (!(G.mission && G.mission.type === 'gate')) { setSouthGate(false); news('跳ね橋が下りた: 南側の岸壁へ渡れる'); } }
+  if (G.xFireT && t >= G.xFireT) { G.xFireT = 0; xFireDoors(false); news('防火扉が開いた: 西側の建物に入れる'); }
+  G.xEffT = (G.xEffT || 0) - dt; if (G.xEffT > 0) return; G.xEffT = .5;
+  if (G.xTowers) for (const T of G.xTowers) for (const r of G.runners) if (r.state === 'alive' && !inBld(r) && (r.y || 0) < 1 && Math.hypot(r.x - T.x, r.z - T.z) < 15 && !(T.cd[r.id] > t)) { T.cd[r.id] = t + 20; r.revealT = Math.max(r.revealT || 0, 5); if (r.isPlayer) centerMsg('監視塔に照らされた<small>5秒間 位置がハンターにばれる</small>', 1.5); }
+  if (G.xParadeLitT > t && SEV.parade && paradeOn()) for (const r of G.runners) if (r.state === 'alive' && SEV.parade.units.some(({ v }) => Math.hypot(r.x - v.x, r.z - v.z) < 7) && !((r.xPL || 0) > t)) { r.xPL = t + 15; r.revealT = Math.max(r.revealT || 0, 5); if (r.isPlayer) centerMsg('パレード車のライトに照らされた<small>5秒間 位置がばれる</small>', 1.5); } }
+// ---- after a mission ends (every screen): the result stays on the card for 5 s; hunters get 10 s off their cooldowns when a mission fails ----
+function xAfter(m, ok, neutral) { G.xLast = { name: m.name, ok, neutral, t: performance.now(), fx: (G.news[0] && G.news[0].text || '').replace(/^(成功|失敗)[:：]\s*/, '') };
+  if (!ok && !neutral && G.ptrk) { const t = G.ptrk; t.scanCD = Math.max(0, (t.scanCD || 0) - 10); t.ab1CD = Math.max(0, (t.ab1CD || 0) - 10); t.ab2CD = Math.max(0, (t.ab2CD || 0) - 10); news('ミッション失敗: スキャンと能力の待ち時間が10秒短くなった'); }
+  if (!ok && !neutral) AU.tone(220, .5, 'sawtooth', .04, 110, { lp: 800 }); }
+function xReset() { if (G.xFireD) xFireDoors(false); Object.assign(G, { xPre: null, xFinalDone: false, xTowers: null, xFullRev: false, xBridgeT: 0, xFireT: 0, xParadeDark: false, xParadeLitT: 0, xStreetDark: false, xSignT: 0, xClear: null, xTrainOffT: 0, xQuiet: false, xLoudT: 0, xShutMode: null, xShutT: 0, xFogT: 0, xClearT: 0, xLast: null, trk0: null, xTick: -1, xSlots: 3 });
+  const el = $('xPhone'); if (el) { el.style.display = 'none'; el.classList.remove('on', 'go', 'off'); } }
+
 function missionStatus() { const m = G.mission; if (!m) return ''; const l = '残り ' + mmss(m.left);
   if (m.gen) { const T = m.type, dn = m.pts.filter(p => p.done).length;
     if (T === 'fuel') return '燃料 ' + m.dl + ' / ' + m.need + '　' + l;
     if (T === 'code') { const n = m.d.dg.length; return (HB.on ? '番号 ' : '暗号 ') + m.pts.slice(0, n).map((p, i) => p.done ? m.d.dg[i] : '＿').join(' ') + (codeReady(m) ? '　端末で入力' : '') + '　' + l; }
     if (T === 'radio') { const it = m.items[0]; return (it && it.holder ? '運搬中: ' + nm(it.holder) : HB.on ? '電球を拾え' : ML.on ? 'ぬいぐるみを拾え' : '無線機を拾え') + '　' + l; }
     if (T === 'dbl' || T === 'vote') { const v = Object.values(m.votes); return (T === 'vote' ? '投票 ' + v.length + '人' : '参加 ' + v.filter(x => x === 0).length + '人') + '　' + l; }
+    if (XDEF[T] && XDEF[T].stat) return XDEF[T].stat(m) + '　' + l;
     if (T === 'flag') return '先着1人　' + l;
     if (T === 'supply') return '箱 ' + (m.pts.length - dn) + ' 個　' + l;
     return dn + ' / ' + m.pts.length + '　' + l; }
@@ -4726,7 +5149,7 @@ function interactionFor(r) {
   if (r.ride > 0) return { label: '観覧車に乗っている（あと' + Math.ceil(r.ride) + '秒）', dur: 0, k: 'rkx' };
   if (r.state === 'hiding') return { label: '出る', dur: 0, k: 'unhide' };
   if (m && m.gen && r.state === 'alive') { const def = mlDef(m.type), near = (o, d) => dist(r, o) < d && Math.abs((r.y || 0) - (o.y || 0)) < 1.5;
-    for (const p of m.pts) { if (p.done || (p.busy && p.busy !== r)) continue; if (m.type === 'code' && p.i === m.pts.length - 1) { if (codeReady(m) && near(p, 2)) return { label: HB.on ? '番号を入力' : '暗号を入力', dur: 2, k: 'gp' + p.i, tgt: p }; continue; } if (near(p, 2)) return { label: def.lab, dur: def.dur, k: 'gp' + p.i, tgt: p }; }
+    for (const p of m.pts) { if (p.done || (p.busy && p.busy !== r)) continue; if (XDEF[m.type] && XDEF[m.type].canP && !XDEF[m.type].canP(m, p, r)) continue; if (m.type === 'code' && p.i === m.pts.length - 1) { if (codeReady(m) && near(p, 2)) return { label: HB.on ? '番号を入力' : '暗号を入力', dur: 2, k: 'gp' + p.i, tgt: p }; continue; } if (near(p, 2)) return { label: def.lab, dur: def.dur, k: 'gp' + p.i, tgt: p }; }
     if (!r.carry) for (const it of m.items) if (!it.holder && !it.done && near(it, 1.8)) return { label: def.pick, dur: 0, k: 'gi' + it.i, tgt: it };
     if (r.carry && r.carry.m === m && m.dst && near(m.dst, 2.6)) return { label: def.drop, dur: 0, k: 'gd' };
   }
@@ -4776,13 +5199,13 @@ function doAct(r, k, remote) {
   else if (k === 'pick' && m && m.type === 'post') { if (!m.pk.holder && !r.carry && dist(r, m.pk) < 1.8 + tol) { m.pk.holder = r; r.carry = m.pk; r.j.pkg.visible = true; } }
   else if (k === 'deliver' && m && m.type === 'post') { if (m.pk.holder === r && dist(r, m.dst) < 2.5 + tol) endMission(m, true, r); }
   else if (m && m.gen && /^g[pid]/.test(k)) { const near = (o, d) => dist(r, o) < d + tol && Math.abs((r.y || 0) - (o.y || 0)) < 1.6;
-    if (k.startsWith('gp')) { const p = m.pts[+k.slice(2)]; if (!p || p.done || !near(p, 2)) return; if (m.type === 'code' && p.i === m.pts.length - 1 && !codeReady(m)) return;
-      markGenPt(m, p); m.lastBy = r; if (m.type !== 'supply' && m.type !== 'flag') m.part.add(r);
+    if (k.startsWith('gp')) { const p = m.pts[+k.slice(2)]; if (!p || p.done || !near(p, 2)) return; if (m.type === 'code' && p.i === m.pts.length - 1 && !codeReady(m)) return; if (XDEF[m.type] && XDEF[m.type].canP && !XDEF[m.type].canP(m, p, r)) return;
+      markGenPt(m, p); m.lastBy = r; if (m.type !== 'supply' && m.type !== 'flag') m.part.add(r); if (XDEF[m.type] && XDEF[m.type].onP) XDEF[m.type].onP(m, p, r);
       if (m.type === 'supply') { const k2 = pickItemType({ danger: false }); if (giveItemTo(r, k2)) { if (!r.isPlayer) {} } else if (r.isPlayer) centerMsg('持ち物がいっぱい<small>箱の中身は受け取れなかった</small>', 1.5); }
-      if (m.type === 'code' && p.i < m.d.dg.length) news(nm(r) + 'が数字を見つけた（' + m.d.dg[p.i] + '）'); else if (m.type !== 'supply' && m.type !== 'flag') news(nm(r) + 'が' + ({ gate: 'ゲートの制御盤を操作した', light: '制御盤を操作した', antenna: 'アンテナを起動した', drone: '妨害装置を押した', black: 'ブレーカーを上げた', code: HB.on ? '番号を入力した' : '暗号を入力した' }[m.type] || '操作した'));
+      if (m.type === 'code' && p.i < m.d.dg.length) news(nm(r) + 'が数字を見つけた（' + m.d.dg[p.i] + '）'); else if (m.type !== 'supply' && m.type !== 'flag' && !(XDEF[m.type] && XDEF[m.type].onP)) news(nm(r) + 'が' + ({ gate: 'ゲートの制御盤を操作した', light: '制御盤を操作した', antenna: 'アンテナを起動した', drone: '妨害装置を押した', black: 'ブレーカーを上げた', code: HB.on ? '番号を入力した' : '暗号を入力した' }[m.type] || '操作した'));
       AU.tone(660, .2, 'square', .1); }
     else if (k.startsWith('gi')) { const it = m.items[+k.slice(2)]; if (it && !it.holder && !it.done && !r.carry && near(it, 1.8)) { it.holder = r; r.carry = it; r.j.pkg.visible = true; } }
-    else if (k === 'gd') { const it = r.carry; if (it && it.m === m && m.dst && near(m.dst, 2.6)) { it.done = true; it.holder = null; r.carry = null; r.j.pkg.visible = false; m.dl++; m.lastBy = r; m.part.add(r); news(nm(r) + 'が' + (m.type === 'fuel' ? '燃料を入れた（' + m.dl + '/' + m.need + '）' : HB.on ? '灯りをつけた' : ML.on ? 'ぬいぐるみを届けた' : '無線機を設置した')); } } }
+    else if (k === 'gd') { const it = r.carry; if (it && it.m === m && m.dst && near(m.dst, 2.6)) { it.done = true; it.holder = null; r.carry = null; r.j.pkg.visible = false; m.dl++; m.lastBy = r; m.part.add(r); news(nm(r) + 'が' + (XDEF[m.type] && XDEF[m.type].dropNews ? XDEF[m.type].dropNews + (m.need > 1 ? '（' + m.dl + '/' + m.need + '）' : '') : m.type === 'fuel' ? '燃料を入れた（' + m.dl + '/' + m.need + '）' : HB.on ? '灯りをつけた' : ML.on ? 'ぬいぐるみを届けた' : '無線機を設置した')); } } }
   else if (m && m.gen && /^ch[01]$/.test(k) && MDEF[m.type].choice) { if (isLive(r) && m.votes[r.id] === undefined) m.votes[r.id] = +k[2]; }
   else if (k === 'cash' && !G.final) { if (G.terminals.some(t => dist(r, t) < 2.2 + tol)) cashOut(r); }
   else if (k.startsWith('ix')) { const [sl, id] = k.slice(2).split('_').map(Number), b = G.itemBoxes.find(q => q.id === id);
@@ -4813,6 +5236,7 @@ function capture(trk, r) {
   ringFx(r.x, 1.0, r.z, 0xff4040, 2.2, .75, 1.2); AU.capture(r.isPlayer || trk.isPlayer, AU.pos(r.x, r.y, r.z, 40));
   if (trk.peer) G.scores[trk.peer] = (G.scores[trk.peer] || 0) + r.lost;
   if (trk.isPlayer) { G.score += r.lost; centerMsg('確保: ' + esc(r.name) + '<small>＋' + fmt(r.lost) + '</small>', 2); }
+  if (trk.isPlayer && xNearTgt(r)) { const b = Math.round(r.lost * .5); G.score += b; news('ミッション地点の近くで確保: スコア1.5倍（＋' + fmt(b) + '）'); }
   news(nm(r) + 'が確保された' + (trk.name ? '（' + trk.name + '）' : ''));
   if (r.isPlayer) { if (G.net) localCaught(r); else { G.phase = 'caught'; G.phaseT = 0; centerMsg('確保<small>失った賞金 ' + fmt(r.lost) + '</small>', 9); } }
 }
@@ -5017,7 +5441,7 @@ function updSmokes(dt) {
 }
 // ---- decoy: a running copy of its owner that draws trackers away ----
 function makeDecoy(nid, x, z, yaw, color) {
-  const { root, j } = buildRunner(color); scene.add(root);
+  const { root, j } = buildRunner(color); scene.add(root); PERF.rig(root);
   return { id: 'd' + nid, nid, isDecoy: true, x, z, y: 0, yaw, color, left: 6, state: 'alive', invul: 0, crouch: false, noise: 8, speed: 5, spd: 5, phase: 0, useT: 0, tired: 0, phoneT: 0, carry: null, itemT: 0, fx: [0, 0, 0, 0, 0, 0, 0], model: root, j, pose: { ...POSE0 } };
 }
 function spawnDecoy(r) {
@@ -5516,7 +5940,8 @@ function drawMap() {
   const dot = (x, z, col, r = 6, sq) => { c.fillStyle = col; c.beginPath(); if (sq) { c.save(); c.translate(mx(x), mz(z)); c.rotate(Math.PI / 4); c.fillRect(-r, -r, r * 2, r * 2); c.restore(); } else { c.arc(mx(x), mz(z), r, 0, Math.PI * 2); c.fill(); } };
   c.fillStyle = '#57d17a'; c.font = 'bold 16px sans-serif'; c.fillText('ベンチ', mx(BENCH.x) - 22, mz(BENCH.z) + 26); dot(BENCH.x, BENCH.z, '#57d17a', 5);
   if (!G.final) for (const t of G.terminals) { c.fillStyle = '#17e0d0'; c.fillRect(mx(t.x) - 6, mz(t.z) - 6, 12, 12); }
-  const m = G.mission; if (m) { if (m.type === 'lock') m.sw.forEach(s => !s.done && dot(s.x, s.z, '#ffd23f', 7, true)); if (m.type === 'rescue') { if (!m.key.holder) dot(m.key.x, m.key.z, '#ffd23f', 7, true); dot(BENCH.x, BENCH.z + 4, '#57d17a', 7, true); } if (m.type === 'post') { if (!m.pk.holder) dot(m.pk.x, m.pk.z, '#ffd23f', 7, true); dot(m.dst.x, m.dst.z, '#57d17a', 7, true); } }
+  const m = G.mission; if (m) { if (m.type === 'lock') m.sw.forEach(s => !s.done && dot(s.x, s.z, '#ffd23f', 7, true)); if (m.type === 'rescue') { if (!m.key.holder) dot(m.key.x, m.key.z, '#ffd23f', 7, true); dot(BENCH.x, BENCH.z + 4, '#57d17a', 7, true); } if (m.type === 'post') { if (!m.pk.holder) dot(m.pk.x, m.pk.z, '#ffd23f', 7, true); dot(m.dst.x, m.dst.z, '#57d17a', 7, true); }
+    if (m.gen && XDEF[m.type]) { m.pts.forEach(p => !p.done && dot(p.x, p.z, m.type === 'escape' ? '#57d17a' : '#ffd23f', 7, true)); m.items.forEach(it => !it.holder && !it.done && dot(it.x, it.z, '#ffd23f', 7, true)); if (m.dst) dot(m.dst.x, m.dst.z, '#57d17a', 7, true); } }
   for (const p of pins) { c.strokeStyle = p.col; c.lineWidth = 3; c.beginPath(); c.arc(mx(p.x), mz(p.z), 9 + (G.t * 2 % 1) * 6, 0, Math.PI * 2); c.stroke(); c.fillStyle = p.col; c.beginPath(); c.arc(mx(p.x), mz(p.z), 4, 0, Math.PI * 2); c.fill(); }
   if (HB.on) hbMapTop(c);
   if (ML.on) mlMapTop(c);
@@ -5560,37 +5985,42 @@ addEventListener('keydown', e => { if ($('choice').style.display === 'block' && 
 let lastCounts = '';
 function specTarget() { const list = G.runners.filter(r => r !== G.player && isLive(r)); if (!list.length) return null; return list[((G.specIdx % list.length) + list.length) % list.length]; }
 const _hv = new THREE.Vector3();
+const tx = (el, t) => { t = String(t); if (el._tx !== t || el.textContent !== t) { el.textContent = t; el._tx = t; } }, _hv2 = new THREE.Vector3(); let mapN = 0;
 function updateHUD(dt) {
   const left = G.T - G.t, P = G.player;
-  if (P) { const s = P.state; $('bounty').textContent = G.phase === 'standby' || G.phase === 'opening' ? '0' : ['caught', 'benched'].includes(s) ? '0' : ['cashing', 'cashed', 'escaped'].includes(s) ? fmt(P.amount) + ' 確定' : fmt(rB(P)) + (P.dbl ? ' ×2' : ''); }
-  else if (G.master) $('bounty').textContent = fmt(Math.floor(G.t * RATE * G.mult + G.bonus));
-  else $('bounty').textContent = '確保 ' + fmt(G.score);
-  const tm = $('timer'); tm.textContent = (G.phase === 'standby' ? 'スタートまで ' + Math.ceil(G.standby) : G.phase === 'opening' ? 'まもなく開始' : '残り ' + mmss(left)) + (P && G.mult > 1 ? '　単価×' + G.mult.toFixed(1) : ''); tm.classList.toggle('final', G.final);
+  if (P) { const s = P.state; tx($('bounty'), G.phase === 'standby' || G.phase === 'opening' ? '0' : ['caught', 'benched'].includes(s) ? '0' : ['cashing', 'cashed', 'escaped'].includes(s) ? fmt(P.amount) + ' 確定' : fmt(rB(P)) + (P.dbl ? ' ×2' : '')); }
+  else if (G.master) tx($('bounty'), fmt(Math.floor(G.t * RATE * G.mult + G.bonus)));
+  else tx($('bounty'), '確保 ' + fmt(G.score));
+  const tm = $('timer'); tx(tm, (G.phase === 'standby' ? 'スタートまで ' + Math.ceil(G.standby) : G.phase === 'opening' ? 'まもなく開始' : '残り ' + mmss(left)) + (P && G.mult > 1 ? '　単価×' + G.mult.toFixed(1) : '')); tm.classList.toggle('final', G.final);
   const al = alive().length, act = G.trackers.filter(t => t.state !== 'wait').length;
   const me = P || G.ptrk, B = me ? bldAt(me.x, me.z) : null, loc = B ? `<div class="loc">${B.name}${B.lvName(lvOf(me.y)) ? '・' + B.lvName(lvOf(me.y)) : ''}</div>` : '';
   const port = document.body.classList.contains('port'), sep = port ? '<br>' : '　';
   const cs = G.master ? `生存 <b>${al}</b>/${G.runners.length}${sep}ハンター <b>${act}</b>` + (G.pausedAll ? `${sep}<b>一時停止中</b>` : '') + loc : ((P ? `生存 <b>${al}</b>/${G.runners.length}${sep}ハンター <b>${act}</b>` : `ランナー <b>${al}</b>${sep}仲間 <b>${Math.max(0, act - 1)}</b>`) + loc);
   if (cs !== lastCounts) { const el = $('counts'); el.innerHTML = cs; if (lastCounts) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } lastCounts = cs; }
   const now = performance.now(), c0 = $('counts'), tp0 = $('top'), nw = $('news');
-  { const below = c0.offsetTop + c0.offsetHeight + 4, tp = Math.round(port ? Math.max(below, tp0.offsetTop + tp0.offsetHeight + 4) : below) + 'px'; if (nw.style.top !== tp) nw.style.top = tp; }
+  { const mc0 = $('mission'), mt = port ? Math.round(tp0.offsetTop + tp0.offsetHeight + 4) + 'px' : ''; if (mc0.style.top !== mt) mc0.style.top = mt;
+    const vis = mc0.style.display === 'block', below = vis ? mc0.offsetTop + mc0.offsetHeight + 6 : (port ? tp0.offsetTop + tp0.offsetHeight + 4 : c0.offsetTop), tp = Math.round(below) + 'px'; if (nw.style.top !== tp) nw.style.top = tp; }
   // news: PC 2 lines x 5 s, phone 1 line x 3 s, never stacked beyond that
   { const life = isTouch ? 3000 : 5000, max = isTouch ? 1 : 2, h = G.news.filter(n => now - n.t < life).slice(0, max).map(n => `<div>${esc(n.text)}</div>`).join(''); if (nw._h !== h) { nw._h = h; nw.innerHTML = h; } }
   // mission: one-line chip + thin progress line; details on tap / Tab long-press
   const m = G.mission, mc = $('mission');
   if (m) { mc.style.display = 'block'; if (!m._dur || m.left > m._dur) m._dur = m.left;
-    const ch = `<b>${esc(m.name)}</b>${sep}残り ${mmss(m.left)}`; if ($('mChip')._h !== ch) { $('mChip')._h = ch; $('mChip').innerHTML = ch; }
+    const ch = `<b>${esc(m.name)}</b><span class="xtm">${mmss(m.left)}</span>`; if ($('mChip')._h !== ch) { $('mChip')._h = ch; $('mChip').innerHTML = ch; }
     $('mLine').style.width = clamp(m.left / m._dur, 0, 1) * 100 + '%';
-    $('mName').textContent = m.name; $('mDesc').textContent = G.ptrk ? m.trkText : m.desc; $('mStat').textContent = missionStatus();
-    mc.classList.toggle('open', !!(G.misOpen || (G.tabDown && now - G.tabDown > 350))); }
-  else { mc.style.display = 'none'; G.misOpen = false; }
+    tx($('mName'), (XT[m.type] ? XTN[XT[m.type]] + '型・' : '') + (G.ptrk ? '指令室' : '本部') + 'からの連絡'); tx($('mDesc'), G.ptrk ? m.trkText : m.desc); tx($('mStat'), missionStatus().replace(/\s*残り \d+:\d+$/, ''));
+    const chased = G.player && AU.seenT < 5; mc.classList.toggle('xfull', m._dur - m.left < 10 && !chased); mc.classList.toggle('xesc', m.type === 'escape');
+    const nt = G.news[0] && G.news[0].t; if (mc._nn !== nt) { if (mc._nn != null && chased) { mc.classList.remove('xpulse'); void mc.offsetWidth; mc.classList.add('xpulse'); } mc._nn = nt; }
+    mc.classList.toggle('open', !!(G.misOpen || (G.tabDown && now - G.tabDown > 350)) && !(G.player && AU.seenT < 5)); mc.classList.toggle('xwarn', m.left < 30 && m.left > 0 && !MDEF[m.type]?.choice && m.type !== 'escape'); mc.classList.remove('xok', 'xng'); }
+  else if (G.xLast && now - G.xLast.t < 5000) { const L = G.xLast, ch = `<b>${esc(L.name)}</b><span class="xtm">${L.neutral ? '終了' : L.ok ? '成功' : '失敗'}</span>`; mc.style.display = 'block'; mc.classList.remove('xwarn', 'open', 'xfull', 'xesc'); tx($('mStat'), L.fx || ''); if ($('mChip')._h !== ch) { $('mChip')._h = ch; $('mChip').innerHTML = ch; } $('mLine').style.width = '0%'; mc.classList.toggle('xok', L.ok && !L.neutral); mc.classList.toggle('xng', !L.ok && !L.neutral); }
+  else { mc.style.display = 'none'; G.misOpen = false; mc.classList.remove('xwarn', 'xok', 'xng', 'xfull', 'xesc'); }
   // minimap on phones: under the mission chip
-  if (isTouch) { const mp = $('map'), t = mapBig ? '' : Math.round(m ? mc.offsetTop + mc.offsetHeight + 6 : mc.offsetTop || 12) + 'px'; if (mp.style.top !== t) mp.style.top = t; }
+  if (isTouch) { const mp = $('map'), t = mapBig ? '' : Math.round(c0.offsetTop + c0.offsetHeight + 6) + 'px'; if (mp.style.top !== t) mp.style.top = t; }
   // stamina / dash energy: thin bar at the feet, only while not full (+2 s)
   const mt = $('meter'), mb = $('meterBar'); let need = false, frac = 1, col = '#57d17a';
   if (P && isLive(P)) { const SM = P.stMax || 400; frac = P.stamina / SM; need = P.stamina < SM - .5 || P.tired > 0 || P.recov; col = P.tired > 0 || P.stamina <= 0 ? '#ff4a4a' : P.stamina <= SM * .25 || P.recov ? '#ffd23f' : '#57d17a'; $('meterTick').style.display = ''; }
   else if (G.ptrk) { const t = G.ptrk; frac = t.energy; need = t.energy < .995 || t.rest > 0; col = t.rest > 0 ? '#ff4a4a' : '#33d6ff'; $('meterTick').style.display = 'none';
-    $('scanStat').textContent = G.scanOffT > 0 ? '停止中 ' + Math.ceil(G.scanOffT) + '秒' : t.scanCD > 0 ? 'あと ' + Math.ceil(t.scanCD) + '秒' : '使える';
-    $('ab1Stat').textContent = t.ab1CD > 0 ? 'あと ' + Math.ceil(t.ab1CD) + '秒' : '使える'; $('ab2Stat').textContent = t.ab2CD > 0 ? 'あと ' + Math.ceil(t.ab2CD) + '秒' : '使える';
+    tx($('scanStat'), G.scanOffT > 0 ? '停止中 ' + Math.ceil(G.scanOffT) + '秒' : t.scanCD > 0 ? 'あと ' + Math.ceil(t.scanCD) + '秒' : '使える');
+    tx($('ab1Stat'), t.ab1CD > 0 ? 'あと ' + Math.ceil(t.ab1CD) + '秒' : '使える'); tx($('ab2Stat'), t.ab2CD > 0 ? 'あと ' + Math.ceil(t.ab2CD) + '秒' : '使える');
     if (isTouch) { $('tAb1').style.opacity = t.ab1CD > 0 ? .45 : 1; $('tAb2').style.opacity = t.ab2CD > 0 ? .45 : 1; } }
   if (need) G.meterFullT = G.realT;
   const mf = me && !G.spectating && G.phase !== 'opening' && G.realT - (G.meterFullT ?? -9) < 2;
@@ -5608,7 +6038,7 @@ function updateHUD(dt) {
       const bg = k == null ? '' : hexc(ITEMS[k].col) + '55'; if (el._bg !== bg) { el._bg = bg; el.style.background = bg; } });
     const fl = [0, 1, 2, 6].filter(k => P.fx[k] > 0).map(k => `<span style="color:${hexc(ITEMS[k].col)}">${ITEMS[k].n} ${Math.ceil(P.fx[k])}</span>`).join('');
     if ($('fxl')._h !== fl) { $('fxl')._h = fl; $('fxl').innerHTML = fl; }
-    const tt = G.itoast && G.realT < G.itoast.until ? G.itoast.text : ''; if ($('itoast').textContent !== tt) $('itoast').textContent = tt;
+    const tt = G.itoast && G.realT < G.itoast.until ? G.itoast.text : ''; if ($('itoast').textContent !== tt) tx($('itoast'), tt);
   }
   if (isTouch) {
     const b1 = $('tItem'), b2 = $('tItem2'); let l1 = 'アイテム', bg1 = '', l2 = '空き', bg2 = '';
@@ -5632,8 +6062,8 @@ function updateHUD(dt) {
   }
   const ctx = $('ctx'), pr = $('prog');
   if (P && isLive(P) && G.phase === 'play') {
-    if (P.useT > 0) { ctx.style.display = 'block'; $('ctxText').textContent = '操作中… 動くと中断'; pr.style.display = 'block'; pr.firstChild.style.width = (1 - P.useT / P.useDur) * 100 + '%'; }
-    else { const it = interactionFor(P); if (it) { ctx.style.display = 'block'; $('ctxText').textContent = it.label; pr.style.display = 'none'; } else ctx.style.display = 'none'; }
+    if (P.useT > 0) { ctx.style.display = 'block'; tx($('ctxText'), '操作中… 動くと中断'); pr.style.display = 'block'; pr.firstChild.style.width = (1 - P.useT / P.useDur) * 100 + '%'; }
+    else { const it = interactionFor(P); if (it) { ctx.style.display = 'block'; tx($('ctxText'), it.label); pr.style.display = 'none'; } else ctx.style.display = 'none'; }
   } else ctx.style.display = 'none';
   const sp = $('spec');
   const rkTxt = RK.st === 'held' && RK.holder ? '救出キー: ' + RK.holder.name + 'が所持' : RK.st === 'ground' ? '救出キー: 落ちている（マップに白い印）' : '';
@@ -5642,11 +6072,11 @@ function updateHUD(dt) {
   // fade everything but the bounty after 5 s without input (not while seen or in the last 60 s)
   $('hud').classList.toggle('idle', now - lastInputT > 5000 && !G.dangerOn && !G.final && !mapBig);
   if (G.centerT > 0) { G.centerT -= dt; if (G.centerT <= 0) $('center').style.opacity = 0; }
-  const v = new THREE.Vector3(), focus = G.spectating ? specTarget() : P;
+  const v = _hv2, focus = G.spectating ? specTarget() : P;
   if (G.ptrk) for (const t of G.trackers) { if (t.isPlayer || !t.peer) continue; if (!t.tag) { const d = document.createElement('div'); d.className = 'tag ttag'; d.innerHTML = `<svg viewBox="0 0 24 24">${EMSVG[(t.ht || HTYPES[0]).em]}</svg>${esc(trkName(t))}・${(t.ht || HTYPES[0]).n}`; $('tags').appendChild(d); t.tag = d; }
     const show = t.state !== 'wait' && dist(t, G.ptrk) < 60; if (!show) { t.tag.style.display = 'none'; continue; } v.set(t.x, (t.y || 0) + 2.3 + hbDy(t), t.z).project(cam); if (v.z > 1) { t.tag.style.display = 'none'; continue; } t.tag.style.display = 'block'; t.tag.style.left = (v.x * .5 + .5) * innerWidth + 'px'; t.tag.style.top = (-v.y * .5 + .5) * innerHeight + 'px'; }
   for (const r of G.runners) { if (!r.tag) continue; const show = P && focus && r !== focus && r.model.visible && ['alive', 'benched'].includes(r.state) && dist(r, focus) < (r.human ? 40 : 15); if (!show) { r.tag.style.display = 'none'; continue; } v.set(r.x, (r.y || 0) + 2.05 + hbDy(r), r.z).project(cam); if (v.z > 1) { r.tag.style.display = 'none'; continue; } r.tag.style.display = 'block'; r.tag.style.left = (v.x * .5 + .5) * innerWidth + 'px'; r.tag.style.top = (-v.y * .5 + .5) * innerHeight + 'px'; }
-  drawMap();
+  if (!isTouch || mapBig || !(++mapN & 1)) drawMap(); // phones: the small map 30 times a second
 }
 
 // ============ P2P transport (WebRTC via PeerJS) for use outside claude.ai, e.g. GitHub Pages ============
@@ -6204,7 +6634,7 @@ $('rpSeek').addEventListener('input', () => { const F = RP.fr, end = F[F.length 
 $('rpSeek').addEventListener('change', () => { RP.seeking = false; });
 $('rpHi').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RP.t = Math.max(RP.t0, +b.dataset.t - 3); RP.fi = 0; RP.play = true; $('rpPlay').textContent = '一時停止'; });
 // ============ graphics quality (10.3), screenshots, accessibility (7.4, 11.1), gamepad (4.2) ============
-const QPRE = { low: { n: '低', pr: 1, sh: 0, bloom: false, fog: [40, 115] }, mid: { n: '中', pr: 1.25, sh: 1024, bloom: true, fog: [50, 140] }, high: { n: '高', pr: 1.75, sh: 2048, bloom: true, fog: [50, 150] }, max: { n: '最高', pr: 2, sh: 4096, bloom: true, fog: [60, 185] } };
+const QPRE = { low: { n: '省電力', pr: 1, sh: 0, bloom: false, fog: [40, 115] }, mid: { n: '標準', pr: 1.25, sh: 1024, bloom: true, fog: [50, 140] }, high: { n: '高', pr: 1.75, sh: 2048, bloom: true, fog: [50, 150] }, max: { n: '最高', pr: 2, sh: 4096, bloom: true, fog: [60, 185] } };
 const QDYN = { k: 'high', base: 1, scale: 1, acc: 0, n: 0 };
 function autoQ() { const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4; if (isTouch) return mem >= 6 && cores >= 8 ? 'mid' : 'low'; return cores >= 8 && mem >= 8 ? 'high' : 'mid'; }
 function applyFogQ() { const q = QPRE[QDYN.k] || QPRE.mid, f = STG.look ? STG.look.fog[1] / 150 : 1; scene.fog.near = q.fog[0] * f; scene.fog.far = q.fog[1] * f; if (STG.fogShown) { scene.fog.near = 6; scene.fog.far = 42; } if (SEV.bliz) { scene.fog.near = 3; scene.fog.far = 24; } scene.fog.color.setHex(SEV.bliz ? 0xe6ecf2 : STG.fogShown ? 0xdfe6e8 : STG.look ? STG.look.sky : scene.fog.color.getHex()); if (scene.background && scene.background.isColor) scene.background.setHex(SEV.bliz ? 0xe6ecf2 : STG.fogShown ? 0xdfe6e8 : STG.look ? STG.look.sky : scene.background.getHex()); }
@@ -6259,18 +6689,31 @@ $('camOpts').addEventListener('change', e => { const x = e.target;
 $('camOpts').addEventListener('input', e => { const x = e.target; if (x.type === 'range' && x.dataset.cus) { const v = +x.value; $('cus_' + x.dataset.cus).textContent = (v > 0 ? '+' : '') + v + '%'; } });
 // walls and shelves between the camera and the player turn see-through (3.3); indoors the far skyline is skipped
 const OCC = { list: null, faded: new Set(), t: 0, far: [] };
-function stageAfter() { rebuildNav(); dynNavReapply(); try { realStage(); } catch (_) {} calcPatrol(); calcPcand(); calcItemCand(); calcRkeyCand(); if (HB.on) hbItems(); if (ML.on) mlItems(); drawMapBg(); OCC.list = null; OCC.far = []; OCC.faded.clear(); }
+function stageAfter() { rebuildNav(); dynNavReapply(); try { realStage(); } catch (_) {} calcPatrol(); calcPcand(); calcItemCand(); calcRkeyCand(); if (HB.on) hbItems(); if (ML.on) mlItems(); drawMapBg(); OCC.list = null; OCC.far = []; OCC.faded.clear(); PERF.buildStatic([WORLD0]); }
 function occInit() { OCC.list = []; world.traverse(o => { if (!o.isMesh || !o.geometry) return; const p = o.getWorldPosition(new THREE.Vector3()); if (BLDG.some(B => p.x > B.x0 - 1 && p.x < B.x1 + 1 && p.z > B.z0 - 1 && p.z < B.z1 + 1)) OCC.list.push(o); else if (Math.hypot(p.x, p.z) > (HB.on || ML.on ? 190 : 95)) OCC.far.push(o); }); }
-const occRay = new THREE.Raycaster();
+const occRay = new THREE.Raycaster(); occRay.layers.enableAll();
+const OH = { inv: new THREE.Matrix4(), ray: new THREE.Ray(), sph: new THREE.Sphere(), box: new THREE.Box3(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3(), p: new THREE.Vector3(), blk: new WeakMap(), out: [] };
+function occBlocks(g) { let B = OH.blk.get(g); if (B && B.v === g.attributes.position.version) return B; const pos = g.attributes.position, I = g.index, n = I ? I.count : pos.count, k = Math.ceil(n / 192), d = new Float32Array(k * 6); let q = 0;
+  for (let s = 0; s < n; s += 192) { let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9; for (let i = s; i < Math.min(n, s + 192); i++) { const j = I ? I.getX(i) : i, x = pos.getX(j), y = pos.getY(j), z = pos.getZ(j); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; } d.set([x0 - 1e-3, y0 - 1e-3, z0 - 1e-3, x1 + 1e-3, y1 + 1e-3, z1 + 1e-3], q); q += 6; }
+  B = { d, n, v: pos.version }; OH.blk.set(g, B); return B; }
+function occHit(o) { const m = o.material, g = o.geometry; if (!o.layers.test(occRay.layers) || !m) return false;
+  if (o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(m) || o.raycast !== THREE.Mesh.prototype.raycast || g.morphAttributes.position || g.drawRange.start || g.drawRange.count !== Infinity) { OH.out.length = 0; o.raycast(occRay, OH.out); return OH.out.length > 0; }
+  if (!g.boundingSphere) g.computeBoundingSphere(); OH.sph.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); const R0 = occRay.ray; if (R0.distanceSqToPoint(OH.sph.center) > OH.sph.radius * OH.sph.radius || R0.origin.distanceTo(OH.sph.center) - OH.sph.radius > occRay.far) return false;
+  const ray = OH.ray.copy(R0).applyMatrix4(OH.inv.copy(o.matrixWorld).invert()); if (g.boundingBox && !ray.intersectsBox(g.boundingBox)) return false;
+  const B = occBlocks(g), pos = g.attributes.position, I = g.index, { a, b, c, p, box } = OH;
+  for (let k = 0, s = 0; s < B.n; k += 6, s += 192) { box.min.set(B.d[k], B.d[k + 1], B.d[k + 2]); box.max.set(B.d[k + 3], B.d[k + 4], B.d[k + 5]); if (!ray.intersectsBox(box)) continue;
+    for (let i = s, e = Math.min(B.n, s + 192); i + 2 < e; i += 3) { a.fromBufferAttribute(pos, I ? I.getX(i) : i); b.fromBufferAttribute(pos, I ? I.getX(i + 1) : i + 1); c.fromBufferAttribute(pos, I ? I.getX(i + 2) : i + 2);
+      const h = m.side === THREE.BackSide ? ray.intersectTriangle(c, b, a, true, p) : ray.intersectTriangle(a, b, c, m.side === THREE.FrontSide, p); if (!h) continue; const d = R0.origin.distanceTo(p.applyMatrix4(o.matrixWorld)); if (d >= occRay.near && d <= occRay.far) return true; } }
+  return false; }
 function occUpdate(dt) { const P = G.spectating ? specTarget() : (G.player || G.ptrk); OCC.t -= dt; if (OCC.t > 0) return; OCC.t = .1; if (!OCC.list) occInit();
   const indoor = !!(P && bldAt(P.x, P.z) && ['play', 'standby', 'caught'].includes(G.phase)); for (const o of OCC.far) o.visible = !indoor;
   const hit = new Set();
   if (indoor && !(P.state === 'hiding')) { const tgt = new THREE.Vector3(P.x, (P.y || 0) + 1.2, P.z), dir = tgt.clone().sub(cam.position), len = dir.length(); occRay.set(cam.position, dir.normalize()); occRay.far = Math.max(.1, len - .35);
-    for (const h of occRay.intersectObjects(OCC.list, false)) hit.add(h.object); }
+    for (const o of OCC.list) if (occHit(o)) hit.add(o); }
   for (const o of hit) if (!OCC.faded.has(o)) { o.userData.mat0 = o.material; const m = o.material.clone(); m.transparent = true; m.opacity = .28; m.depthWrite = false; o.material = m; OCC.faded.add(o); }
   for (const o of [...OCC.faded]) if (!hit.has(o)) { o.material.dispose(); o.material = o.userData.mat0; OCC.faded.delete(o); } }
 
-applyQuality(); applyA11y();
+applyQuality(); applyA11y(); if (!PERF.static) PERF.buildStatic([WORLD0]);
 // ============ main loop ============
 let lastT = performance.now(), heartT = 0, shadowT = 0, lobbyT = 0;
 function frame(now) {
@@ -6302,8 +6745,9 @@ function tick(rdt) {
     if (G.isHost) {
       G.t += dt; runLater();
       if (!G.addStopped && G.t >= G.nextAdd) { G.nextAdd += G.addEvery; if (aiTrackers() < G.maxTrk) addTracker(); }
-      if (G.schedule.length && G.t >= G.schedule[0].at * G.T && !G.mission && G.t < G.T - 25) { G.schedule.shift(); const ty = pickMission(); if (ty) startMission(ty); }
-      missionUpdate(dt); effectsUpdate(dt);
+      xPre(dt);
+      if (G.schedule.length && G.t >= G.schedule[0].at * G.T && !G.mission && !G.xPre && G.t < G.T - 25) { G.schedule.shift(); const ty = pickMission(); if (ty) startMission(ty); }
+      missionUpdate(dt); effectsUpdate(dt); xEff(dt);
       itemDirector(); itemPickups(); stepDecoys(dt); doorTick(dt); rkTick(dt); bdTick(dt);
       if (!G.final && G.T - G.t <= 60) goFinal();
       if (G.t >= G.T) { G.t = G.T; endGame('time'); }
