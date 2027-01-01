@@ -893,7 +893,7 @@ const bldAt = (x, z) => BLDG.find(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b
     for (let z = 31.8; z < 43; z += 1.6) for (const yy of [.5, 2, 3.5]) if (srnd() < .7) mesh(rbox(.8, .9, 1.2), std(pick([0xc89a5a, 0xa8784a, 0xd9b27a])), world, x, yy + .45, z, false); }
   for (const [x, z] of [[-41, 34], [-39, 36.5], [-42.5, 44], [-31.5, 47.5]]) wallSeg(x - .7, z - .7, x + .7, z + .7, 0, 1.4, crate);
   slab(1, -53, 46.3, -27, 52, std(0x77797c, { metalness: .4 }));
-  wallRun(true, 46.3, -53, -27, LH, 1.1, rail, [[-38.4, -36.2, 'f']], { t: .12 });
+  wallRun(true, 46.3, -53, -27, LH, 1.1, rail, [[-38.4, -36.2, 'f']], { t: .12, extra: { fence: true } });
   for (const x of [-50, -44, -32, -29]) wallSeg(x - .2, 46.1, x + .2, 46.5, 0, LH, std(0x555b62));
   addStair(-38.4, 40.2, -36.2, 46.3, 'z', 1, 0, LH, LH + 1.1, rail);
   for (let x = -49; x <= -31; x += 6) for (const z of [33, 41]) lightPanel(x, z, 9.3);
@@ -992,11 +992,11 @@ const BENCH = { x: 40, z: -40 };
 function lowFence(x, z, alongX, len, h = .9) { const w = alongX ? len : .12, d = alongX ? .12 : len, pm = std(0x6d7a72, { metalness: .4, roughness: .5 });
   for (const yy of [h - .06, h * .5]) mesh(rbox(w, .06, d), pm, world, x, yy, z);
   for (let k = -len / 2; k <= len / 2 + .01; k += 1.2) mesh(rbox(.08, h, .08), pm, world, x + (alongX ? k : 0), h / 2, z + (alongX ? 0 : k));
-  solid(x, z, w, d, h, { low: true }); }
+  solid(x, z, w, d, h, { low: true, fence: true }); }
 function highFence(x, z, alongX, len, h = 1.3) { const w = alongX ? len : .12, d = alongX ? .12 : len, pm = std(0x6d7a72, { metalness: .4, roughness: .5 }), top = std(0xff9a3a, { emissive: 0xff7a1a, emissiveIntensity: .4 });
   mesh(rbox(w, .08, d), top, world, x, h - .04, z); for (const yy of [h * .66, h * .33]) mesh(rbox(w, .06, d), pm, world, x, yy, z);
   for (let k = -len / 2; k <= len / 2 + .01; k += 1) mesh(rbox(.08, h, .08), pm, world, x + (alongX ? k : 0), h / 2, z + (alongX ? 0 : k));
-  solid(x, z, w, d, h, { low: true, high: true }); }
+  solid(x, z, w, d, h, { low: true, high: true, fence: true }); }
 function parkBench(x, z, alongX) { const w = alongX ? 1.8 : .55, d = alongX ? .55 : 1.8, wood = std(0x9a6a3c), leg = std(0x3a3f46, { metalness: .6 });
   mesh(rbox(w, .08, d), wood, world, x, .46, z); for (const s of [-1, 1]) mesh(rbox(alongX ? .08 : .5, .42, alongX ? .5 : .08), leg, world, x + (alongX ? s * .75 : 0), .21, z + (alongX ? 0 : s * .75));
   solid(x, z, w, d, .5, { low: true }); }
@@ -1284,8 +1284,8 @@ function belt(x0, z0, x1, z1, vx, vz, o = {}) {
   tx.repeat.set(1, Math.max(1, Math.round(L / 2))); tx.rotation = along ? Math.PI / 2 : 0; tx.center.set(.5, .5);
   const m = mesh(rbox(w, .08, d), new THREE.MeshStandardMaterial({ map: tx, roughness: .6, color: o.col || 0xffffff }), world, (x0 + x1) / 2, .05, (z0 + z1) / 2, false); m.receiveShadow = true;
   const B = { only: o.only, x0, x1, z0, z1, vx, vz, tx, sp: Math.hypot(vx, vz) * (along ? Math.sign(vx) : Math.sign(vz)) / 2, along, name: o.name || 'ベルトコンベア' }; STG.belts.push(B);
-  if (o.rails) { const rm = std(0xc8ccd2, { metalness: .6, roughness: .3 }); for (const s of [-1, 1]) { if (along) { const z = s < 0 ? z0 - .1 : z1 + .1; mesh(rbox(w, 1.0, .14), rm, world, (x0 + x1) / 2, .5, z); solid((x0 + x1) / 2, z, w, .14, 1.0, { low: true, noVault: true }); }
-      else { const x = s < 0 ? x0 - .1 : x1 + .1; mesh(rbox(.14, 1.0, d), rm, world, x, .5, (z0 + z1) / 2); solid(x, (z0 + z1) / 2, .14, d, 1.0, { low: true, noVault: true }); } }
+  if (o.rails) { const rm = std(0xc8ccd2, { metalness: .6, roughness: .3 }); for (const s of [-1, 1]) { if (along) { const z = s < 0 ? z0 - .1 : z1 + .1; mesh(rbox(w, 1.0, .14), rm, world, (x0 + x1) / 2, .5, z); solid((x0 + x1) / 2, z, w, .14, 1.0, { low: true, noVault: true, fence: true }); }
+      else { const x = s < 0 ? x0 - .1 : x1 + .1; mesh(rbox(.14, 1.0, d), rm, world, x, .5, (z0 + z1) / 2); solid(x, (z0 + z1) / 2, .14, d, 1.0, { low: true, noVault: true, fence: true }); } }
     if (o.canopy) { const gm = new THREE.MeshStandardMaterial({ color: 0xcfe6f5, transparent: true, opacity: .25, roughness: .1, metalness: .2, depthWrite: false }); mesh(rbox(w + 1.4, .1, d + 1.4), gm, world, (x0 + x1) / 2, 4.6, (z0 + z1) / 2, false); } }
   return B; }
 const beltAt = e => { if (!STG.belts || !STG.belts.length || (e.y || 0) > .3 || e.air) return null; for (const b of STG.belts) if (e.x > b.x0 && e.x < b.x1 && e.z > b.z0 && e.z < b.z1) return b; return null; };
@@ -1772,7 +1772,7 @@ function s5Airport() { // a glass roof over the whole terminal on columns, a par
   mesh(rbox(52.2, .7, 6.1), std(0x2a6cc9), P, 0, 5.2, 0, false).rotation.y = Math.PI / 2; }
 function s5Village() { // stone walls round the paddies (only jumpers get over), a long stone stair up to the hill shrine
   const st = std(0x8f8a80, { roughness: .95 });
-  const wall = (x, z, alongX, len) => { mesh(rbox(alongX ? len : .6, 1.3, alongX ? .6 : len), st, world, x, .65, z); solid(x, z, alongX ? len : .6, alongX ? .6 : len, 1.3, { low: true, high: true }); };
+  const wall = (x, z, alongX, len) => { mesh(rbox(alongX ? len : .6, 1.3, alongX ? .6 : len), st, world, x, .65, z); solid(x, z, alongX ? len : .6, alongX ? .6 : len, 1.3, { low: true, high: true, fence: true }); };
   wall(-8, -55.2, true, 8); wall(14.2, -34, false, 6);
   for (const x of [-57, -25, 27, 59]) wall(x, 58.6, true, 8);
   const S = new THREE.Group(); S.position.set(-40, 0, -76); world.add(S); for (let k = 0; k < 18; k++) mesh(rbox(6, .4, 1.2), st, S, 0, k * .4 + .2, -k * 1.1, false);
@@ -1936,8 +1936,8 @@ function hbBuild() {
   for (const [a, b] of [[-150, 29.8], [32.6, 150]]) hbx(a, 112, b, 139, .85, null, { x: { noVault: true, sea: true } }); hbx(29.8, 119.2, 32.6, 139, .85, null, { x: { noVault: true, sea: true } });
   // the 3 m retaining wall, its railing, and the kerbs of the three slopes
   const rw = hbM('stone', 12, 1, { color: 0xc8beac }), rl = std(0x6d7a72, { metalness: .4, roughness: .5 }), spans = [[-150, -102], [-98, -6], [6, 98], [102, 150]];
-  for (const [a, b] of spans) { hbx(a, -69.98, b, -69.5, 3, null, { x: { ret: true, noVault: true } }); hbx(a + .07, -69.98, b - .07, -69.5, 3, rw, { s: false }); /* clear of the slopes' width, which is drawn raised */ hbx(a, -70.95, b, -70.87, .06, rl, { y0: 1, s: false }); for (let x = a + .2; x < b; x += 2) hbx(x - .04, -70.95, x + .04, -70.87, 1, rl, { s: false }); solid((a + b) / 2, -70.49, b - a, 1.02, 1.3, { noVault: true, low: true }); }
-  for (const [x, w] of [[0, 6], [-100, 2], [100, 2]]) for (const s of [-1, 1]) { const g = new THREE.BufferGeometry(), a = x + s * (w + .06), b = a + s * .34; g.setAttribute('position', new THREE.Float32BufferAttribute([a, 0, -69.9, a, 0, -56, a, 4, -69.9, a, 1, -56, b, 0, -69.9, b, 0, -56, b, 4, -69.9, b, 1, -56], 3)); g.setIndex(s > 0 ? [0, 2, 1, 1, 2, 3, 4, 5, 6, 5, 7, 6, 2, 6, 3, 3, 6, 7, 1, 3, 5, 3, 7, 5] : [0, 1, 2, 1, 3, 2, 4, 6, 5, 5, 6, 7, 2, 3, 6, 3, 7, 6, 1, 5, 3, 3, 5, 7]); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(16).fill(0), 2)); const u = g.toNonIndexed(); u.computeVertexNormals(); mesh(u, std(0xbdb4a2, { side: THREE.DoubleSide }), world); solid((a + b) / 2, -62.95, .34, 13.9, 1.3, { noVault: true }); }
+  for (const [a, b] of spans) { hbx(a, -69.98, b, -69.5, 3, null, { x: { ret: true, noVault: true } }); hbx(a + .07, -69.98, b - .07, -69.5, 3, rw, { s: false }); /* clear of the slopes' width, which is drawn raised */ hbx(a, -70.95, b, -70.87, .06, rl, { y0: 1, s: false }); for (let x = a + .2; x < b; x += 2) hbx(x - .04, -70.95, x + .04, -70.87, 1, rl, { s: false }); solid((a + b) / 2, -70.49, b - a, 1.02, 1.3, { noVault: true, low: true, fence: true, over: .48 }); }
+  for (const [x, w] of [[0, 6], [-100, 2], [100, 2]]) for (const s of [-1, 1]) { const g = new THREE.BufferGeometry(), a = x + s * (w + .06), b = a + s * .34; g.setAttribute('position', new THREE.Float32BufferAttribute([a, 0, -69.9, a, 0, -56, a, 4, -69.9, a, 1, -56, b, 0, -69.9, b, 0, -56, b, 4, -69.9, b, 1, -56], 3)); g.setIndex(s > 0 ? [0, 2, 1, 1, 2, 3, 4, 5, 6, 5, 7, 6, 2, 6, 3, 3, 6, 7, 1, 3, 5, 3, 7, 5] : [0, 1, 2, 1, 3, 2, 4, 6, 5, 5, 6, 7, 2, 3, 6, 3, 7, 6, 1, 5, 3, 3, 5, 7]); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(16).fill(0), 2)); const u = g.toNonIndexed(); u.computeVertexNormals(); mesh(u, std(0xbdb4a2, { side: THREE.DoubleSide }), world); solid((a + b) / 2, -62.95, .34, 13.9, 1.3, { noVault: true, fence: true }); }
 
   // ==== 倉庫A (first in BLDG), オフィスビル, 商店街アーケード: names come from the stage data ====
   hbWarehouse(true); hbOffice(); { const B = hbB('商店街アーケード', -61, -113, 61, -103, { street: true, ceil: () => 8 }); B.small = false; B.entr = [[-62.5, -108], [62.5, -108]]; }
@@ -1982,8 +1982,8 @@ function hbWarehouse(isA) { const x0 = isA ? -140 : -100, x1 = x0 + 30, z0 = 62,
   if (isA) { const bl = std(0x2563a8, { metalness: .3 });
     for (const dx of [4, 9.5, 15, 20.5]) for (const [a, b] of [[6, 18], [21, 38]]) { const x = x0 + dx; solid(x, z0 + (a + b) / 2, 1.2, b - a, 3, { noVault: true }); for (const y of [.12, 1.1, 2.05, 2.95]) hbx(x - .6, z0 + a, x + .6, z0 + b, .08, bl, { y0: y, s: false }); for (let z = a; z <= b + .01; z += (b - a) / Math.round((b - a) / 3)) hbx(x - .6, z0 + z - .05, x + .6, z0 + z + .05, 3, bl, { s: false }); for (let z = a + .7; z < b - .3; z += 1.15) for (const y of [.2, 1.18, 2.13]) if (srnd() < .86) hbx(x - .5, z0 + z - .48, x + .5, z0 + z + .48, .55 + srnd() * .25, std(spick([0xc89a5a, 0xa8784a, 0xd9b27a, 0xe6dcc4])), { y0: y, s: false }); }
     hbFloor(x0 + .3, z0 + 18.4, x0 + 23, z0 + 20.6, std(0xe8d489), .03); for (const z of [18.9, 20.1]) hbx(x0 + .2, z0 + z - .12, x0 + 23, z0 + z + .12, .3, rail, { y0: 7, s: false }); { const l = hbx(x0 + 11.4, z0 + 18.7, x0 + 13.4, z0 + 20.3, 1.3, wood, { y0: 4.4, s: false }); l.userData.live = true; hbx(x0 + 12.35, z0 + 19.45, x0 + 12.45, z0 + 19.55, 1.4, std(0x222222), { y0: 5.7, s: false }); }
-    slab(1, x0 + 23.5, z0 + 8, x1, z0 + 37.5, mt); hbx(x0 + 23.44, z0 + 8, x0 + 23.56, z0 + 37.5, .06, rail, { y0: LH + 1.04, s: false }); hbx(x0 + 23.44, z0 + 8, x0 + 23.56, z0 + 37.5, .06, rail, { y0: LH + .55, s: false }); for (let z = 8; z <= 37.5; z += 1.8) hbx(x0 + 23.46, z0 + z - .04, x0 + 23.54, z0 + z + .04, 1.1, rail, { y0: LH, s: false }); solid(x0 + 23.5, z0 + 22.75, .16, 29.5, 1.3, { y0: LH, noVault: true });
-    for (const z of [8, 37.5]) wallRun(true, z0 + z, x0 + 23.5, x1, LH, 1.1, rail, [[x0 + 24.4, x0 + 28.6, 'f']], { t: .1 }); for (const z of [9, 16, 23, 30, 36.5]) hbx(x0 + 23.5, z0 + z - .15, x0 + 23.8, z0 + z + .15, LH, std(0x555b62));
+    slab(1, x0 + 23.5, z0 + 8, x1, z0 + 37.5, mt); hbx(x0 + 23.44, z0 + 8, x0 + 23.56, z0 + 37.5, .06, rail, { y0: LH + 1.04, s: false }); hbx(x0 + 23.44, z0 + 8, x0 + 23.56, z0 + 37.5, .06, rail, { y0: LH + .55, s: false }); for (let z = 8; z <= 37.5; z += 1.8) hbx(x0 + 23.46, z0 + z - .04, x0 + 23.54, z0 + z + .04, 1.1, rail, { y0: LH, s: false }); solid(x0 + 23.5, z0 + 22.75, .16, 29.5, 1.3, { y0: LH, noVault: true, fence: true });
+    for (const z of [8, 37.5]) wallRun(true, z0 + z, x0 + 23.5, x1, LH, 1.1, rail, [[x0 + 24.4, x0 + 28.6, 'f']], { t: .1, extra: { fence: true } }); for (const z of [9, 16, 23, 30, 36.5]) hbx(x0 + 23.5, z0 + z - .15, x0 + 23.8, z0 + z + .15, LH, std(0x555b62));
     addStair(x0 + 24.4, z0 + 3.8, x0 + 28.6, z0 + 8, 'z', 1, 0, LH, LH + 1.1, rail); addStair(x0 + 24.4, z0 + 37.5, x0 + 28.6, z0 + 41.9, 'z', -1, 0, LH, LH + 1.1, rail);
     const dum = (x, z, y = 0) => hbx(x - .45, z - .45, x + .45, z + .45, .8, wood, { y0: y, s: false });
     for (const [dx, z] of [[17.8, 12], [6.8, 30], [17.8, 34]]) { const x = x0 + dx; solid(x - .9, z0 + z, .9, .9, .8, { low: true, noVault: true }); indoorHide(x - .9, z0 + z, 0, x + .5, z0 + z, '棚の間', dum(x - .9, z0 + z)); }
@@ -3427,7 +3427,7 @@ function hbStation() { const K = hbKit(), R = K.room(), x0 = -20, x1 = 20, z0 = 
   wallRun(false, -6, -144.6, z1, 0, LH, null, [[-142.2, -139.4, 'o'], [-137.85, -135.05, 'o']]); wallRun(false, -6, z0, z1, LH, H - LH, null, [[-147, -144.8, 'f']]);
   for (const x of [-7.99, -3.32, 3.32, 7.99]) solid(cx + x, z1 + .35, .7, .5, 5, { bld: true }); for (const x of [-12.65, 12.65]) solid(cx + x, z1 - .2, 1.3, 1.3, 7, { bld: true });
   // lookout
-  slab(1, x0, z0, -6, z1, null); for (const [a, b, c, d] of [[x0, z0, -6, z0 + .25], [x0, z1 - .25, -6, z1], [x0, z0, x0 + .25, z1]]) solid((a + c) / 2, (b + d) / 2, c - a, d - b, 1.3, { y0: LH, noVault: true });
+  slab(1, x0, z0, -6, z1, null); for (const [a, b, c, d] of [[x0, z0, -6, z0 + .25], [x0, z1 - .25, -6, z1], [x0, z0, x0 + .25, z1]]) solid((a + c) / 2, (b + d) / 2, c - a, d - b, 1.3, { y0: LH, noVault: true, fence: true });
   { const w = world; world = new THREE.Group(); addStair(-6, -147, -.4, -144.8, 'x', -1, 0, LH, LH + 1.1, null); world = w; }
   // drawing
   const st = hbSetGroup(K.station(), cx, FL - .3 * S[1], cz, Math.PI, S); st.getObjectByName('DoorL').rotation.y = -1.75; st.getObjectByName('DoorR').rotation.y = 1.75; HB.clocks = []; st.traverse(o => { if (o.name === 'HourHand' || o.name === 'MinuteHand') HB.clocks.push(o); }); HB.vane = st.getObjectByName('WindVane');
@@ -3562,7 +3562,7 @@ function mlBuild() {
   solid(10.3, -10.5, .2, 3.6, 3 * FH, { noVault: true }); solid(13.7, -10.5, .2, 3.6, 3 * FH, { noVault: true }); solid(12, -8.8, 3.6, .2, 3 * FH, { noVault: true });
   for (const s of [-1, 1]) solid(s * 13.2, 45.6, 21.6, .4, 3 * FH, { noVault: true }); solid(0, 45.6, 4.8, .4, 2 * FH, { y0: FH, noVault: true }); solid(0, 46.5, 4.8, .3, .5, { y0: FH - .5, noVault: true });
   // ---- glass railings of the voids (1.1 m: sight passes, nobody climbs them) ----
-  const rail = (alongX, c, a, b, L) => { if (b - a < .05) return; const y0 = L * FH; if (alongX) solid((a + b) / 2, c, b - a, .12, 1.1, { y0, noVault: true }); else solid(c, (a + b) / 2, .12, b - a, 1.1, { y0, noVault: true }); };
+  const rail = (alongX, c, a, b, L) => { if (b - a < .05) return; const y0 = L * FH; if (alongX) solid((a + b) / 2, c, b - a, .12, 1.1, { y0, noVault: true, fence: true }); else solid(c, (a + b) / 2, .12, b - a, 1.1, { y0, noVault: true, fence: true }); };
   for (const L of [1, 2]) { const edges = []; for (const [a, b, c, d] of ML_VOIDS) edges.push([a, b, c, b], [a, d, c, d], [a, b, a, d], [c, b, c, d]);
     for (const [ax, az, bx, bz] of edges) { const alongX = az === bz, cuts = []; for (const o of ML_VOIDS) { if (alongX && o[1] < az && az < o[3]) cuts.push([o[0], o[2]]); if (!alongX && o[0] < ax && ax < o[2]) cuts.push([o[1], o[3]]); }
       if (alongX) for (const b of ML_BR[L]) if (b[1] <= az && az <= b[3]) cuts.push([b[0], b[2]]); if (alongX && az === -12) cuts.push([10.2, 13.8]); // the lift opens to the north
@@ -3789,7 +3789,7 @@ const RTYPES = [
   { k: 'bal', n: 'バランス', col: 0x4aa8ff, run: 4.5, spr: 6.5, st: 400, rg: 1, jh: .6, jc: 30, vm: 1.1, quiet: 1, cr: 1.2, bars: [3, 3, 3, 3], good: 'どの場面でも困らない', bad: '特になし' },
   { k: 'spr', n: 'スプリンター', col: 0xff7a1a, run: 4.8, spr: 7.2, st: 240, rg: 1, jh: .6, jc: 30, vm: 1.1, quiet: 1, cr: 1.2, bars: [5, 5, 1, 3], good: '足が速く、短い距離なら一気に離せる', bad: 'スタミナが少なく、すぐ息切れする' },
   { k: 'mar', n: 'マラソンランナー', col: 0x34c46a, run: 4.3, spr: 6.2, st: 640, rg: 1.25, jh: .6, jc: 30, vm: 1.1, quiet: 1, cr: 1.2, bars: [2, 2, 5, 3], good: 'スタミナが多く、長く走り続けられる', bad: '足が遅く、近くで見つかると振り切れない' },
-  { k: 'jmp', n: 'ジャンパー', col: 0xffd23f, run: 4.5, spr: 6.3, st: 320, rg: 1, jh: .9, jc: 20, vm: 1.4, quiet: 1, cr: 1.2, bars: [3, 2, 2, 5], good: '高い柵（1.4mまで）を越える近道が使える', bad: '全力疾走がやや遅く、スタミナもやや少ない' },
+  { k: 'jmp', n: 'ジャンパー', col: 0xffd23f, run: 4.5, spr: 6.3, st: 320, rg: 1, jh: .9, jc: 20, vm: 1.4, quiet: 1, cr: 1.2, bars: [3, 2, 2, 5], good: 'どの柵も越えて近道できる', bad: '全力疾走がやや遅く、スタミナもやや少ない' },
   { k: 'snk', n: '忍び足', col: 0xc07cff, run: 4.3, spr: 6.0, st: 400, rg: 1, jh: .6, jc: 30, vm: 1.1, quiet: .5, cr: 1.6, bars: [2, 1, 3, 3], good: '足音が半分。しゃがみ移動が速い（1.6m/秒）', bad: '全力疾走が一番遅い' },
 ];
 // ---- Hunter types (5.7). bars: chase speed, dash, vision, scan. The lapel badge shape tells them apart.
@@ -4468,7 +4468,7 @@ function camParams(role, e, crouch, fast) {
   const lookH = (role === 'r' ? 1.3 : 1.5) - (crouch ? .4 : 0), hh = h - (crouch ? .6 : 0);
   const ahead = down ? Math.max(1, (hh - lookH) / Math.tan(down * D) - d) : role === 'r' ? 8 : 10;
   if (CAM.shown !== i && G.phase !== 'opening') { CAM.shown = i; camToast(CAMP[i].n + (i !== CAM[role] ? '（屋内）' : '')); }
-  return { x: e.x, z: e.z, y: e.y || 0, dist: d, h: hh, fov: f + (fast ? (role === 'r' ? 8 : 10) : 0), side, ahead, lookH };
+  return { x: e.x, z: e.z, y: (e.y || 0) + (e.vault || e.air ? e.fallY || 0 : 0), dist: d, h: hh, fov: f + (fast ? (role === 'r' ? 8 : 10) : 0), side, ahead, lookH };
 }
 function camToast(t) { const el = $('camName'); el.textContent = '視点: ' + t; el.style.opacity = 1; clearTimeout(camToast.h); camToast.h = setTimeout(() => el.style.opacity = 0, 1000); }
 function cycleCam(dir) { AU.camSwitch(); const role = G.ptrk && !G.player ? 't' : 'r', fav = CAM[role === 't' ? 'favT' : 'favR'], list = fav.length >= 2 ? [...fav].sort((a, b) => a - b) : CAMP.map((_, i) => i); const i = list.indexOf(CAM[role]); CAM[role] = list[((i < 0 ? 0 : i + dir) + list.length) % list.length]; saveCam(); CAM.shown = -1; }
@@ -5522,15 +5522,16 @@ const JUMP_V = 5.46, GRAV = 24.8; // 0.6 m high, ~0.44 s in the air: about 1.6 m
 function vaultTarget(e, dx, dz, reach = 1.3) {
   const l = Math.hypot(dx, dz); if (l < 1e-3) return null; dx /= l; dz /= l; const y = e.y || 0, L0 = lvOf(y);
   let best = null;
-  const vmax = e.vmax || 1.1;
-  for (const b of boxes) { if (b.off || b.door || b.noVault || Math.abs(b.y0 - y) > .1) continue; const top = b.y0 + b.h - y; if (top < .5 || top > vmax + .001) continue;
-    if (L0 > 0 && Math.max(b.x1 - b.x0, b.z1 - b.z0) > 2.5) continue; // upstairs: only furniture, never railings or parapets
+  const vmax = e.vmax || 1.1, jmp = !!(e.rt && e.rt.k === 'jmp');
+  for (const b of boxes) { if (b.off || b.door || (b.noVault && !(jmp && b.fence)) || Math.abs(b.y0 - y) > .1) continue; const top = b.y0 + b.h - y; if (top < .5 || top > vmax + .001) continue;
+    if (L0 > 0 && Math.max(b.x1 - b.x0, b.z1 - b.z0) > 2.5 && !(jmp && b.fence)) continue; // upstairs: only furniture, never railings or parapets
     let t0 = -1e9, t1 = 1e9, miss = false;
     for (const [o, d, lo, hi] of [[e.x, dx, b.x0, b.x1], [e.z, dz, b.z0, b.z1]]) { if (Math.abs(d) < 1e-6) { if (o < lo || o > hi) miss = true; } else { let a = (lo - o) / d, c = (hi - o) / d; if (a > c) [a, c] = [c, a]; t0 = Math.max(t0, a); t1 = Math.min(t1, c); } }
-    if (miss || t0 > t1 || t0 < -.05 || t0 > reach || t1 - t0 > 1.6) continue;
+    if (miss || t0 > t1 || t0 < -.05 || t0 > reach || t1 - t0 > (jmp && b.fence ? 3 : 1.6)) continue;
     if (!best || t0 < best.t0) best = { b, t0, t1, top };
   }
   if (!best) return null;
+  if (jmp && best.b.fence) { const v = fenceTarget(e, dx, dz, best); if (v || best.b.noVault || L0 > 0) return v; }
   const land = best.t1 + .6, lx = e.x + dx * land, lz = e.z + dz * land;
   if (Math.abs(lx) > (HB.on ? 149 : 74) && !(ML.on && lx > -129 && lx < 131) || (HB.on ? lz > 111 || lz < -149 : ML.on ? Math.abs(lz) > 79 : Math.abs(lz) > 74) || bldAt(lx, lz) !== bldAt(e.x, e.z)) return null;
   for (const b of boxes) { if (b.off || b.y0 >= y + 1.7 || b.y0 + b.h <= y + .3) continue; if (lx > b.x0 - .32 && lx < b.x1 + .32 && lz > b.z0 - .32 && lz < b.z1 + .32) return null; }
@@ -5538,22 +5539,36 @@ function vaultTarget(e, dx, dz, reach = 1.3) {
   if (L0 > 0 && !SLABS[L0].some(s => lx > s.x0 + .3 && lx < s.x1 - .3 && lz > s.z0 + .3 && lz < s.z1 - .3)) return null;
   return { sx: e.x, sz: e.z, ex: lx, ez: lz, top: best.top };
 }
+// ジャンパー（ランナー）専用: fence の印が付いた柵・手すりを越える。向こう側が低ければ、そのまま下へ飛び降りる
+function fenceTarget(e, dx, dz, f) {
+  const y = e.y || 0, L0 = lvOf(y), n = Math.max(.35, Math.abs(f.b.x1 - f.b.x0 < f.b.z1 - f.b.z0 ? dx : dz)), land = f.t1 + (.6 + (f.b.over || 0)) / n, lx = e.x + dx * land, lz = e.z + dz * land;
+  if (Math.abs(lx) > (HB.on ? 149 : 74) && !(ML.on && lx > -129 && lx < 131) || (HB.on ? lz > 111 || lz < -149 : ML.on ? Math.abs(lz) > 79 : Math.abs(lz) > 74)) return null;
+  if (STAIRS.some(s => lx > s.x0 - .5 && lx < s.x1 + .5 && lz > s.z0 - .5 && lz < s.z1 + .5)) return null;
+  let L = L0; for (; L > 0; L--) { if (SLABS[L].some(s => lx > s.x0 + .3 && lx < s.x1 - .3 && lz > s.z0 + .3 && lz < s.z1 - .3)) break; if (SLABS[L].some(s => lx > s.x0 - .3 && lx < s.x1 + .3 && lz > s.z0 - .3 && lz < s.z1 + .3)) return null; }
+  const ly = L === L0 ? y : L * LH, h0 = y + hbY(e.x, e.z), dh = h0 - ly - hbY(lx, lz), drop = dh > .5 ? dh : 0; // drop: 飛び降りる高さ
+  if (dh < -.4 || (!drop && bldAt(lx, lz) !== bldAt(e.x, e.z))) return null;
+  for (const b of boxes) { if (b.off || b === f.b || (f.b.over && b.ret) || b.y0 >= y + 1.7 || b.y0 + b.h <= ly + .3) continue; if (lx > b.x0 - .32 && lx < b.x1 + .32 && lz > b.z0 - .32 && lz < b.z1 + .32) return null; }
+  if (segHit(e.x + dx * (f.t1 + .02), e.z + dz * (f.t1 + .02), lx, lz, q => !q.off && q !== f.b && !(f.b.over && q.ret) && q.y0 < y + 1.7 && q.y0 + q.h > y + .3) < .999) return null;
+  return { sx: e.x, sz: e.z, ex: lx, ez: lz, top: f.top, ly, h0, drop };
+}
 function canJump(e) { return !e.air && !e.vault && (e.landCD || 0) <= 0 && !e.stair; }
 // starts a vault when an obstacle is ahead, otherwise a plain jump (straight up when standing)
 function doJump(e, dx, dz, trk) {
   const v = dx || dz ? vaultTarget(e, dx, dz) : null; if (v && e.perch) e.perch = null;
-  if (v) { e.vault = { ...v, t: 0, dur: trk ? .8 : .6 }; if (!trk) e.lastVault = { ...v, t: G.t }; }
+  if (v) { e.vault = { ...v, t: 0, dur: trk ? .8 : .6 }; if (!trk && !v.drop) e.lastVault = { ...v, t: G.t }; }
   else { e.air = true; e.vy = e.jv || JUMP_V; e.jy = 0; }
   if (e.isPlayer || e === G.ptrk) AU.jump(); return true;
 }
 // vertical motion; returns true while vaulting (the caller skips ground movement)
 function airTick(e, dt) {
   e.landCD = Math.max(0, (e.landCD || 0) - dt); e.landT = Math.max(0, (e.landT || 0) - dt);
-  if (e.vault) { const v = e.vault; v.t += dt; const u = Math.min(1, v.t / v.dur), k = u * u * (3 - 2 * u);
+  if (e.vault) { const v = e.vault; v.t += dt; const u = Math.min(1, v.t / v.dur), k = u * u * (3 - 2 * u), g0 = v.drop ? hbY(e.x, e.z) : 0;
     e.x = lerp(v.sx, v.ex, k); e.z = lerp(v.sz, v.ez, k); e.jy = Math.sin(u * Math.PI) * (v.top + .1); e.yaw = Math.atan2(v.ex - v.sx, v.ez - v.sz);
     e.vx = (v.ex - v.sx) / v.dur; e.vz = (v.ez - v.sz) / v.dur; e.speed = Math.hypot(e.vx, e.vz);
+    if (v.drop) { const g = hbY(e.x, e.z); e.fallY = v.h0 - (e.y || 0) - g; e.jy += e.fallY; if (e.isPlayer) { camPos.y += g0 - g; camLook.y += g0 - g; } // 越えるあいだは元の高さを保つ
+      if (u >= 1) { e.vault = null; e.y = v.ly; e.jy = e.fallY = e.fallTop = v.drop; e.air = true; e.vy = 0; if (e.ai) e.ai.path = null; return true; } }
     if (u >= 1) { e.vault = null; landed(e); } return true; }
-  if (e.air) { e.vy -= GRAV * dt; e.jy += e.vy * dt; e.peakJy = Math.max(e.peakJy || 0, e.jy, e.fallTop || 0);
+  if (e.air) { e.vy -= GRAV * dt; e.jy += e.vy * dt; if (e.fallY) e.fallY = Math.max(0, e.jy); e.peakJy = Math.max(e.peakJy || 0, e.jy, e.fallTop || 0);
     if (e.vy < 0) { const b = perchLand(e); if (b) { e.y = b.y0 + b.h; e.perch = b; e.air = false; e.fallTop = 0; e.peakJy = 0; landed(e); return false; } }
     if (e.jy <= 0) { e.air = false; landed(e); } }
   if (e.stagT > 0) e.stagT -= dt;
@@ -5566,6 +5581,7 @@ function landed(e) { const fall = Math.max(e.peakJy || 0, e.fallTop || 0); e.pea
 // ============ runner update ============
 function stepRunner(r, dt, inp) {
   if (r.stagT > 0) inp = { x: 0, z: 0, mag: 0 };
+  if (r.state !== 'alive' && (r.fallY || (r.vault && r.vault.drop))) { r.vault = null; r.air = false; r.jy = r.fallY = r.fallTop = r.peakJy = 0; } // 飛び降りの途中で捕まった
   if (r.state === 'benched' || r.state === 'gone') return;
   if (r.state === 'caught') { r.caughtT -= dt; if (r.caughtT <= 0 && (!r.isPlayer || G.net)) { r.state = 'benched'; const k = G.runners.filter(q => q.state === 'benched').length; r.x = BENCH.x - 2.2 + (k % 4) * 1.4; r.z = BENCH.z - 1.5 + Math.floor(k / 4) * 2; r.yaw = 0; } return; }
   if (r.state === 'cashing') { r.cashT -= dt; r.model.scale.y = Math.max(.01, r.cashT / 1.5); if (r.cashT <= 0) { r.state = 'cashed'; r.model.visible = false; } return; }
