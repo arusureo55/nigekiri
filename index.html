@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ニゲキリ 試作版</title>
+<meta name="claude:search" content="ブラウザで遊べる3Dの追跡鬼ごっこゲーム「ニゲキリ」の試作版。ランナーになってハンターから逃げて賞金を増やすか、ハンターになって追いかける。1人でも、部屋コードでつないだ複数人でも遊べる。港町や夜の商店街など9つのステージ、ミッション、アイテム、端末ごとの画質調整がある。逃走ゲーム、鬼ごっこ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +27,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0c121c;color:var(--in
 #qclog{position:absolute;left:var(--sl);top:calc(var(--st) + 118px);font-size:max(12px,calc(13px * var(--hs)));pointer-events:none;max-width:40vw}
 #qclog div{background:rgba(10,40,60,.55);border-left:3px solid #33d6ff;border-radius:6px;padding:2px 8px;margin-bottom:4px}#qclog div.mine{border-color:#ffd23f}
 #qc{position:absolute;right:var(--sr);bottom:calc(var(--sb) + 28vmin);display:none;grid-template-columns:1fr 1fr;gap:8px;pointer-events:auto;z-index:6;width:min(360px,70vw)}
+#gqBtn{position:absolute;left:calc(50% + 74px);top:calc(var(--st) - 4px);width:40px;height:40px;min-height:0;padding:0;border-radius:20px;font-size:20px;line-height:1;background:rgba(12,18,28,.45);color:#fff;opacity:.75;pointer-events:auto;z-index:6}
+#gqp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:92vh;overflow:auto;padding:12px 16px;border-radius:14px;background:rgba(10,14,22,.92);pointer-events:auto;touch-action:pan-y;z-index:9;font-size:14px}#gqp>div{margin:6px 0}#gqp .seg{margin-left:0}#gqp>div:nth-of-type(n+3) .seg{margin-left:8px}
+#fps{position:fixed;left:6px;bottom:2px;z-index:40;font-size:11px;line-height:1.3;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none;font-variant-numeric:tabular-nums}
 #qc button{min-height:44px;font-size:14px;background:rgba(255,255,255,.9)}#qc button.ghost{grid-column:1/-1;background:rgba(0,0,0,.5);margin:0}
 .sarw{position:absolute;width:34px;height:34px;display:none;pointer-events:none;filter:drop-shadow(0 0 4px rgba(0,0,0,.6))}.sarw svg{width:100%;height:100%;fill:#ffd23f}.sarw.hot svg{fill:#ff4a4a}
 body.noflash #timer.final{animation:none}body.noflash #danger{transition:opacity 1.2s}body.noflash .slot.flash{animation:none}
@@ -264,6 +268,7 @@ body.editing #tUse{display:none!important}
 <body>
 <canvas id="c"></canvas>
 <div id="dark"></div>
+<div id="fps"></div>
 <div class="hud" id="hud" style="display:none">
   <div id="danger"></div>
   <div id="vision"></div>
@@ -275,6 +280,10 @@ body.editing #tUse{display:none!important}
   <div id="qclog"></div>
   <div id="master"></div>
   <div id="qc"></div>
+  <button id="gqBtn" title="画質（O）" aria-label="画質の設定">⚙</button>
+  <div id="gqp" style="display:none"><b>この端末の画質</b><div class="help" style="margin:2px 0 8px">ほかの人の画面や、見える距離・当たり判定は変わりません。試合は止まりません。</div>
+    <div><span class="seg" data-k="gq"><button data-v="auto">自動</button><button data-v="ultra">超軽量</button><button data-v="low">低</button><button data-v="mid">標準</button><button data-v="high">高</button><button data-v="max">最高</button></span><span class="qNow" style="opacity:.7;font-size:12px"></span></div><div>動的解像度<span class="seg" data-k="gdyn"><button data-v="on">オン</button><button data-v="off">オフ</button></span></div>
+    <div>fpsと画質を画面の隅に表示<span class="seg" data-k="fps"><button data-v="off">オフ</button><button data-v="on">オン</button></span></div><button class="ghost" id="gqX" style="margin:4px 0 0;min-height:40px">閉じる（O）</button></div>
   <div class="hel fade" id="meter"><div class="bar"><div id="meterBar"></div><i id="meterTick"></i></div></div>
   <div class="hel tx fade" id="items"><div id="fxl"></div><div id="itoast"></div><div class="slots"><div class="slot" data-i="0"></div><div class="slot" data-i="1"></div></div><div class="ih"><span class="key">Q</span>使う <span class="key">Tab</span>切替</div></div>
   <canvas class="hel fade" id="map" width="340" height="340"></canvas>
@@ -342,9 +351,10 @@ body.editing #tUse{display:none!important}
       </div></details>
       <details class="snd"><summary>視点のお気に入りとカスタム</summary><div id="camOpts" style="text-align:left;font-size:13px"></div></details>
       <details class="snd"><summary>画質と見やすさ</summary><div class="opts">
-      <div>画質<span class="seg" data-k="gq"><button data-v="auto">自動</button><button data-v="low">省電力</button><button data-v="mid">標準</button><button data-v="high">高</button><button data-v="max">最高</button></span><span id="qNow" style="opacity:.7;font-size:12px"></span></div>
+      <div>画質<span class="seg" data-k="gq"><button data-v="auto">自動</button><button data-v="ultra">超軽量</button><button data-v="low">低</button><button data-v="mid">標準</button><button data-v="high">高</button><button data-v="max">最高</button></span><span class="qNow" style="opacity:.7;font-size:12px"></span></div>
       <div>周辺減光（画質「高」「最高」）<span class="seg" data-k="vig"><button data-v="on">オン</button><button data-v="off">オフ</button></span></div>
       <div>動的解像度<span class="seg" data-k="gdyn"><button data-v="on">オン</button><button data-v="off">オフ</button></span></div>
+      <div>fpsと画質を画面の隅に表示<span class="seg" data-k="fps"><button data-v="off">オフ</button><button data-v="on">オン</button></span></div>
       <div>点滅を減らす<span class="seg" data-k="noFlash"><button data-v="off">オフ</button><button data-v="on">オン</button></span></div>
       <div>心拍の演出を弱める<span class="seg" data-k="softHeart"><button data-v="off">オフ</button><button data-v="on">オン</button></span></div>
       <div>ハンターの足音を矢印で表示<span class="seg" data-k="stepArrows"><button data-v="off">オフ</button><button data-v="on">オン</button></span></div>
@@ -406,6 +416,7 @@ body.editing #tUse{display:none!important}
         <div>ミッション回数<span class="seg" data-k="misN"><button data-v="auto" class="on">おまかせ</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button></span></div>
       </div>
       <div class="opts" style="margin:4px 0"><button class="ghost" id="lbRules" style="margin:0;min-height:40px">ルールの詳細設定</button></div>
+      <div class="opts" style="margin:4px 0"><div>この端末の画質<span class="seg" data-k="gq"><button data-v="auto">自動</button><button data-v="ultra">超軽量</button><button data-v="low">低</button><button data-v="mid">標準</button><button data-v="high">高</button><button data-v="max">最高</button></span><span class="qNow" style="opacity:.7;font-size:12px"></span></div></div>
       <table id="lbList"></table>
       <div class="lbw" id="lbWait"></div>
       <div class="btns"><button class="trk" id="lbReady">準備完了</button><button class="run" id="lbGo">ゲーム開始</button></div>
@@ -479,7 +490,7 @@ const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) + (Math.abs((a.y || 0) - (b.y || 0)) > 1.8 ? 999 : 0); // other storeys count as far away
 const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
 if (isTouch) document.body.classList.add('touch');
-const HUDS = { size: isTouch ? 's' : 'm', op: 1, lefty: false, onehand: false, orient: 'auto', flick: false, pos: {}, q: 'auto', dyn: true, noFlash: false, softHeart: false, stepArrows: false, vig: true };
+const HUDS = { size: isTouch ? 's' : 'm', op: 1, lefty: false, onehand: false, orient: 'auto', flick: false, pos: {}, q: 'auto', dyn: true, noFlash: false, softHeart: false, stepArrows: false, vig: true, fps: false };
 try { Object.assign(HUDS, JSON.parse(localStorage.getItem('nigekiri-hud') || '{}')); } catch (_) {}
 const saveHUD = () => { try { localStorage.setItem('nigekiri-hud', JSON.stringify(HUDS)); } catch (_) {} };
 function applyHUD() { const r = document.documentElement.style; r.setProperty('--hs', { s: .85, m: 1, l: 1.2 }[HUDS.size] || 1); r.setProperty('--ho', HUDS.op); document.body.classList.toggle('lefty', !!HUDS.lefty); document.body.classList.toggle('onehand', !!HUDS.onehand);
@@ -540,9 +551,9 @@ function rimPatch(root) { root.traverse(o => { if (!o.isMesh) return; for (const
 function realApply(k) { REAL.k = k; REAL.on = k === 'high' || k === 'max';
   renderer.toneMapping = k === 'low' ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping; 
   GRADE.enabled = k !== 'low'; realStage(); }
-function realStage() { const g = GRADE_T[CUR_STAGE] || GRADE_T.harbor, u = GRADE.uniforms; REAL.expMul = REAL.k === 'low' ? 1 : g[6];
+function realStage() { const g = GRADE_T[CUR_STAGE] || GRADE_T.harbor, u = GRADE.uniforms; REAL.expMul = REAL.k === 'low' ? (CUR_STAGE === 'night' ? 1.7 : 1) : g[6]; // 「低」でも夜のハンターが地面に沈まない明るさ
   u.tint.value.set(g[0], g[1], g[2]); u.sat.value = g[3] * (REAL.k === 'low' ? 1 : 1.06); u.con.value = g[4]; u.vig.value = REAL.on && HUDS.vig !== false ? .32 : 0;
-  REAL.rim.value.setHex(g[5]).multiplyScalar(REAL.on ? (CUR_STAGE === 'night' ? .55 : .32) : REAL.k === 'mid' ? .18 : 0);
+  REAL.rim.value.setHex(g[5]).multiplyScalar(REAL.on ? (CUR_STAGE === 'night' ? .55 : .32) : REAL.k === 'mid' ? .18 : CUR_STAGE === 'night' ? .6 : .2);
   if (GROUND) { const wet = REAL.on && CUR_STAGE === 'night', gt = GROUND_T[CUR_STAGE] || GROUND_T.harbor; GROUND.material.roughness = wet ? .5 : gt[1]; GROUND.material.metalness = wet ? .12 : gt[2]; GROUND.material.color.setHex(gt[0]); } }
 function blobTex() { if (REAL.tex) return REAL.tex; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31);
   gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(.55, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); REAL.tex = new THREE.CanvasTexture(c); return REAL.tex; }
@@ -559,7 +570,7 @@ function realTick(dt) { const T = performance.now() / 1000;
 // 元のメッシュは残したまま描画だけを肩代わりする。動いた・消えた・材質が変わった物は、その場で元のメッシュの描画に戻る
 // レイヤー: 0 = 普通の物, 1 = 肩代わり中で描かない元メッシュ, 3 = 動かない物 (影を焼き付けて使い回す)
 function makePerf(T, R, scene, opt = {}) {
-  const NOOP = () => {}, HID = 2, STA = 8, P = { ver: 0, static: null, rigs: new Map(), lods: [], cam: null, stat: { batches: 0, items: 0, out: 0, shadowStatic: 0 } };
+  const NOOP = () => {}, HID = 2, STA = 8, P = { ver: 0, static: null, rigs: new Map(), lods: [], lodK: 1, thin: false, deco: Infinity, far: Infinity, cam: null, stat: { batches: 0, items: 0, out: 0, shadowStatic: 0 } };
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), thaw = o => { if (own(o, 'updateMatrixWorld')) { delete o.updateMatrixWorld; o.matrixWorldNeedsUpdate = true; } };
   // ---- material table: colour / roughness / metalness / emission of every joined material, one row of texels each, refreshed when a value changes ----
   const MW = 256, PER = 64; let mRows = 16, mData, mDirty = true, mTop = 0; const mFree = [], slots = new Map(), uMat = { value: null };
@@ -624,15 +635,15 @@ function makePerf(T, R, scene, opt = {}) {
       for (const c of x.children) if (!visit(c, n)) all = false; n.freeze = all; return all; };
     for (const r of roots) visit(r, null);
     for (const L of bins.values()) if (L.length < 2 && L[0].n.items && L[0].n.items.length < 2) L[0].n.items = null; // nothing to join it with
-    for (const [k, L0] of bins) { const L = L0.filter(e => e.n.items); if (!L.length) continue; const e0 = L[0]; for (const e of L) { const s = slotOf(e.m); S.slots.push(s); e.slot = s.i; if (!S.mats.has(e.m)) S.mats.set(e.m, { map: e.m.map, mv: e.m.map ? e.m.map.version : 0, ms: e.m.map ? [e.m.map.offset.x, e.m.map.offset.y, e.m.map.repeat.x, e.m.map.repeat.y] : null, side: e.m.side, ok: true }); }
-      const g = bake(L, !!e0.map || e0.sig.tex, e0.m.vertexColors); g.computeBoundingSphere(); g.boundingSphere.radius += opt.pad ? opt.pad() : 0; const b = { m: put(g, tabMat(e0.m, e0.sig, false, e0.map ? flatMap(e0.map) : null), e0.n.cast, e0.n.recv, STA), live: L.length, full: null }; for (const e of L) { e.b = b; e.on = true; } S.batches.push(b); }
+    for (const [k, L0] of bins) { const L = L0.filter(e => e.n.items); if (!L.length) continue; L.sort((a, b) => a.small - b.small); const e0 = L[0]; for (const e of L) { const s = slotOf(e.m); S.slots.push(s); e.slot = s.i; if (!S.mats.has(e.m)) S.mats.set(e.m, { map: e.m.map, mv: e.m.map ? e.m.map.version : 0, ms: e.m.map ? [e.m.map.offset.x, e.m.map.offset.y, e.m.map.repeat.x, e.m.map.repeat.y] : null, side: e.m.side, ok: true }); }
+      const g = bake(L, !!e0.map || e0.sig.tex, e0.m.vertexColors); g.computeBoundingSphere(); g.boundingSphere.radius += opt.pad ? opt.pad() : 0; const b = { m: put(g, tabMat(e0.m, e0.sig, false, e0.map ? flatMap(e0.map) : null), e0.n.cast, e0.n.recv, STA), live: L.length, full: null, main: L.reduce((a, e) => a + (e.small ? 0 : e.cnt), 0) }; for (const e of L) { e.b = b; e.on = true; } S.batches.push(b); }
     for (const n of S.nodes) { if (n.mesh) { n.on = true; n.o.layers.mask = n.items ? HID : STA; if (n.items && !n.o.isInstancedMesh) n.geo.dispose(); n.shown = n.vis; } if (n.freeze) n.o.updateMatrixWorld = NOOP; }
     P.static = S; P.ver++; P.stat.batches = S.batches.length; P.stat.items = S.nodes.filter(n => n.items).length; P.stat.single = S.nodes.filter(n => n.mesh && !n.items).length; }
   function plan(n, bins, tile, S) { const x = n.o, g = x.geometry, A = Array.isArray(x.material), ms = A ? x.material : [x.material]; if (x.isInstancedMesh || x.renderOrder || !x.frustumCulled || g.attributes.position && g.attributes.position.count > (opt.big || 6000) || x.customDepthMaterial || own(x, 'onBeforeRender') || !g.attributes.position || g.attributes.position.isInterleavedBufferAttribute || g.drawRange.start || g.drawRange.count !== Infinity) return;
     for (const m of ms) if (!m || !opaque(m) || !sigOf(m) || (m.vertexColors && (!g.attributes.color || g.attributes.color.itemSize !== 3))) return;
     if (!g.boundingSphere) g.computeBoundingSphere(); v3.copy(g.boundingSphere.center).applyMatrix4(x.matrixWorld); const sc = x.matrixWorld.getMaxScaleOnAxis(), big = g.boundingSphere.radius * sc > tile * .6, tk = big ? 'L' : Math.floor(v3.x / tile) + ',' + Math.floor(v3.z / tile); if (!isFinite(v3.x)) return;
     const tot = g.index ? g.index.count : g.attributes.position.count, parts = A ? g.groups.map(q => [q.start, Math.min(q.count, tot - q.start), ms[q.materialIndex]]) : [[0, tot, ms[0]]]; if (parts.some(p => !p[2])) return; n.items = [];
-    for (const [start, cnt, m] of parts) { if (cnt < 3) continue; const sig = sigOf(m), map = m.map, k = sig.k + '#' + (map ? (sig.tex ? map.uuid : flatMap(map).uuid) : '') + '#' + (n.cast ? 1 : 0) + (n.recv ? 1 : 0) + tk + (sig.tex && map ? 'T' : ''); if (sig.tex && map && !idT(map)) { n.items = null; return; } const e = { n, geo: g, mat: x.matrixWorld, start, cnt, m, map, sig }; n.items.push(e); (bins.get(k) || bins.set(k, []).get(k)).push(e); } }
+    for (const [start, cnt, m] of parts) { if (cnt < 3) continue; const sig = sigOf(m), map = m.map, k = sig.k + '#' + (map ? (sig.tex ? map.uuid : flatMap(map).uuid) : '') + '#' + (n.cast ? 1 : 0) + (n.recv ? 1 : 0) + tk + (sig.tex && map ? 'T' : ''); if (sig.tex && map && !idT(map)) { n.items = null; return; } const e = { n, geo: g, mat: x.matrixWorld, start, cnt, m, map, sig, small: g.boundingSphere.radius * sc < .3 && !!m.emissive && !(m.emissiveIntensity * (m.emissive.r + m.emissive.g + m.emissive.b) > 0) ? 1 : 0 }; n.items.push(e); (bins.get(k) || bins.set(k, []).get(k)).push(e); } }
   function show(e, on) { if (e.on === on) return; e.on = on; const b = e.b, I = b.m.geometry.index; if (!b.full) b.full = I.array.slice(); if (on) I.array.set(b.full.subarray(e.at, e.at + e.cnt), e.at); else I.array.fill(b.full[e.at], e.at, e.at + e.cnt); I.addUpdateRange(e.at, e.cnt); I.needsUpdate = true; b.live += on ? 1 : -1; b.m.visible = b.live > 0; }
   function checkStatic() { const S = P.static; if (!S) return;
     for (const [m, q] of S.mats) { const t = m.map; q.ok = true; if (!opaque(m) || t !== q.map || m.side !== q.side || (t && (t.version !== q.mv || t.offset.x !== q.ms[0] || t.offset.y !== q.ms[1] || t.repeat.x !== q.ms[2] || t.repeat.y !== q.ms[3]))) q.ok = false; }
@@ -672,7 +683,7 @@ function makePerf(T, R, scene, opt = {}) {
       let ok = true, bad = false; if (!opt.solid) for (const m of e.mats) if (!opaque(m)) { ok = false; break; } for (const s of e.src) { const o = s.o; if (o.parent !== s.par || o.material !== s.m || o.geometry !== s.geo || !same(o, s.s)) { bad = true; if (o.parent === s.par && !same(o, s.s)) o.userData.live = true; break; } if (!o.visible) { ok = false; } }
       if (bad) { rigFree(e); e.wait = 0; continue; } if (ok !== e.on) rigOn(e, ok); let vis = ok; for (let q = r; q && vis; q = q.parent) if (!q.visible) vis = false; for (const g of e.grp) { g.m.visible = vis; g.m.castShadow = g.s0.castShadow; } if (!vis) continue; any = true;
       for (let i = 0; i < e.joints.length; i++) { const a = e.joints[i].matrixWorld.elements, o = (e.row * JN + i) * 12; jData[o] = a[0]; jData[o + 1] = a[4]; jData[o + 2] = a[8]; jData[o + 3] = a[12]; jData[o + 4] = a[1]; jData[o + 5] = a[5]; jData[o + 6] = a[9]; jData[o + 7] = a[13]; jData[o + 8] = a[2]; jData[o + 9] = a[6]; jData[o + 10] = a[10]; jData[o + 11] = a[14]; }
-      const w = r.matrixWorld.elements, cw = cam.matrixWorld.elements, d = Math.hypot(w[12] - cw[12], w[13] + .95 - cw[13], w[14] - cw[14]), size = Math.max(0, d - 1) * px; let l = 0; for (let i = 1; i < LV.length; i++) if (LV[i] <= size * .35) l = i;
+      const w = r.matrixWorld.elements, cw = cam.matrixWorld.elements, d = Math.hypot(w[12] - cw[12], w[13] + .95 - cw[13], w[14] - cw[14]), size = Math.max(0, d - 1) * px; let l = 0; for (let i = 1; i < LV.length; i++) if (LV[i] <= size * .35 * P.lodK) l = i;
       for (const g of e.grp) { g.m.geometry = g.lod[l]; g.lvl = l; for (const q of g.lod) q.boundingSphere.center.set(w[12], w[13] + 1, w[14]); } }
     if (any) uJnt.value.needsUpdate = true; }
   // ---- 角の丸みなど、1画素より細かい形だけを省いた版を遠くの区画に使う ----
@@ -698,13 +709,31 @@ function makePerf(T, R, scene, opt = {}) {
   P.dispose = () => { if (SH.rt) SH.rt.dispose(); SH.rt = null; uMat.value.dispose(); uJnt.value.dispose(); for (const e of P.rigs.values()) rigFree(e); };
   // ---- once per rendered frame ----
   function update(cam) { if (P.pending) buildStatic(P.pending); checkStatic(); for (const s of slots.values()) slotSync(s); scene.updateMatrixWorld(); if (!cam.parent) cam.updateMatrixWorld(); cam.layers.mask = 1 | STA; const px = 2 * Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1) / R.domElement.height; rigTick(cam, px); if (mDirty) { mDirty = false; uMat.value.needsUpdate = true; }
-    const w = cam.matrixWorld.elements; for (const l of P.lods) { const b = l.hi.boundingSphere || (l.hi.computeBoundingSphere(), l.hi.boundingSphere), d = Math.hypot(b.center.x - w[12], b.center.y - w[13], b.center.z - w[14]) - b.radius; l.m.geometry = d * px > l.size ? l.low : l.hi; } }
-  scene.matrixWorldAutoUpdate = false; const r0 = R.render; R.render = function (s, c) { if (s === scene) update(c); r0.call(R, s, c); };
+    const w = cam.matrixWorld.elements; for (const l of P.lods) { const b = l.hi.boundingSphere || (l.hi.computeBoundingSphere(), l.hi.boundingSphere), d = Math.hypot(b.center.x - w[12], b.center.y - w[13], b.center.z - w[14]) - b.radius; l.m.geometry = d * px * P.lodK > l.size ? l.low : l.hi; } farTick(w, px); }
+  // ---- 遠くの建物の細かい面を省く (P.thin の時だけ): 近くの頂点を1つに寄せ、つぶれた三角形を外した番号表を作って、描く間だけ差し替える ----
+  const CELL = [.12, .35], thins = new WeakMap(), swapped = []; let thinT = 0;
+  function thinIndex(g, sc, main) { const ps = g.attributes.position, nr = g.attributes.normal, sl = g.attributes.pIdx, I = g.index, N = ps.count; if (!I || !nr || g.attributes.color || g.groups.length || g.morphAttributes.position || g.drawRange.start) return null; if (!g.boundingSphere) g.computeBoundingSphere();
+    let H = 1; while (H < N * 2) H *= 2; const key = new Float64Array(H), val = new Int32Array(H), rep = new Uint32Array(N), out = [];
+    for (const cw of CELL) { const c = cw / sc; if (g.boundingSphere.center.length() + g.boundingSphere.radius > c * 4000) { out.push(null); continue; } key.fill(-1);
+      for (let i = 0; i < N; i++) { const x = nr.getX(i), y = nr.getY(i), z = nr.getZ(i), ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z), f = ax > ay && ax > az ? (x > 0 ? 0 : 1) : ay > az ? (y > 0 ? 2 : 3) : z > 0 ? 4 : 5;
+        const X = Math.floor(ps.getX(i) / c) + 4096, Y = Math.floor(ps.getY(i) / c) + 4096, Z = Math.floor(ps.getZ(i) / c) + 4096, s = sl ? sl.getY(i) : 0, k = ((X * 8192 + Y) * 8192 + Z) * 8 + f + s * 4398046511104; // 42 bits of place and facing, then the material row
+        let h = (Math.imul(X, 73856093) ^ Math.imul(Y, 19349663) ^ Math.imul(Z, 83492791) ^ Math.imul(s * 8 + f, 2654435761)) >>> 0 & H - 1; while (key[h] !== -1 && key[h] !== k) h = h + 1 & H - 1; if (key[h] === -1) { key[h] = k; val[h] = i; } rep[i] = val[h]; }
+      const n = I.count, A = new I.array.constructor(n), a = I.array; let q = 0, m = 0; for (let i = 0; i < n; i += 3) { const u = rep[a[i]], v = rep[a[i + 1]], w = rep[a[i + 2]]; if (u !== v && v !== w && u !== w) { A[q++] = u; A[q++] = v; A[q++] = w; } if (i + 3 <= main) m = q; }
+      out.push(q < n * .8 ? { ix: new T.BufferAttribute(A.slice(0, q), 1), main: m } : null); } return out; }
+  function thinBack() { for (const [g, ix, n] of swapped) { g.index = ix; g.drawRange.count = n; } swapped.length = 0; }
+  function farTick(w, px) { const S = P.static; if (!S) return; thinT = performance.now();
+    const pick = (g, d, sc, main) => { if (!P.thin) return null; let l = -1; for (let i = 0; i < CELL.length; i++) if (CELL[i] <= d * px * .6) l = i; if (l < 0) return null; let t = thins.get(g); if (t === undefined) { if (performance.now() - thinT > 5) return null; thins.set(g, t = thinIndex(g, sc, main)); } return t && (t[l] || (l && t[l - 1])) || null; }; // at most about 5 ms of preparation a frame
+    for (const b of S.batches) { const g = b.m.geometry, q = g.boundingSphere, d = Math.hypot(q.center.x - w[12], q.center.y - w[13], q.center.z - w[14]) - q.radius, tiny = d > P.deco, t = b.full ? null : pick(g, d, 1, b.main), c = tiny ? t ? t.main : b.main : Infinity; b.m.visible = b.live > 0 && c > 0 && d < P.far; g.drawRange.count = tiny ? b.main : Infinity; if (t && b.m.visible) { swapped.push([g, g.index, g.drawRange.count]); g.index = t.ix; g.drawRange.count = c; } }
+    if (!P.thin) return; const near = new Map(); // meshes drawn as they are: geometry may be shared, so the nearest user decides
+    for (const n of S.nodes) { if (!n.mesh || n.items || !n.vis) continue; const o = n.o, g = o.geometry; if (!g.index || g.index.count < 3000) continue; if (!n.alive) { near.set(g, [-1, 1]); continue; } if (!n.ball) { const h = o.isInstancedMesh ? (o.computeBoundingSphere(), o.boundingSphere) : (g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere)); n.ball = h.clone().applyMatrix4(o.matrixWorld); n.sc = o.matrixWorld.getMaxScaleOnAxis(); } const d = Math.hypot(n.ball.center.x - w[12], n.ball.center.y - w[13], n.ball.center.z - w[14]) - n.ball.radius, e = near.get(g); if (!e || d < e[0]) near.set(g, [d, n.sc]); }
+    for (const [g, [d, sc]] of near) { const t = d > 0 && g.drawRange.count === Infinity ? pick(g, d, sc, 0) : null; if (t) { swapped.push([g, g.index, Infinity]); g.index = t.ix; } } }
+
+  scene.matrixWorldAutoUpdate = false; const r0 = R.render; R.render = function (s, c) { if (s === scene) update(c); try { r0.call(R, s, c); } finally { if (s === scene) thinBack(); } };
   return P;
 }
 const PERF = makePerf({ Mesh: THREE.Mesh, BufferGeometry: THREE.BufferGeometry, BufferAttribute: THREE.BufferAttribute, DataTexture: THREE.DataTexture, MeshDepthMaterial: THREE.MeshDepthMaterial, Vector3: THREE.Vector3, Matrix4: THREE.Matrix4, physChunk: THREE.ShaderChunk.lights_physical_fragment }, renderer, scene,
   { big: 16000, rim: REAL.rim, key: () => [HBU[0], Math.round(HBU[1] * 1e4)], pad: () => HB.on ? 3.2 : 0 }); // the harbour is drawn up to 3 m higher or lower than its boxes
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer._pixelRatio = renderer.getPixelRatio(); composer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 // sky dome
 let SKYDOME, SUNDISC;
@@ -5604,9 +5633,9 @@ function interpRunner(r, dt) {
 }
 function animRunner(r, dt) {
   if (!r.model.visible && r.state !== 'hiding') return;
-  const tp = targetPose(r, dt), k = Math.min(1, dt * (r.state === 'caught' ? 20 : 12));
+  const pd = poseStep(r, r.x, r.z, dt); if (pd >= 0) { const tp = targetPose(r, pd), k = Math.min(1, pd * (r.state === 'caught' ? 20 : 12));
   for (const key in tp) r.pose[key] = lerp(r.pose[key], tp[key], k);
-  applyPose(r.j, r.pose); if (r.j.rkey) r.j.rkey.visible = !!r.rkey;
+  applyPose(r.j, r.pose); } if (r.j.rkey) r.j.rkey.visible = !!r.rkey;
   r.model.position.set(r.x, (r.y || 0) + (r.jy || 0), r.z); r.model.rotation.y = r.yaw; r.model.rotation.z = r.vault ? Math.sin(r.vault.t / r.vault.dur * Math.PI) * -.35 : 0;
   if (r.state !== 'cashing') r.model.scale.y = 1;
   if (r.state === 'alive') r.model.visible = r.invul > 0 && !HUDS.noFlash ? Math.floor(r.invul * 5) % 2 === 0 : true;
@@ -5885,10 +5914,10 @@ function placeTracker(t, dt, st) {
   t.g.position.set(t.x, (t.y || 0) + (t.jy || 0), t.z); t.g.rotation.y = t.yaw;
   const sp = t.speed || 0;
   t.phase += dt * Math.PI * 2 * sp / 3.6;
-  const tp = trackerPose(t, st, sp), k = Math.min(1, dt * 10);
+  const pd = poseStep(t, t.x, t.z, dt); if (pd >= 0) { const tp = trackerPose(t, st, sp), k = Math.min(1, pd * 10);
   if (t.vault) Object.assign(tp, { lean: 20, hipL: 85, hipR: 25, knL: 95, knR: 35, shL: 75, shR: -25, elL: 5, elR: 45 }); else if ((t.jy || 0) > .05) Object.assign(tp, { hipL: 50, hipR: 40, knL: 70, knR: 75, shL: 40, shR: 40, elL: 30, elR: 30 });
   for (const key in tp) t.pose[key] = lerp(t.pose[key], tp[key], k);
-  applyPose(t.j, t.pose);
+  applyPose(t.j, t.pose); }
   const look = clamp(angDiff(t.look, t.yaw), -1.1, 1.1); t.j.neck.rotation.y = lerp(t.j.neck.rotation.y, look, Math.min(1, dt * 6));
   // right hand to the earpiece: open the shoulder outward so the hand reaches the side of the head
   const ear = st === 'search' || st === 'investigate'; t.earK = lerp(t.earK || 0, ear ? 1 : 0, Math.min(1, dt * 8)); t.j.shL.rotation.z = -5 * D - t.earK * 38 * D;
@@ -6076,7 +6105,7 @@ function updateHUD(dt) {
   if (G.ptrk) for (const t of G.trackers) { if (t.isPlayer || !t.peer) continue; if (!t.tag) { const d = document.createElement('div'); d.className = 'tag ttag'; d.innerHTML = `<svg viewBox="0 0 24 24">${EMSVG[(t.ht || HTYPES[0]).em]}</svg>${esc(trkName(t))}・${(t.ht || HTYPES[0]).n}`; $('tags').appendChild(d); t.tag = d; }
     const show = t.state !== 'wait' && dist(t, G.ptrk) < 60; if (!show) { t.tag.style.display = 'none'; continue; } v.set(t.x, (t.y || 0) + 2.3 + hbDy(t), t.z).project(cam); if (v.z > 1) { t.tag.style.display = 'none'; continue; } t.tag.style.display = 'block'; t.tag.style.left = (v.x * .5 + .5) * innerWidth + 'px'; t.tag.style.top = (-v.y * .5 + .5) * innerHeight + 'px'; }
   for (const r of G.runners) { if (!r.tag) continue; const show = P && focus && r !== focus && r.model.visible && ['alive', 'benched'].includes(r.state) && dist(r, focus) < (r.human ? 40 : 15); if (!show) { r.tag.style.display = 'none'; continue; } v.set(r.x, (r.y || 0) + 2.05 + hbDy(r), r.z).project(cam); if (v.z > 1) { r.tag.style.display = 'none'; continue; } r.tag.style.display = 'block'; r.tag.style.left = (v.x * .5 + .5) * innerWidth + 'px'; r.tag.style.top = (-v.y * .5 + .5) * innerHeight + 'px'; }
-  if (!isTouch || mapBig || !(++mapN & 1)) drawMap(); // phones: the small map 30 times a second
+  if (!drawSkip && (mapBig || !(++mapN % Math.max(isTouch ? 2 : 1, QPRE[QDYN.k].mapN)))) drawMap(); // phones: the small map 30 times a second
 }
 
 // ============ P2P transport (WebRTC via PeerJS) for use outside claude.ai, e.g. GitHub Pages ============
@@ -6540,9 +6569,9 @@ $('prepGo').onclick = () => { $('prep').style.display = 'none'; startGame(prepRo
 $('prepBack').onclick = () => { $('prep').style.display = 'none'; showTitle(); };
 document.addEventListener('click', e => { const b = e.target.closest('.seg[data-k] button'); if (!b) return; const k = b.parentElement.dataset.k; settings[k] = k === 'time' ? +b.dataset.v : b.dataset.v; for (const s of document.querySelectorAll(`.seg[data-k="${k}"]`)) for (const x of s.children) x.classList.toggle('on', x.dataset.v === b.dataset.v);
   if (k === 'cam') { CAM.r = CAM.t = +b.dataset.v; saveCam(); } if (k === 'camAuto') { CAM.auto = b.dataset.v === 'on'; saveCam(); } if (k === 'auPreset') { AUS.preset = b.dataset.v; saveAU(); AU.applyVol(); } if (k === 'auTick') { AUS.tick = b.dataset.v === 'on'; saveAU(); } if (k === 'hudSize') HUDS.size = b.dataset.v; if (k === 'hudOp') HUDS.op = +b.dataset.v; if (k === 'lefty') HUDS.lefty = b.dataset.v === 'on'; if (k === 'onehand') HUDS.onehand = b.dataset.v === 'on'; if (k === 'orient') HUDS.orient = b.dataset.v; if (k === 'flick') HUDS.flick = b.dataset.v === 'on'; if (['hudSize', 'hudOp', 'lefty', 'onehand', 'orient', 'flick'].includes(k)) { saveHUD(); applyHUD(); } if (BASICK.includes(k)) rulesChanged(); if (k === 'stage') stageInfo();
-  if (k === 'gq') { HUDS.q = b.dataset.v; saveHUD(); applyQuality(); } if (k === 'vig') { HUDS.vig = b.dataset.v === 'on'; saveHUD(); realStage(); } if (k === 'gdyn') { HUDS.dyn = b.dataset.v === 'on'; saveHUD(); applyQuality(); }
+  if (k === 'gq') { HUDS.q = b.dataset.v; saveHUD(); if (HUDS.q === 'auto' && ['title', 'lobby'].includes(G.phase)) QA.cap = null; applyQuality(); } if (k === 'fps') { HUDS.fps = b.dataset.v === 'on'; saveHUD(); } if (k === 'vig') { HUDS.vig = b.dataset.v === 'on'; saveHUD(); realStage(); } if (k === 'gdyn') { HUDS.dyn = b.dataset.v === 'on'; saveHUD(); applyQuality(); }
   if (['noFlash', 'softHeart', 'stepArrows'].includes(k)) { HUDS[k] = b.dataset.v === 'on'; saveHUD(); applyA11y(); } });
-{ const cur = { vig: HUDS.vig === false ? 'off' : 'on', gq: HUDS.q, gdyn: HUDS.dyn === false ? 'off' : 'on', noFlash: HUDS.noFlash ? 'on' : 'off', softHeart: HUDS.softHeart ? 'on' : 'off', stepArrows: HUDS.stepArrows ? 'on' : 'off' }; for (const k in cur) for (const x of document.querySelectorAll(`.seg[data-k="${k}"] button`)) x.classList.toggle('on', x.dataset.v === cur[k]); }
+{ const cur = { vig: HUDS.vig === false ? 'off' : 'on', gq: HUDS.q, gdyn: HUDS.dyn === false ? 'off' : 'on', fps: HUDS.fps ? 'on' : 'off', noFlash: HUDS.noFlash ? 'on' : 'off', softHeart: HUDS.softHeart ? 'on' : 'off', stepArrows: HUDS.stepArrows ? 'on' : 'off' }; for (const k in cur) for (const x of document.querySelectorAll(`.seg[data-k="${k}"] button`)) x.classList.toggle('on', x.dataset.v === cur[k]); }
 { const cur = { hudSize: HUDS.size, hudOp: String(HUDS.op), lefty: HUDS.lefty ? 'on' : 'off', onehand: HUDS.onehand ? 'on' : 'off', orient: HUDS.orient, flick: HUDS.flick ? 'on' : 'off' }; for (const k in cur) for (const x of document.querySelectorAll(`.seg[data-k="${k}"] button`)) x.classList.toggle('on', x.dataset.v === cur[k]); }
 for (const x of document.querySelectorAll('.vols input')) { x.value = Math.round(AUS[x.dataset.a] * 100); x.addEventListener('input', () => { AU.resume(); AUS[x.dataset.a] = x.value / 100; saveAU(); AU.applyVol(); }); }
 for (const x of document.querySelectorAll('.seg[data-k="auPreset"] button')) x.classList.toggle('on', x.dataset.v === AUS.preset);
@@ -6624,7 +6653,7 @@ function rpFrame(rdt) {
   RP.cp.lerp(want, Math.min(1, rdt * 4)); cam.position.copy(RP.cp); cam.lookAt(e.x, ey + 1.2, e.z); sun.position.set(e.x - 40, 50, e.z + 30); sun.target.position.set(e.x, 0, e.z);
   $('rpT').textContent = mmss(RP.t) + ' / ' + mmss(end); $('rpWho').textContent = '　' + (tg.k === 't' ? 'ハンター' + (e.name ? ' ' + e.name : '') : e.name) + (tg.k === 'r' ? '（' + ({ alive: '逃走中', hiding: '隠れ中', caught: '確保', benched: 'ベンチ', cashing: 'キャッシュアウト中', cashed: 'キャッシュアウト', escaped: '逃げ切り' }[e.state] || e.state) + '）' : '');
   if (!RP.seeking) $('rpSeek').value = Math.round((RP.t - RP.t0) / Math.max(.1, end - RP.t0) * 1000);
-  if (!window.__norender) composer.render(); }
+  drawScene(); }
 $('bReplay').onclick = rpStart; $('rpClose').onclick = rpStop;
 $('rpPlay').onclick = () => { const F = RP.fr; if (!RP.play && RP.t >= F[F.length - 1].t) RP.t = RP.t0; RP.play = !RP.play; $('rpPlay').textContent = RP.play ? '一時停止' : '再生'; };
 $('rpSp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RP.sp = +b.dataset.v; for (const x of $('rpSp').children) x.classList.toggle('on', x === b); });
@@ -6634,21 +6663,69 @@ $('rpSeek').addEventListener('input', () => { const F = RP.fr, end = F[F.length 
 $('rpSeek').addEventListener('change', () => { RP.seeking = false; });
 $('rpHi').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RP.t = Math.max(RP.t0, +b.dataset.t - 3); RP.fi = 0; RP.play = true; $('rpPlay').textContent = '一時停止'; });
 // ============ graphics quality (10.3), screenshots, accessibility (7.4, 11.1), gamepad (4.2) ============
-const QPRE = { low: { n: '省電力', pr: 1, sh: 0, bloom: false, fog: [40, 115] }, mid: { n: '標準', pr: 1.25, sh: 1024, bloom: true, fog: [50, 140] }, high: { n: '高', pr: 1.75, sh: 2048, bloom: true, fog: [50, 150] }, max: { n: '最高', pr: 2, sh: 4096, bloom: true, fog: [60, 185] } };
-const QDYN = { k: 'high', base: 1, scale: 1, acc: 0, n: 0 };
+// ============ 画質の自動選択と自動調整 (この端末の中だけの処理。通信には載せない) ============
+// 測定: 実際の場面を段階ごとに数フレーム描き、描き終わるまでの時間で決める。プレイ中: fps が 30 を割り続けたら1段下げ、余裕が続いたら1段戻す
+const QORD = ['ultra', 'low', 'mid', 'high', 'max'];
+function makeQAuto(o) { // o: key (保存名), guess() 測る前の仮の画質, set(k) 画質を反映, gl() 描画先
+  const A = { k: 'mid', cap: null, fps: 0, bench: null, wait: 20 }, BUD = 18, now = () => performance.now(); let acc = 0, n = 0, low = 0, high = 0, rest = 0, upAt = -1e9;
+  const sig = [screen.width, screen.height, devicePixelRatio, navigator.hardwareConcurrency].join(), ix = k => QORD.indexOf(k);
+  const save = () => { try { localStorage.setItem(o.key, JSON.stringify({ k: A.k, cap: A.cap, sig })); } catch (_) {} };
+  const put = k => { A.k = k; rest = 2; acc = n = low = high = 0; o.set(k); };
+  A.k = o.guess(); try { const s = JSON.parse(localStorage.getItem(o.key) || 'null'); if (s && s.sig === sig && ix(s.k) >= 0 && ix(s.cap) >= 0) { A.k = s.k; A.cap = s.cap; } } catch (_) {}
+  A.start = () => { A.cap = null; A.bench = { i: 2, ok: -1, bad: 5, skip: 4, ms: [], sum: 0, t0: 0 }; put('mid'); };
+  const done = i => { A.bench = null; A.cap = QORD[i]; put(A.cap); save(); };
+  A.abort = () => { const b = A.bench; if (!b) return; A.bench = null; put(QORD[b.ok >= 0 ? b.ok : Math.max(0, Math.min(b.i, b.bad - 1))]); }; // 途中で始まったら、分かったところまでで決める (次の機会に測り直す)
+  A.draw = f => { const b = A.bench; if (!b) { f(); return; } const t = now(), gl = o.gl(); f(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); const ms = now() - t; // readPixels で描き終わりを待つ
+    const late = b.t0 > 0 && now() - b.t0 > 4500; if (b.skip > 0 && !late) { b.skip--; return; } b.t0 = b.t0 || t; // 材質の準備が入る最初の数枚は数えない
+    b.ms.push(ms); b.sum += ms; if (!late && (b.ms.length < 3 || (b.ms.length < 12 && b.sum < 350))) return;
+    const med = [...b.ms].sort((x, y) => x - y)[b.ms.length >> 1], fine = med <= BUD; if (fine) b.ok = b.i; else b.bad = b.i; const nx = fine ? b.i + 1 : med > BUD * 3 ? 0 : b.i - 1; // とても重い端末は、途中の段階を飛ばして一番軽い画質から
+    if (nx < 0 || nx > 4 || nx === b.ok || nx === b.bad || late) { done(fine ? b.i : b.ok >= 0 ? b.ok : Math.max(0, nx)); return; }
+    b.i = nx; b.skip = 4; b.ms = []; b.sum = 0; put(QORD[nx]); };
+  // el: 前のフレームからの実時間 (秒), adapt: 自動調整してよい場面か, room: 解像度を下げずに描けているか
+  A.frame = (el, adapt, room) => { if (el > 1) { acc = n = 0; return; } acc += el; n++; if (acc < 1) return; A.fps = n / acc; acc = n = 0; if (!adapt || A.bench) { low = high = 0; return; } if (rest > 0) { rest--; return; }
+    low = A.fps < 29 ? low + 1 : 0; high = A.fps >= 52 && room ? high + 1 : 0; const i = ix(A.k), t = now();
+    if (low >= 4 && i > 0) { if (t - upAt < 30000) A.wait = Math.min(300, A.wait * 2); put(QORD[i - 1]); save(); } // 戻してすぐ重くなったら、次に戻すまでの時間を延ばす
+    else if (high >= A.wait && i < (A.cap ? ix(A.cap) : 4)) { upAt = t; put(QORD[i + 1]); save(); } };
+  return A; }
+// pr 画素の細かさの上限, rs 描画スケール, sh 影の解像度 (0 = なし), shR 影を描く範囲 (m), aa 輪郭のなめらか処理, post ブルームと色の仕上げ, lod 遠くの形を簡単にする強さ, deco 小物を描く距離, cull 霧の向こうを描かない, pts 雪の量, anim これより遠い人の動きを間引く距離, mapN 小さい地図を何フレームごとに描くか
+// 霧の濃さ (= 見える距離) は全画質で同じ。ここを変えると端末によって有利・不利が出る
+const QPRE = {
+  max: { n: '最高', pr: 2, rs: 1, sh: 4096, shR: 45, aa: 4, post: true, lod: 1, deco: Infinity, cull: false, pts: 1, anim: Infinity, mapN: 1 },
+  high: { n: '高', pr: 1.75, rs: 1, sh: 2048, shR: 45, aa: 0, post: true, lod: 1, deco: Infinity, cull: false, pts: 1, anim: Infinity, mapN: 1 },
+  mid: { n: '標準', pr: 1.25, rs: 1, sh: 1024, shR: 45, aa: 0, post: true, lod: 1.5, deco: 90, cull: false, pts: .7, anim: 45, mapN: 1 },
+  low: { n: '低', pr: 1, rs: .85, sh: 512, shR: 18, aa: 0, post: false, lod: 2.5, deco: 60, cull: true, pts: .4, anim: 25, mapN: 2 },
+  ultra: { n: '超軽量', pr: 1, rs: .6, sh: 0, shR: 18, aa: 0, post: false, lod: 4, deco: 40, cull: true, pts: .2, anim: 15, mapN: 3 } };
+const QFOG = [50, 150], QDYN = { k: 'high', base: 1, scale: 1, acc: 0, n: 0 };
 function autoQ() { const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4; if (isTouch) return mem >= 6 && cores >= 8 ? 'mid' : 'low'; return cores >= 8 && mem >= 8 ? 'high' : 'mid'; }
-function applyFogQ() { const q = QPRE[QDYN.k] || QPRE.mid, f = STG.look ? STG.look.fog[1] / 150 : 1; scene.fog.near = q.fog[0] * f; scene.fog.far = q.fog[1] * f; if (STG.fogShown) { scene.fog.near = 6; scene.fog.far = 42; } if (SEV.bliz) { scene.fog.near = 3; scene.fog.far = 24; } scene.fog.color.setHex(SEV.bliz ? 0xe6ecf2 : STG.fogShown ? 0xdfe6e8 : STG.look ? STG.look.sky : scene.fog.color.getHex()); if (scene.background && scene.background.isColor) scene.background.setHex(SEV.bliz ? 0xe6ecf2 : STG.fogShown ? 0xdfe6e8 : STG.look ? STG.look.sky : scene.background.getHex()); }
-function applyQuality() { const k = QPRE[HUDS.q] ? HUDS.q : autoQ(), q = QPRE[k]; QDYN.k = k; QDYN.base = Math.min(devicePixelRatio || 1, q.pr); QDYN.scale = 1; QDYN.acc = QDYN.n = 0;
+const QA = makeQAuto({ key: 'nigekiri-qauto', guess: autoQ, set: () => applyQuality(), gl: () => renderer.getContext() });
+function applyFogQ() { const f = STG.look ? STG.look.fog[1] / 150 : 1; scene.fog.near = QFOG[0] * f; scene.fog.far = QFOG[1] * f; if (STG.fogShown) { scene.fog.near = 6; scene.fog.far = 42; } if (SEV.bliz) { scene.fog.near = 3; scene.fog.far = 24; } scene.fog.color.setHex(SEV.bliz ? 0xe6ecf2 : STG.fogShown ? 0xdfe6e8 : STG.look ? STG.look.sky : scene.fog.color.getHex()); if (scene.background && scene.background.isColor) scene.background.setHex(SEV.bliz ? 0xe6ecf2 : STG.fogShown ? 0xdfe6e8 : STG.look ? STG.look.sky : scene.background.getHex()); }
+function applyQuality() { const k = QPRE[HUDS.q] ? HUDS.q : QA.k, q = QPRE[k]; QDYN.k = k; QDYN.base = Math.min(devicePixelRatio || 1, q.pr) * q.rs; QDYN.scale = 1; QDYN.acc = QDYN.n = 0;
   renderer.setPixelRatio(QDYN.base); const shOn = q.sh > 0; if (renderer.shadowMap.enabled !== shOn) { renderer.shadowMap.enabled = shOn; scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); }
   sun.castShadow = shOn; if (shOn && sun.shadow.mapSize.x !== q.sh) { sun.shadow.mapSize.set(q.sh, q.sh); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-  bloom.enabled = q.bloom; realApply(k); applyFogQ(); resize();
-  const lab = $('qNow'); if (lab) lab.textContent = HUDS.q === 'auto' ? '（自動: ' + q.n + '）' : ''; }
-// dynamic resolution: keep about 50 fps by scaling the pixel ratio between 60 % and 100 %
-function dynRes(rdt) { if (HUDS.dyn === false || window.__norender) return; QDYN.acc += rdt; QDYN.n++; if (QDYN.acc < 2) return; const avg = QDYN.acc / QDYN.n; QDYN.acc = QDYN.n = 0;
-  let s = QDYN.scale; if (avg > 1 / 40 && s > .6) s = Math.max(.6, s - .1); else if (avg < 1 / 56 && s < 1) s = Math.min(1, s + .05); if (s !== QDYN.scale) { QDYN.scale = s; renderer.setPixelRatio(QDYN.base * s); resize(); } }
+  { const c = sun.shadow.camera; if (c.right !== q.shR) { c.left = c.bottom = -q.shR; c.right = c.top = q.shR; c.updateProjectionMatrix(); } }
+  for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t.samples !== q.aa) { t.samples = q.aa; t.dispose(); }
+  PERF.lodK = q.lod; PERF.thin = !q.post; PERF.deco = q.deco;
+  bloom.enabled = q.post; realApply(q.post ? k : 'low'); applyFogQ(); resize();
+  for (const lab of document.querySelectorAll('.qNow')) lab.textContent = HUDS.q !== 'auto' ? '' : QA.bench ? '（この端末に合う画質を測定中…）' : '（いまは' + q.n + '）'; }
+// 描画の入口。「低」「超軽量」は仕上げの工程を通さず画面へ直接描く
+let drawSkip = false;
+function drawScene() { if (window.__norender || drawSkip) return; const q = QPRE[QDYN.k]; PERF.far = q.cull ? scene.fog.far : Infinity; if (SEV.snowP) SEV.snowP.geometry.setDrawRange(0, SEV.bliz ? Infinity : Math.round(1600 * q.pts)); // 吹雪の間の雪は見える距離に関わるので減らさない
+  QA.draw(q.post ? () => composer.render() : () => renderer.render(scene, cam)); }
+// 遠くの人のポーズは毎秒12回に間引く (位置と向きは毎フレーム)。戻り値: 今回進める時間。間引く回は -1
+function poseStep(e, x, z, dt) { e._pd = (e._pd || 0) + dt; const q = QPRE[QDYN.k]; if (e._pd < 1 / 12 && Math.hypot(x - cam.position.x, z - cam.position.z) > q.anim) return -1; const d = e._pd; e._pd = 0; return d; }
+function qPanel(on) { const p = $('gqp'); if (on === undefined) on = p.style.display === 'none'; p.style.display = on ? 'block' : 'none'; if (on && document.pointerLockElement) document.exitPointerLock(); }
+$('gqBtn').onclick = () => qPanel(); $('gqX').onclick = () => qPanel(false);
+addEventListener('keydown', e => { if (e.code === 'KeyO' && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !['title', 'lobby'].includes(G.phase)) qPanel(); });
+function qFrame(el) { const menu = G.phase === 'title' || G.phase === 'lobby', auto = !QPRE[HUDS.q];
+  if (auto && menu && !QA.cap && !QA.bench && !window.__norender) QA.start(); else if (QA.bench && (!menu || !auto)) { QA.abort(); applyQuality(); }
+  QA.frame(el, auto && (G.phase === 'play' || G.phase === 'standby') && !window.__norender, QDYN.scale === 1); if (menu && $('gqp').style.display !== 'none') qPanel(false);
+  const f = $('fps'), t = HUDS.fps ? Math.round(QA.fps) + ' fps　' + QPRE[QDYN.k].n + (auto ? '（自動）' : '') : ''; if (f._t !== t) { f._t = t; f.textContent = t; } }
+// dynamic resolution: keep about 50 fps by scaling the pixel ratio between 60 % and 100 % (never under half a pixel per CSS pixel)
+function dynRes(rdt) { if (HUDS.dyn === false || window.__norender || QA.bench) return; QDYN.acc += rdt; QDYN.n++; if (QDYN.acc < 2) return; const avg = QDYN.acc / QDYN.n; QDYN.acc = QDYN.n = 0;
+  const min = Math.max(.6, .5 / QPRE[QDYN.k].rs); let s = QDYN.scale; if (avg > 1 / 40 && s > min) s = Math.max(min, s - .1); else if (avg < 1 / 56 && s < 1) s = Math.min(1, s + .05); if (s !== QDYN.scale) { QDYN.scale = s; renderer.setPixelRatio(QDYN.base * s); resize(); } }
 // on claude.ai the viewer only allows downloads through the `downloads` capability; elsewhere a plain link works
 let DLS; const dlsReady = (window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null)).then(d => { DLS = d; return d; });
-function takeShot() { try { composer.render(); const filename = 'nigekiri-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png';
+function takeShot() { try { drawScene(); const filename = 'nigekiri-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png';
   canvas.toBlob(async b => { if (!b) return;
     if (DLS) { try { await DLS.save({ filename, data: b }); itoast('スクリーンショットを保存しました'); } catch (e) { try { await DLS.save({ filename, data: new Uint8Array(await b.arrayBuffer()) }); itoast('スクリーンショットを保存しました'); } catch (e2) { itoast('保存はキャンセルされました'); } } return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); itoast('スクリーンショットを保存しました'); }, 'image/png'); } catch (e) { itoast('スクリーンショットを保存できませんでした'); } }
@@ -6719,8 +6796,10 @@ let lastT = performance.now(), heartT = 0, shadowT = 0, lobbyT = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   if (window.__pause) { lastT = now; return; }
-  const rdt = Math.min(.05, (now - lastT) / 1000); lastT = now;
-  pollPad(rdt); tick(rdt); dynRes(rdt); stepArrows();
+  const real = (now - lastT) / 1000, rdt = Math.min(.25, real); lastT = now;
+  // 描画が遅い端末でも試合の進み方は同じ: 50ミリ秒を超えた分は、描かずに計算だけを先に進める
+  const n = Math.max(1, Math.ceil(rdt / .05 - 1e-6)); pollPad(rdt); try { for (let i = 0; i < n; i++) { drawSkip = i < n - 1; tick(rdt / n); } } finally { drawSkip = false; }
+  dynRes(rdt); qFrame(real); stepArrows();
   try { AU.update(rdt); } catch (e) { console.warn(e); }
 }
 function tick(rdt) {
@@ -6729,7 +6808,7 @@ function tick(rdt) {
     if (G.phase === 'lobby') { lobbyWatch(); lobbyTick(rdt); lobbyT -= rdt; if (lobbyT <= 0) { lobbyT = 1; renderLobby(); if (NET.ready) $('lbKind').textContent = '通信方式: ' + NET.kind; } }
     if (cam.fov !== 60) { cam.fov = 60; cam.updateProjectionMatrix(); }
     titleStageSync(rdt);
-    const a = performance.now() / 9000; cam.position.set(Math.cos(a) * 70, 38, Math.sin(a) * 70); cam.lookAt(0, 0, 5); if (ML.on) { cam.position.set(Math.cos(a) * 150, 70, Math.sin(a) * 110); cam.lookAt(0, 0, 0); } if (HB.on) { hbBase(0, 0); cam.position.set(Math.cos(a) * 125, 62, Math.sin(a) * 105 + 20); cam.lookAt(0, 0, 25); } sun.position.set(-40, 50, 30); sun.target.position.set(0, 0, 0); if (!window.__norender) composer.render(); return;
+    const a = performance.now() / 9000; cam.position.set(Math.cos(a) * 70, 38, Math.sin(a) * 70); cam.lookAt(0, 0, 5); if (ML.on) { cam.position.set(Math.cos(a) * 150, 70, Math.sin(a) * 110); cam.lookAt(0, 0, 0); } if (HB.on) { hbBase(0, 0); cam.position.set(Math.cos(a) * 125, 62, Math.sin(a) * 105 + 20); cam.lookAt(0, 0, 25); } sun.position.set(-40, 50, 30); sun.target.position.set(0, 0, 0); drawScene(); return;
   }
   G.realT += rdt;
   if (G.net) { if (G.isHost) hostNet(rdt); else clientNet(rdt); qcRecv(); }
@@ -6818,7 +6897,7 @@ function tick(rdt) {
   updateHUD(rdt);
   if ($('hint').style.opacity === '1' && G.phase === 'play' && G.t > 12) $('hint').style.opacity = 0;
   if (G.net) netPost(rdt);
-  if (!window.__norender) composer.render();
+  drawScene();
 }
 showTitle();
 requestAnimationFrame(frame);
@@ -6920,7 +6999,7 @@ function updCustomLabel() { const L = edCur(); for (const x of document.querySel
   updCustomLabel(); })();
 window.__AU = AU; window.__setCam = y => { camYaw = y; camManualT = 0; }; window.__scene = scene;
 window.__ed = { ED, edOpen, edClose, edDraw, edClean, edCur, edValid, edSave, edUse, edAuto, edSetBase };
-window.__dbg4 = () => ({ setQ: k => { HUDS.q = k; applyQuality(); }, SEV, REAL, realApply, terrMul, s4Lim, s4Hear, hornOn, blizOn, paradeOn, trainOn, s4Inter, s4Act, interactionFor, G, CUR: () => CUR_STAGE, NG, cellOf, bldAt, canSee: (t, r) => canSee(t, r, t.D || G.D), hearMul, regenMul });
+window.__dbg4 = () => ({ QA, QDYN, QPRE, PERF, renderer, composer, drawScene, cam, setQ: k => { HUDS.q = k; applyQuality(); }, SEV, REAL, realApply, terrMul, s4Lim, s4Hear, hornOn, blizOn, paradeOn, trainOn, s4Inter, s4Act, interactionFor, G, CUR: () => CUR_STAGE, NG, cellOf, bldAt, canSee: (t, r) => canSee(t, r, t.D || G.D), hearMul, regenMul });
 window.__hb = { HB, HBT, HBU, hbCrane, hbSnap, hbY, hbGen }; window.__ml = { ML, MLT, mlVoidSee, mlGen, mlCamOn, mlWin, mlItems, mlCamEnd, mlPlushEnd, mlAct, TCAND, INDOOR_NODES, INDOOR_ITEMS, PCAND0, PATROL0, SLABS, ITEM_CAND, losClear, canSee }; window.__dbg = { AIT, DIFF, BD, bdWait, useTarget: r => interactionFor(r), act, doScan, stepTracker, stepRunner, SNOWFP, snowTrack, veilBlock, slopeAt, loudAt, hearMul, fogOn, canSee: (t, r) => canSee(t, r, t.D || G.D), RK, BENCH, GATE, buildStage, STG, stage: () => CUR_STAGE, BLDG, freeAt, SLABS, GATE, setSouthGate, getRules: () => RULES, setRules: o => { RULES = cleanRules(o); }, applyCfg, cfgNow, typeOk, sendQC, pins, QDYN, applyQuality, perchLand, startMission, pickMission, MDEF, boxes, RTYPES, HTYPES, applyRType, applyHType, vaultTarget, HUDS, applyHUD, findPath, aiGoto, trkGoto, DOORS, STAIRS, hides, bldAt, setDoor, CAM, cycleCam }; window.__G = G; window.__tick = tick; window.__start = startGame; window.__settings = settings; window.__NET = NET;
 </script>
 </body>
